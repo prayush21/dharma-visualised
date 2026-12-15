@@ -31,7 +31,7 @@ import {
   type Point,
 } from "./geometry";
 
-export type LayoutNodeKind = "centre" | "character" | "moment" | "telling";
+export type LayoutNodeKind = "centre" | "character" | "moment" | "telling" | "context";
 export type LabelSide = "centre" | "top" | "bottom" | "left" | "right";
 
 export interface LayoutNode {
@@ -83,6 +83,8 @@ export interface LayoutRings {
   moments: number;
   /** One radius per telling lane (two lanes when tellings are crowded). */
   tellings: number[];
+  /** Radius of the outer context halo, once contexts are placed (see halo.ts). */
+  halo?: number;
   /** Outer edge of the wheel including labels. */
   extent: number;
 }
@@ -344,6 +346,7 @@ const NODE_FRAME_HALF: Record<LayoutNodeKind, number> = {
   character: 300,
   moment: 260,
   telling: 220,
+  context: 240,
 };
 
 /**

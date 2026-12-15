@@ -122,7 +122,10 @@ character chooses between duties, such as the "decide" step of each journey stop
 data/                 seed content (JSON)
 scripts/              validate-data.ts (later: content pipeline)
 src/app/              routes; `/` is the wheel, `/list` the accessible list fallback
-src/components/mandala/  the radial canvas (camera, inputs, culling, NodeCard)
+src/components/mandala/  the radial canvas (camera, inputs, culling, threads)
+src/components/detail/   the detail panel (dharma lens, citations, source chips)
+src/lib/layout/       radial layout, camera maths, context halo, thread paths
+src/lib/detail.ts     serializable detail per node for the panel
 src/lib/schema/       zod schemas, one file per collection, common.ts for citations
 src/lib/data/         validate.ts (schema + cross-refs), index.ts (validated dataset)
 src/lib/theme.ts      palette, layer colours and labels
@@ -139,8 +142,8 @@ tests/                node:test suites (run with tsx)
 ## Milestones
 
 1. Scaffold, data schema and zod validation; load the seed content; this file. (done)
-2. Radial layout engine plus pan/zoom camera; render centre, sectors, moments, tellings.
-3. Detail panel with dharma lens, citations and source chips; cross-threads and context threads.
+2. Radial layout engine plus pan/zoom camera; render centre, sectors, moments, tellings. (done)
+3. Detail panel with dharma lens, citations and source chips; cross-threads and context threads. (done)
 4. Semantic zoom levels and minimap.
 5. Guided journey with "decide, then reveal".
 6. Content pipeline: pull passages from the Ganguli text, draft moments and tellings

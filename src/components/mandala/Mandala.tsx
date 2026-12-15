@@ -17,7 +17,10 @@ import {
   type Viewport,
 } from "@/lib/layout";
 import { adjacentInOrder, isNearEdge, nodesInOrder, visibleLinks, visibleNodeIds } from "@/lib/layout/cull";
-import { NodeCard } from "./NodeCard";
+import { DetailPanel } from "@/components/detail/DetailPanel";
+import type { NodeDetail as PanelDetail } from "@/lib/detail";
+import type { ThreadPath } from "@/lib/layout";
+import { ThreadLayer } from "./ThreadLayer";
 import { NodeLayer } from "./NodeLayer";
 import { Toolbar } from "./Toolbar";
 import type { NodeDetails } from "./types";
@@ -27,6 +30,9 @@ import { WheelMarks } from "./WheelMarks";
 interface Props {
   layout: Layout;
   details: NodeDetails;
+  /** Rich content for the detail panel, one entry per node id. */
+  panels: Record<string, PanelDetail>;
+  threads: ThreadPath[];
 }
 
 /** A camera snapshot plus the viewport it was taken in; drives culling. */
@@ -41,7 +47,7 @@ const DRAG_THRESHOLD = 4;
 const VIEW_THROTTLE_MS = 100;
 const SETTLE_MS = 120;
 /** Width the card takes from the right edge on wide screens (card plus margin). */
-const CARD_RESERVE = 412;
+const CARD_RESERVE = 460;
 const WIDE = 900;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -54,7 +60,7 @@ function lodFor(k: number): "far" | "mid" | "near" {
  * requestAnimationFrame batch; React only hears about the camera (for culling) at
  * most every 100ms while it moves, and once more when it settles.
  */
-export function Mandala({ layout, details }: Props) {
+export function Mandala({ layout, details, panels, threads }: Props) {
   const reduced = useReducedMotion() ?? false;
   const reducedRef = useRef(reduced);
   useEffect(() => {
@@ -64,7 +70,7 @@ export function Mandala({ layout, details }: Props) {
   const surfaceRef = useRef<HTMLDivElement>(null);
   const gRef = useRef<SVGGElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
-  const cardRef = useRef<HTMLElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const camRef = useRef<Camera>({ x: 0, y: 0, k: 0.5 });
   const vpRef = useRef<Viewport>({ width: 0, height: 0 });
   const fittedRef = useRef(false);
@@ -94,7 +100,7 @@ export function Mandala({ layout, details }: Props) {
   const limit = layout.rings.extent * 1.15;
   /** The home view: the outer ring plus room for its labels, a little tighter than layout.box. */
   const homeBox = useMemo(() => {
-    const outer = layout.rings.tellings.at(-1) ?? layout.rings.moments;
+    const outer = layout.rings.halo ?? layout.rings.tellings.at(-1) ?? layout.rings.moments;
     const half = Math.min(layout.rings.extent, outer + 120);
     return { minX: -half, minY: -half, maxX: half, maxY: half };
   }, [layout.rings]);
@@ -182,7 +188,7 @@ export function Mandala({ layout, details }: Props) {
   const reserve = useCallback((cardOpen: boolean) => {
     const vp = vpRef.current;
     if (!cardOpen) return { right: 0, bottom: 0 };
-    return vp.width >= WIDE ? { right: CARD_RESERVE, bottom: 0 } : { right: 0, bottom: Math.round(vp.height * 0.45) };
+    return vp.width >= WIDE ? { right: CARD_RESERVE, bottom: 0 } : { right: 0, bottom: Math.round(vp.height * 0.62) };
   }, []);
 
   /** Camera that fits a box into the part of the viewport the card leaves free. */
@@ -438,10 +444,7 @@ export function Mandala({ layout, details }: Props) {
     buttonsRef.current.get(focusRequest.id)?.focus({ preventScroll: true });
   }, [focusRequest]);
 
-  // Move focus into the card when it opens.
-  useEffect(() => {
-    if (selected) cardRef.current?.focus({ preventScroll: true });
-  }, [selected]);
+  // The detail panel moves focus to its own heading when it opens.
 
   const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     const target = e.target as HTMLElement;
@@ -538,7 +541,7 @@ export function Mandala({ layout, details }: Props) {
         <p id="mandala-help" className="visually-hidden">
           Drag, or scroll with a trackpad, to move around the wheel. Pinch, or press plus and minus, to zoom, and press
           zero to see the whole wheel again. Arrow keys move the view. Tab moves between the centre, characters,
-          moments and tellings in story order, and Enter opens one. Escape closes the open card.
+          moments and tellings in story order, and Enter opens one. Escape closes the open panel.
         </p>
         <div
           ref={surfaceRef}
@@ -548,6 +551,7 @@ export function Mandala({ layout, details }: Props) {
           <svg className="mandala-svg" aria-hidden="true" focusable="false">
             <g ref={gRef}>
               <WheelBackdrop layout={layout} />
+              <ThreadLayer threads={threads} selected={selected} />
               <WheelMarks layout={layout} nodeById={nodeById} ids={ids} links={links} selected={selected} />
             </g>
           </svg>
@@ -570,9 +574,11 @@ export function Mandala({ layout, details }: Props) {
           onReset={resetView}
           onSector={flyToSector}
         />
-        {selected && (
-          <NodeCard ref={cardRef} nodeId={selected} detail={details[selected]} onClose={closeCard} />
-        )}
+        <div ref={cardRef} className="detail-host">
+          {selected && panels[selected] && (
+            <DetailPanel detail={panels[selected]} onClose={closeCard} onNavigate={select} />
+          )}
+        </div>
       </section>
     </main>
   );

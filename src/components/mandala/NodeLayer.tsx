@@ -97,7 +97,7 @@ const NodeButton = memo(function NodeButton({ node: n, side, ariaLabel, selected
       data-node-id={n.id}
       aria-label={ariaLabel}
       aria-expanded={selected}
-      aria-controls={selected ? "node-card" : undefined}
+      aria-controls={selected ? "detail-panel" : undefined}
       style={{ left: n.x - r, top: n.y - r, width: r * 2, height: r * 2, color: n.colour }}
       onClick={() => onSelect(n.id)}
       onFocus={() => onFocusNode(n.id)}
