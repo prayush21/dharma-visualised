@@ -17,6 +17,18 @@ export const DutyKind = z.enum([
   "protection-of-the-vulnerable",
   "honour",
   "gratitude",
+  "duty-as-king",
+  "duty-as-teacher",
+  "duty-as-student",
+  "duty-as-brother",
+  "duty-as-husband",
+  "duty-as-father",
+  "compassion",
+  "non-violence",
+  "justice",
+  "hospitality",
+  "devotion",
+  "renunciation",
 ]);
 export type DutyKind = z.infer<typeof DutyKind>;
 
