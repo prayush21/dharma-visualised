@@ -8,11 +8,16 @@ import {
   cameraTransform,
   fitBox,
   frameBox,
+  labelStepCss,
   lerpCamera,
+  lodForStep,
+  nameScale,
   panBy,
+  zoomStep,
   zoomAt,
   type Box,
   type Camera,
+  type LabelPlan,
   type Layout,
   type Viewport,
 } from "@/lib/layout";
@@ -21,6 +26,7 @@ import { DetailPanel } from "@/components/detail/DetailPanel";
 import type { NodeDetail as PanelDetail } from "@/lib/detail";
 import type { ThreadPath } from "@/lib/layout";
 import { ThreadLayer } from "./ThreadLayer";
+import { Minimap } from "./Minimap";
 import { NodeLayer } from "./NodeLayer";
 import { Toolbar } from "./Toolbar";
 import type { NodeDetails } from "./types";
@@ -33,6 +39,8 @@ interface Props {
   /** Rich content for the detail panel, one entry per node id. */
   panels: Record<string, PanelDetail>;
   threads: ThreadPath[];
+  /** Each label's side and the smallest zoom at which it shows (planLabels, run on the server). */
+  labels: LabelPlan;
 }
 
 /** A camera snapshot plus the viewport it was taken in; drives culling. */
@@ -51,16 +59,15 @@ const CARD_RESERVE = 460;
 const WIDE = 900;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-function lodFor(k: number): "far" | "mid" | "near" {
-  return k < 0.45 ? "far" : k < 1.1 ? "mid" : "near";
-}
+/** Show rules for every zoom step; static, so it is built once per module. */
+const LABEL_STEP_CSS = labelStepCss();
 
 /**
  * The radial canvas. Camera state lives in a ref and is written to the DOM in a
  * requestAnimationFrame batch; React only hears about the camera (for culling) at
  * most every 100ms while it moves, and once more when it settles.
  */
-export function Mandala({ layout, details, panels, threads }: Props) {
+export function Mandala({ layout, details, panels, threads, labels }: Props) {
   const reduced = useReducedMotion() ?? false;
   const reducedRef = useRef(reduced);
   useEffect(() => {
@@ -81,7 +88,8 @@ export function Mandala({ layout, details, panels, threads }: Props) {
   const lastPushRef = useRef(0);
   const settleRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const lastKRef = useRef(0);
-  const lodRef = useRef("");
+  const stepRef = useRef<number | null>(null);
+  const movingRef = useRef(false);
   const buttonsRef = useRef(new Map<string, HTMLButtonElement>());
   const selectedRef = useRef<string | null>(null);
 
@@ -112,6 +120,25 @@ export function Mandala({ layout, details, panels, threads }: Props) {
     setView({ camera: { ...camRef.current }, viewport: { ...vpRef.current } });
   }, []);
 
+  /** Runs once the camera has been still for SETTLE_MS. */
+  const settle = useCallback(() => {
+    if (movingRef.current) {
+      surfaceRef.current?.classList.remove("is-moving");
+      movingRef.current = false;
+    }
+    pushView();
+  }, [pushView]);
+
+  /** Minimap and other listeners that follow the camera without React renders. */
+  const camSubsRef = useRef(new Set<(c: Camera, vp: Viewport) => void>());
+  const subscribeCamera = useCallback((fn: (c: Camera, vp: Viewport) => void) => {
+    camSubsRef.current.add(fn);
+    if (vpRef.current.width) fn(camRef.current, vpRef.current);
+    return () => {
+      camSubsRef.current.delete(fn);
+    };
+  }, []);
+
   const apply = useCallback(() => {
     rafRef.current = 0;
     const c = camRef.current;
@@ -125,18 +152,27 @@ export function Mandala({ layout, details, panels, threads }: Props) {
       if (k !== lastKRef.current) {
         o.style.setProperty("--label-scale", String(1 / Math.sqrt(k)));
         o.style.setProperty("--k", String(k));
+        o.style.setProperty("--name-scale", String(nameScale(k)));
         lastKRef.current = k;
       }
     }
-    const lod = lodFor(k);
-    if (lod !== lodRef.current) {
-      surfaceRef.current?.setAttribute("data-lod", lod);
-      lodRef.current = lod;
+    // Semantic zoom: one attribute write per zoom bucket, never a React render.
+    const step = zoomStep(k);
+    if (step !== stepRef.current) {
+      const surface = surfaceRef.current;
+      surface?.setAttribute("data-zoom-step", String(step));
+      surface?.setAttribute("data-lod", lodForStep(step));
+      stepRef.current = step;
     }
+    if (!movingRef.current) {
+      surfaceRef.current?.classList.add("is-moving");
+      movingRef.current = true;
+    }
+    for (const fn of camSubsRef.current) fn(c, vp);
     if (performance.now() - lastPushRef.current > VIEW_THROTTLE_MS) pushView();
     clearTimeout(settleRef.current);
-    settleRef.current = setTimeout(pushView, SETTLE_MS);
-  }, [pushView]);
+    settleRef.current = setTimeout(settle, SETTLE_MS);
+  }, [pushView, settle]);
 
   /** Set the camera. `sync` writes the DOM now (used inside animation frames). */
   const setCamera = useCallback(
@@ -532,6 +568,7 @@ export function Mandala({ layout, details, panels, threads }: Props) {
       <Link className="list-link" href="/list">
         List view
       </Link>
+      <style>{LABEL_STEP_CSS}</style>
       <section
         className="mandala"
         aria-label="The Dharma Mandala wheel"
@@ -561,6 +598,7 @@ export function Mandala({ layout, details, panels, threads }: Props) {
               details={details}
               ids={ids}
               selected={selected}
+              labels={labels}
               register={register}
               onSelect={select}
               onFocusNode={onFocusNode}
@@ -574,6 +612,19 @@ export function Mandala({ layout, details, panels, threads }: Props) {
           onReset={resetView}
           onSector={flyToSector}
         />
+        {/* Hidden while the detail panel is open, which takes the same corner. */}
+        {!selected && (
+          <Minimap
+            layout={layout}
+            subscribe={subscribeCamera}
+            selected={selected}
+            onJump={(p) => flyTo({ ...(targetRef.current ?? camRef.current), x: p.x, y: p.y }, 0.45)}
+            onDragTo={(p) => {
+              stopAnim();
+              setCamera({ ...camRef.current, x: p.x, y: p.y });
+            }}
+          />
+        )}
         <div ref={cardRef} className="detail-host">
           {selected && panels[selected] && (
             <DetailPanel detail={panels[selected]} onClose={closeCard} onNavigate={select} />

@@ -124,7 +124,9 @@ scripts/              validate-data.ts (later: content pipeline)
 src/app/              routes; `/` is the wheel, `/list` the accessible list fallback
 src/components/mandala/  the radial canvas (camera, inputs, culling, threads)
 src/components/detail/   the detail panel (dharma lens, citations, source chips)
-src/lib/layout/       radial layout, camera maths, context halo, thread paths
+src/lib/layout/       radial layout, camera maths, context halo, thread paths, label
+                      plan for semantic zoom (labels.ts, text.ts)
+src/lib/minimap.ts    minimap coordinate helpers
 src/lib/detail.ts     serializable detail per node for the panel
 src/lib/schema/       zod schemas, one file per collection, common.ts for citations
 src/lib/data/         validate.ts (schema + cross-refs), index.ts (validated dataset)
@@ -144,7 +146,7 @@ tests/                node:test suites (run with tsx)
 1. Scaffold, data schema and zod validation; load the seed content; this file. (done)
 2. Radial layout engine plus pan/zoom camera; render centre, sectors, moments, tellings. (done)
 3. Detail panel with dharma lens, citations and source chips; cross-threads and context threads. (done)
-4. Semantic zoom levels and minimap.
+4. Semantic zoom levels and minimap. (done)
 5. Guided journey with "decide, then reveal".
 6. Content pipeline: pull passages from the Ganguli text, draft moments and tellings
    with an LLM, mark every item `verify` until a human confirms it.
