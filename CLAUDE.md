@@ -100,8 +100,8 @@ import of `src/lib/data` (so `next build` fails on bad data even without prebuil
   Framer Motion for camera moves and reveals.
 - Inputs: mouse drag, trackpad scroll in both axes, pinch zoom, keyboard (arrows pan,
   +/- zoom, Tab through nodes, Enter opens).
-- Accessibility: real buttons for nodes, aria labels, the list view at `/` as a
-  fallback for all content, respect `prefers-reduced-motion`.
+- Accessibility: real buttons for nodes, aria labels, the list view at `/list` as a
+  fallback for all content (the wheel is at `/`), respect `prefers-reduced-motion`.
 - Performance: smooth at 150+ nodes; cull offscreen nodes.
 
 ## Visual direction
@@ -121,7 +121,8 @@ character chooses between duties, such as the "decide" step of each journey stop
 ```
 data/                 seed content (JSON)
 scripts/              validate-data.ts (later: content pipeline)
-src/app/              routes; `/` is the list view for now
+src/app/              routes; `/` is the wheel, `/list` the accessible list fallback
+src/components/mandala/  the radial canvas (camera, inputs, culling, NodeCard)
 src/lib/schema/       zod schemas, one file per collection, common.ts for citations
 src/lib/data/         validate.ts (schema + cross-refs), index.ts (validated dataset)
 src/lib/theme.ts      palette, layer colours and labels
