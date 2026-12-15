@@ -51,6 +51,8 @@ export const HALO = {
   size: 10,
   /** Radius growth per attempt when the halo is too crowded. */
   growth: 1.08,
+  /** A context whose mean cause angle is further than this (radians) from every cause is re-anchored. */
+  maxDrift: 0.35,
 } as const;
 
 function labelSideFor(angle: number): LabelSide {
@@ -61,6 +63,11 @@ function labelSideFor(angle: number): LabelSide {
 
 /** Normalise to [0, TAU). */
 const norm = (a: number) => ((a % TAU) + TAU) % TAU;
+const angDist = (a: number, b: number) => {
+  const d = norm(a - b);
+  return Math.min(d, TAU - d);
+};
+type LayoutNodeLike = { angle: number; sector: string | null; kind: string };
 
 /** Angular gap that gives a chord of `spacing` on a ring of radius r. */
 function gapFor(spacing: number, r: number): number {
@@ -142,8 +149,25 @@ export function layoutContexts(layout: Layout, contexts: Context[]): HaloLayout 
     }
     const sector = c.characterIds.find((id) => sectorMid.has(id)) ?? null;
     let pref: number;
-    if (count > 0 && Math.hypot(sx, sy) > 1e-6 * count) pref = Math.atan2(sx, sy);
-    else if (count > 0) {
+    if (count > 0 && Math.hypot(sx, sy) > 1e-6 * count) {
+      pref = Math.atan2(sx, sy);
+      // Causes spread round the wheel can average to an angle far from all of them.
+      // Then anchor on the causes in the context's own sector (or the caused moment
+      // nearest that sector), so the node stays beside a moment it explains.
+      const caused = c.causes.map((id) => byId.get(id)).filter((n) => n && n.kind !== "centre") as LayoutNodeLike[];
+      if (Math.min(...caused.map((n) => angDist(n.angle, pref))) > HALO.maxDrift) {
+        const own = caused.filter((n) => n.sector === sector);
+        if (own.length) {
+          pref = Math.atan2(
+            own.reduce((a, n) => a + Math.sin(n.angle), 0),
+            own.reduce((a, n) => a + Math.cos(n.angle), 0),
+          );
+        } else {
+          const mid = sector ? sectorMid.get(sector)! : pref;
+          pref = caused.reduce((best, n) => (angDist(n.angle, mid) < angDist(best.angle, mid) ? n : best)).angle;
+        }
+      }
+    } else if (count > 0) {
       // Causes cancel out exactly: use the first caused moment.
       pref = byId.get(c.causes.find((id) => byId.has(id) && byId.get(id)!.kind !== "centre")!)!.angle;
     } else pref = sector ? sectorMid.get(sector)! : 0;

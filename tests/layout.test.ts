@@ -178,9 +178,9 @@ test("15 character names fit the band: no two overlap and none covers the centre
       assert.ok(far < layout.rings.moments - LAYOUT.momentSize, `${chars[i].label} reaches the moments at k=${k}`);
     }
   }
-  // The band moved out for them, and the three-character seed did not need to.
+  // The band moved out for them, and a three-character wheel did not need to.
   assert.ok(layout.rings.bandInner > LAYOUT.bandInner);
-  assert.ok(computeLayout(seed()).rings.bandInner < layout.rings.bandInner);
+  assert.ok(computeLayout(synthetic(3, 6, 2)).rings.bandInner < layout.rings.bandInner);
 });
 
 test("heavily crowded tellings stagger into two lanes and keep their spacing", () => {

@@ -56,12 +56,7 @@
     "layer": "vyasa-critical",
     "work": "BORI Critical Edition",
     "summary": "In the Critical Edition the garments keep appearing as Duhshasana pulls, but there is no prayer to Krishna and no named rescuer. The miracle is left unexplained.",
-    "citation": {
-      "kind": "vyasa",
-      "edition": "critical-edition",
-      "parva": "Sabha",
-      "note": "Confirm against the CE constituted text and its apparatus."
-    },
+    "citation": { "kind": "vyasa", "edition": "critical-edition", "parva": "Sabha", "note": "Confirm against the CE constituted text and its apparatus." },
     "status": "verify"
   },
   {
@@ -87,13 +82,7 @@
     "layer": "classical",
     "work": "Venisamhara",
     "summary": "Bhatta Narayana's Sanskrit play, whose title means \"the binding of the braid\", builds toward Bhima binding up Draupadi's hair after avenging her.",
-    "citation": {
-      "kind": "work",
-      "work": "Venisamhara",
-      "author": "Bhatta Narayana",
-      "language": "Sanskrit",
-      "note": "Act and date to be confirmed."
-    },
+    "citation": { "kind": "work", "work": "Venisamhara", "author": "Bhatta Narayana", "language": "Sanskrit", "note": "Act and date to be confirmed." },
     "status": "verify",
     "vyasaPresence": "absent"
   },
@@ -103,10 +92,7 @@
     "layer": "popular",
     "work": "Popular memory",
     "summary": "Popular memory says Draupadi vowed to leave her hair unbound until she could wash it in Duhshasana's blood, and that she did so. This vow is not clearly in Vyasa's text.",
-    "citation": {
-      "kind": "popular",
-      "note": "Common in oral and modern retellings. Check Ganguli and the CE for any statement of this vow."
-    },
+    "citation": { "kind": "popular", "note": "Common in oral and modern retellings. Check Ganguli and the CE for any statement of this vow." },
     "status": "popular-memory",
     "vyasaPresence": "absent"
   },
@@ -116,13 +102,7 @@
     "layer": "modern-literary",
     "work": "Mrityunjaya",
     "summary": "Shivaji Sawant's Marathi novel retells Karna's life largely in first-person voices, Karna's among them, with the secret of his birth at its heart.",
-    "citation": {
-      "kind": "work",
-      "work": "Mrityunjaya",
-      "author": "Shivaji Sawant",
-      "date": "1967",
-      "language": "Marathi"
-    },
+    "citation": { "kind": "work", "work": "Mrityunjaya", "author": "Shivaji Sawant", "date": "1967", "language": "Marathi" },
     "status": "verify"
   },
   {
@@ -138,6 +118,1398 @@
       "date": "1952",
       "language": "Hindi",
       "note": "Canto numbers for the Krishna and Kunti episodes to be added."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-amba-bhishma-narrates",
+    "momentId": "amba-rejected-by-shalva",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "The Critical Edition, like the vulgate, gives Amba's whole story as Bhishma's own narration to Duryodhana, offered to explain why he will not fight Shikhandi. Her grievance, her blame and her vow reach us through the voice of the man she blames.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "critical-edition",
+      "parva": "Udyoga",
+      "note": "Ambopakhyana sub-parva in the CE; confirm the frame and that the episode is kept in the constituted text."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-amba-returns-to-bhishma",
+    "momentId": "amba-rejected-by-shalva",
+    "layer": "popular",
+    "work": "Popular retellings",
+    "summary": "Many retellings have Amba go back to Hastinapura after Shalva's refusal and ask Bhishma himself to marry her, so that his vow becomes the direct cause of her vengeance. In Vyasa's account she goes to the hermits instead, and it is Parashurama who later demands that Bhishma take her back.",
+    "citation": {
+      "kind": "popular",
+      "note": "Common in oral and modern retellings and in television adaptations. Identify which retellings carry the scene, and check whether any vulgate passage has Amba ask Bhishma to marry her."
+    },
+    "status": "verify",
+    "vyasaPresence": "unclear"
+  },
+  {
+    "id": "telling-amba-tv-duel",
+    "momentId": "amba-seeks-parashurama",
+    "layer": "popular",
+    "work": "Mahabharat (TV series)",
+    "summary": "The television series stages Amba's appeal and the duel between Bhishma and his teacher Parashurama, which for many viewers is their first meeting with her story.",
+    "citation": {
+      "kind": "work",
+      "work": "Mahabharat",
+      "author": "B.R. Chopra (producer)",
+      "date": "1988 to 1990",
+      "language": "Hindi",
+      "note": "Confirm that the series shows the duel, and add the episode number."
+    },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-amba-ganga-river",
+    "momentId": "amba-pyre",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "The Critical Edition keeps Ganga's curse: half of Amba becomes the river Amba, crooked and dry for most of the year, while the other half continues her penance and receives Shiva's promise. The strange double fate belongs to the oldest recoverable text.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "critical-edition",
+      "parva": "Udyoga",
+      "note": "Confirm against the CE constituted text that Ganga's curse and the river are retained."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-amba-garland",
+    "momentId": "amba-pyre",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "A well-known retelling gives Amba a garland of ever-fresh lotuses from Kartikeya, with the promise that whoever wears it will kill Bhishma. No king dares take it, so she hangs it on Drupada's gate, where years later the child Shikhandini puts it on. The garland is not in Vyasa's account, where Shiva's promise is enough.",
+    "citation": {
+      "kind": "popular",
+      "note": "Told in C. Rajagopalachari's Mahabharata and in many oral and children's retellings; confirm the source in Rajagopalachari and check that neither Ganguli nor the CE contains the garland."
+    },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-shikhandi-ce-exchange",
+    "momentId": "shikhandi-exchange",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "The Critical Edition keeps the full story of Shikhandini's marriage, the threat of war and the exchange with the yaksha Sthunakarna, including Kubera's curse. The change of sex is part of Vyasa's text as reconstructed, and the text treats Shikhandi as a man from then on.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "critical-edition",
+      "parva": "Udyoga",
+      "note": "Confirm that the Sthunakarna episode stands in the CE constituted text."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-shikhandi-pattanaik",
+    "momentId": "shikhandi-exchange",
+    "layer": "modern-literary",
+    "work": "Shikhandi: And Other Tales They Don't Tell You",
+    "summary": "Devdutt Pattanaik's book retells Shikhandi's story alongside other tales of gender change and same-sex love in Hindu lore, and reads it as evidence that the tradition made room for lives outside a fixed male and female.",
+    "citation": { "kind": "work", "work": "Shikhandi: And Other Tales They Don't Tell You", "author": "Devdutt Pattanaik", "date": "2014", "language": "English" },
+    "status": "verify"
+  },
+  {
+    "id": "telling-shikhandi-shield",
+    "momentId": "shikhandi-before-bhishma",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "Popular retellings often call Shikhandi a eunuch and remember him only as the shield Arjuna hid behind. Vyasa tells of a man who was born female, who commands one of the Pandava armies and who strikes Bhishma with his own arrows; it is Bhishma, inside the story, who insists on seeing him as a woman.",
+    "citation": {
+      "kind": "popular",
+      "note": "Widespread in oral retellings and adaptations. Check the terms Ganguli and the CE use for Shikhandi, and how often the battle books describe him fighting."
+    },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-shikhandi-andha-yug",
+    "momentId": "shikhandi-night-raid",
+    "layer": "modern-literary",
+    "work": "Andha Yug",
+    "summary": "Dharamvir Bharati's verse play sets the night raid inside the ruin of the war's last day, through Ashvatthama, whose grief for his father turns to slaughter. The killing of the sleeping Panchalas becomes a picture of a whole age gone blind.",
+    "citation": {
+      "kind": "work",
+      "work": "Andha Yug",
+      "author": "Dharamvir Bharati",
+      "date": "1954",
+      "language": "Hindi",
+      "note": "Check how directly Shikhandi is named in the play's account of the raid."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-arjuna-tagore-chitrangada",
+    "momentId": "arjuna-breaks-the-rule",
+    "layer": "modern-literary",
+    "work": "Chitrangada",
+    "summary": "Rabindranath Tagore's verse play takes one meeting from Arjuna's exile, with the warrior princess of Manipur, and turns it into a drama about whether love is won by beauty or by one's true self. Chitrangada asks the gods for a borrowed beauty, wins Arjuna, and finally reveals herself as she is. Vyasa's version is brief and centres on Arjuna's bargain with her father over their son.",
+    "citation": {
+      "kind": "work",
+      "work": "Chitrangada",
+      "author": "Rabindranath Tagore",
+      "date": "1892",
+      "language": "Bengali",
+      "note": "Later reworked by Tagore as a dance drama (1936); confirm dates."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-arjuna-ulupi-reading",
+    "momentId": "arjuna-breaks-the-rule",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "The Ulupi episode, in which the Naga princess persuades Arjuna that his vow of chastity in exile concerned Draupadi alone, appears to belong to the Critical Edition's text rather than to vulgate additions. It is the epic's own example of a vow being read for its purpose instead of its letter.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "critical-edition",
+      "parva": "Adi",
+      "note": "Confirm that the Ulupi and Chitrangada episodes are in the CE constituted text, and whether the CE agrees with Ganguli on twelve years."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-arjuna-kalakeyavadham",
+    "momentId": "arjuna-urvashi",
+    "layer": "regional",
+    "work": "Kalakeyavadham (Kathakali)",
+    "summary": "The Kathakali play Kalakeyavadham stages Arjuna's visit to Indra's heaven, and its scene of Urvashi's love and her curse is one of the best known in the repertoire. The stage version dwells on Urvashi's longing as much as on Arjuna's refusal.",
+    "citation": {
+      "kind": "work",
+      "work": "Kalakeyavadham",
+      "author": "Kottayam Thampuran",
+      "date": "17th century",
+      "language": "Malayalam",
+      "note": "Attribution and the scene's place in the play to be confirmed."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-arjuna-pancharatra-brihannala",
+    "momentId": "arjuna-urvashi",
+    "layer": "classical",
+    "work": "Pancharatra",
+    "summary": "Bhasa's Sanskrit play is set around the cattle raid on Virata's kingdom, where Arjuna, still disguised as the dancing master Brihannala, rides out as Uttara's charioteer. The play invents a happier frame than Vyasa's: Drona asks for the Pandavas' share, and Duryodhana agrees if they are found within five nights.",
+    "citation": {
+      "kind": "work",
+      "work": "Pancharatra",
+      "author": "attributed to Bhasa",
+      "language": "Sanskrit",
+      "note": "Date of the Bhasa plays is debated; confirm details of Brihannala's scenes."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-arjuna-ce-gita",
+    "momentId": "arjuna-despair",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "The Critical Edition keeps the whole Bhagavad Gita, eighteen chapters, inside Bhishma Parva, with Arjuna's despair in the first chapter. The text is among the best attested parts of the epic, though a Kashmiri recension carries some additional verses.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "critical-edition",
+      "parva": "Bhishma",
+      "note": "Confirm the CE adhyaya range and the status of the Kashmiri recension's extra verses."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-arjuna-brook-gita",
+    "momentId": "arjuna-despair",
+    "layer": "modern-literary",
+    "work": "The Mahabharata (Peter Brook)",
+    "summary": "Peter Brook's stage production and its later film compress the Gita into a short, quiet exchange between Krishna and Arjuna, played as a moment of stillness before the battle.",
+    "citation": {
+      "kind": "work",
+      "work": "The Mahabharata",
+      "author": "Peter Brook and Jean-Claude Carriere",
+      "date": "1985",
+      "language": "French (stage); English (1989 film)",
+      "note": "Confirm how the Gita scene is handled in the stage and film versions."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-arjuna-shikhandi-as-shield",
+    "momentId": "arjuna-behind-shikhandi",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "Popular retellings often reduce Shikhandi to a shield that Arjuna hides behind. In Vyasa Shikhandi also shoots Bhishma, and Bhishma ignores those arrows while saying that the arrows that truly wound him are Arjuna's.",
+    "citation": { "kind": "popular", "note": "Common in oral and screen retellings. Check Bhishma's words about the two sets of arrows in Ganguli and the CE." },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-arjuna-pampa",
+    "momentId": "arjuna-kills-karna",
+    "layer": "regional",
+    "work": "Vikramarjuna Vijaya",
+    "summary": "Pampa's Kannada epic, also called the Pampa Bharata, makes Arjuna its hero and identifies him with the poet's patron, the Chalukya king Arikesari, and ends with Arjuna crowned. Even so, it is remembered for its warm portrait of Karna, whose death it mourns.",
+    "citation": {
+      "kind": "work",
+      "work": "Vikramarjuna Vijaya",
+      "author": "Pampa",
+      "date": "c. 941",
+      "language": "Kannada",
+      "note": "Confirm the treatment of Karna's death and the coronation of Arjuna."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-arjuna-rashmirathi-death",
+    "momentId": "arjuna-kills-karna",
+    "layer": "modern-literary",
+    "work": "Rashmirathi",
+    "summary": "Dinkar's Hindi poem closes with Karna's last battle and gives the killing of a man struggling with his wheel the weight of an injustice, while still letting Krishna make his case.",
+    "citation": {
+      "kind": "work",
+      "work": "Rashmirathi",
+      "author": "Ramdhari Singh Dinkar",
+      "date": "1952",
+      "language": "Hindi",
+      "note": "Confirm which canto narrates Karna's death and how Krishna's argument is presented."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-arjuna-chariot-pushed-back",
+    "momentId": "arjuna-kills-karna",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "A widely told story says Karna's arrows drove Arjuna's chariot back a short way, and that Krishna praised Karna for it, since the chariot carried Krishna himself and Hanuman on the banner. The story is not found in Vyasa's text.",
+    "citation": { "kind": "popular", "note": "Common in oral and devotional retellings; not found in Ganguli. Trace where it first appears." },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-arjuna-dambhodbhava",
+    "momentId": "arjuna-kills-karna",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "Some retellings make Karna the rebirth of a demon with a thousand coats of armour, fought in an earlier age by Nara and Narayana, so that Arjuna and Krishna finish an ancient battle. Vyasa's Udyoga Parva does tell of a proud king Dambhodbhava humbled by Nara and Narayana, but without the armour or the link to Karna.",
+    "citation": {
+      "kind": "popular",
+      "note": "Trace the source of the thousand-armour demon story (folk and later devotional tellings); confirm the Dambhodbhava episode in Udyoga Parva."
+    },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-drona-own-account",
+    "momentId": "drona-drupada-insult",
+    "layer": "vulgate",
+    "work": "Vulgate Adi Parva",
+    "summary": "In Ganguli, Drona tells Bhishma his story himself: Drupada had sworn as a boy that his kingdom would be Drona's to enjoy, and years later Drona's son wept for milk and was fooled by rice flour stirred in water. These details make his grievance personal and his poverty vivid. Their exact wording in the Critical Edition still needs checking.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Confirm the boyhood promise and the milk episode in Ganguli, and whether the Critical Edition keeps both."
+    },
+    "status": "verify",
+    "vyasaPresence": "unclear"
+  },
+  {
+    "id": "telling-drona-tv-drupada",
+    "momentId": "drona-drupada-insult",
+    "layer": "popular",
+    "work": "Mahabharat (TV series)",
+    "summary": "The television series stages Drona's humiliation in Drupada's court and the princes' capture of Drupada as a turning point, setting up the Panchala feud that runs to Drona's death.",
+    "citation": {
+      "kind": "work",
+      "work": "Mahabharat",
+      "author": "B.R. Chopra (producer)",
+      "date": "1988 to 1990",
+      "language": "Hindi",
+      "note": "Episode numbers and the exact staging to be checked."
+    },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-drona-thumbless-archers",
+    "momentId": "drona-ekalavya",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "A widely repeated belief holds that some Bhil and other Adivasi archers draw the bow without using the thumb, in memory of Ekalavya. Vyasa's text says only that Ekalavya shot with his fingers afterwards, less swiftly.",
+    "citation": {
+      "kind": "popular",
+      "note": "Circulates in oral accounts and popular writing. Trace which communities and sources report it before presenting it as practice."
+    },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-drona-ekalavya-modern-readings",
+    "momentId": "drona-ekalavya",
+    "layer": "popular",
+    "work": "Modern readings of Ekalavya",
+    "summary": "In modern Indian writing and public debate Ekalavya has become a figure for talent shut out by caste, and Drona's fee a figure for the system that excludes it. The episode itself is in Vyasa; the reading is new, and differs from the epic's own focus on Ekalavya's devotion.",
+    "citation": { "kind": "popular", "note": "Identify specific Dalit and Adivasi literary works and essays that carry this reading before naming any." },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-drona-abhimanyu-womb",
+    "momentId": "drona-abhimanyu",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "Popular memory says Abhimanyu learned how to enter the wheel formation while still in his mother Subhadra's womb, hearing Arjuna explain it, and never learned the way out because Subhadra fell asleep. In Vyasa, Abhimanyu says only that his father taught him to enter but not to leave.",
+    "citation": {
+      "kind": "popular",
+      "note": "Very common in oral and screen retellings. Check Ganguli and regional versions for any form of the womb story before calling it absent outright."
+    },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-drona-pandav-lila-chakravyuha",
+    "momentId": "drona-abhimanyu",
+    "layer": "regional",
+    "work": "Pandav Lila of Garhwal",
+    "summary": "In the Pandav Lila performances of Garhwal, the wheel formation is reported to be staged as a public event, with the formation laid out on the ground and Abhimanyu's entry and death enacted within it.",
+    "citation": {
+      "kind": "popular",
+      "note": "Confirm from ethnographic accounts of Pandav Lila (for example William Sax's work) how the chakravyuha is performed and where."
+    },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-drona-ce-death",
+    "momentId": "drona-lays-down-arms",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "The Critical Edition keeps the frame that softens and complicates the killing: the seers who tell Drona to lay down his arms, and his departure in yoga before Dhrishtadyumna's sword falls, so that the beheading strikes a body already empty.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "critical-edition",
+      "parva": "Drona",
+      "note": "Confirm the seers' speech and the yogic departure in the CE constituted text, and note any vulgate additions."
+    },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-drona-andha-yug",
+    "momentId": "drona-lays-down-arms",
+    "layer": "modern-literary",
+    "work": "Andha Yug",
+    "summary": "Dharamvir Bharati's verse play, set on the last day of the war and after, makes Ashvatthama's bitterness at his father's deceitful death a driving force. The lie that disarmed Drona becomes a sign of an age in which both sides have lost their way.",
+    "citation": { "kind": "work", "work": "Andha Yug", "author": "Dharamvir Bharati", "date": "1954", "language": "Hindi" },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-duryodhana-rashmirathi-tournament",
+    "momentId": "duryodhana-crowns-karna",
+    "layer": "modern-literary",
+    "work": "Rashmirathi",
+    "summary": "Dinkar's poem opens at the tournament, where Karna is shamed for his birth and Duryodhana raises him up. The poem makes the crowning a protest of merit against caste, and Duryodhana its unexpected champion.",
+    "citation": {
+      "kind": "work",
+      "work": "Rashmirathi",
+      "author": "Ramdhari Singh Dinkar",
+      "date": "1952",
+      "language": "Hindi",
+      "note": "Believed to be the first canto; confirm."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-duryodhana-mrityunjaya-friendship",
+    "momentId": "duryodhana-crowns-karna",
+    "layer": "modern-literary",
+    "work": "Mrityunjaya",
+    "summary": "Sawant's novel gives Duryodhana a voice of his own among its narrators and makes the crowning the start of a friendship Karna will not betray, even when he learns the truth of his birth.",
+    "citation": {
+      "kind": "work",
+      "work": "Mrityunjaya",
+      "author": "Shivaji Sawant",
+      "date": "1967",
+      "language": "Marathi",
+      "note": "Confirm which section narrates the tournament and in whose voice."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-duryodhana-scattered-beads",
+    "momentId": "duryodhana-crowns-karna",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "A widely told story has Karna playing dice with Duryodhana's wife, often named Bhanumati. When she rises at her husband's entrance, Karna catches at her and her bead string breaks. Duryodhana only asks whether he should gather the beads or string them. The story is told to show the trust between the two friends; it is not in Vyasa, where Duryodhana's wife is barely present.",
+    "citation": {
+      "kind": "popular",
+      "note": "Common in oral and modern retellings. Not found in Ganguli or the Critical Edition. Trace which regional or later work first tells it, and where the name Bhanumati enters (she appears in Venisamhara)."
+    },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-duryodhana-tv-lacquer-house",
+    "momentId": "duryodhana-lacquer-house",
+    "layer": "popular",
+    "work": "Mahabharat (TV series)",
+    "summary": "The television series stages the house of lac as a palace intrigue in which Shakuni does much of the planning and Duryodhana is his eager accomplice. In Vyasa the plot is Duryodhana's own, made with Karna, Shakuni and Duhshasana.",
+    "citation": {
+      "kind": "work",
+      "work": "Mahabharat",
+      "author": "B.R. Chopra (producer)",
+      "date": "1988 to 1990",
+      "language": "Hindi",
+      "note": "Episode numbers to be added; confirm how far the series gives the plan to Shakuni rather than Duryodhana."
+    },
+    "status": "verify",
+    "vyasaPresence": "unclear"
+  },
+  {
+    "id": "telling-duryodhana-palace-laughter",
+    "momentId": "duryodhana-humiliated-in-maya-sabha",
+    "layer": "modern-literary",
+    "work": "The Palace of Illusions",
+    "summary": "Divakaruni's Draupadi, who narrates the novel, laughs when Duryodhana falls into the pool, and comes to see that moment as one of the causes of what follows in the sabha. The novel takes on the popular version and makes it a question of her own conscience.",
+    "citation": { "kind": "work", "work": "The Palace of Illusions", "author": "Chitra Banerjee Divakaruni", "date": "2008", "language": "English" },
+    "status": "verify",
+    "vyasaPresence": "unclear"
+  },
+  {
+    "id": "telling-duryodhana-hundred-and-five",
+    "momentId": "duryodhana-gandharvas",
+    "layer": "vulgate",
+    "work": "Vulgate Vana Parva",
+    "summary": "When Bhima is glad to hear of Duryodhana's capture, Yudhishthira rebukes him: among themselves the cousins are five against a hundred, but against outsiders they are a hundred and five. The saying is often quoted to show Yudhishthira's sense of family. Whether the Critical Edition keeps the exact line needs checking.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Vana",
+      "note": "Ghosha-yatra section; confirm the wording in Ganguli and its presence in the Critical Edition."
+    },
+    "status": "verify",
+    "vyasaPresence": "unclear"
+  },
+  {
+    "id": "telling-duryodhana-dutavakya",
+    "momentId": "duryodhana-needle-point",
+    "layer": "classical",
+    "work": "Dutavakya",
+    "summary": "Bhasa's one-act play stages Krishna's embassy. Duryodhana receives him while admiring a painting of Draupadi being dragged into the sabha, refuses to yield the kingdom, and tries to have Krishna bound; Krishna reveals his divine form and his weapons appear in person. The embassy and the refusal are Vyasa's; the painting and the embodied weapons are Bhasa's.",
+    "citation": {
+      "kind": "work",
+      "work": "Dutavakya",
+      "author": "Bhasa (attributed)",
+      "language": "Sanskrit",
+      "note": "Date and attribution debated, as for all the Trivandrum plays."
+    },
+    "status": "verify",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-duryodhana-pancharatra",
+    "momentId": "duryodhana-needle-point",
+    "layer": "classical",
+    "work": "Pancharatra",
+    "summary": "In Bhasa's Pancharatra, Drona asks Duryodhana as his teacher's fee to give the Pandavas their share. Duryodhana agrees, on condition that they are found within five nights. They are found, and he keeps his word, so the play ends in peace instead of war. It imagines the Duryodhana who could have said yes.",
+    "citation": { "kind": "work", "work": "Pancharatra", "author": "Bhasa (attributed)", "language": "Sanskrit", "note": "Date and attribution debated." },
+    "status": "verify",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-duryodhana-knows-dharma",
+    "momentId": "duryodhana-needle-point",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "A Sanskrit verse often put in Duryodhana's mouth says: I know dharma but have no inclination to it; I know adharma but cannot turn from it. It is widely quoted as his self-portrait, but it comes from a later devotional anthology and is not in the Mahabharata.",
+    "citation": {
+      "kind": "popular",
+      "note": "Usually traced to the Pandava Gita (Prapanna Gita), a later anthology of verses. Confirm the source and that the verse is absent from Ganguli and the Critical Edition."
+    },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-duryodhana-urubhanga",
+    "momentId": "duryodhana-broken-thigh",
+    "layer": "classical",
+    "work": "Urubhanga",
+    "summary": "Bhasa's one-act play, \"the breaking of the thigh\", makes Duryodhana its tragic centre. Dying, he takes leave of his blind parents and his young son, tries to turn Ashvatthama from revenge, and sees a heavenly chariot come for him. It is often cited as a rare Sanskrit play that shows a hero's death on stage.",
+    "citation": { "kind": "work", "work": "Urubhanga", "author": "Bhasa (attributed)", "language": "Sanskrit", "note": "Date and attribution debated." },
+    "status": "verify",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-duryodhana-gandhari-gaze",
+    "momentId": "duryodhana-broken-thigh",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "A popular story says Gandhari, unbinding her eyes for the only time, told Duryodhana to come before her naked so that her gaze could make his body unbreakable. Krishna shamed him into covering his loins, so his thighs alone stayed vulnerable. Vyasa has no such scene; there the thigh is the target of Bhima's vow and Maitreya's curse.",
+    "citation": {
+      "kind": "popular",
+      "note": "Widespread in oral, comic-book and television retellings. Not found in Ganguli or the Critical Edition. Trace the regional source."
+    },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-duryodhana-draupadi-amman",
+    "momentId": "duryodhana-broken-thigh",
+    "layer": "regional",
+    "work": "Draupadi Amman festivals",
+    "summary": "In the festivals of the goddess Draupadi in Tamil Nadu, the last day is a ritual battlefield. A large earthen figure of Duryodhana lies on the ground, Bhima breaks its thigh, and Draupadi's hair is bound up, closing the vow of the sabha. The thigh-breaking follows Vyasa; the rite and the binding of the hair belong to the cult.",
+    "citation": {
+      "kind": "popular",
+      "note": "Described in Alf Hiltebeitel's studies of the Draupadi cult. Confirm the details of the rite and which festivals perform it."
+    },
+    "status": "verify",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-duryodhana-andha-yug",
+    "momentId": "duryodhana-broken-thigh",
+    "layer": "modern-literary",
+    "work": "Andha Yug",
+    "summary": "Dharamvir Bharati's verse play opens on the last day of the war. The unfair blow that fells Duryodhana feeds Ashvatthama's rage, and the play asks whether either side kept dharma at the end.",
+    "citation": {
+      "kind": "work",
+      "work": "Andha Yug",
+      "author": "Dharamvir Bharati",
+      "date": "1954",
+      "language": "Hindi",
+      "note": "Confirm which act treats the news of Duryodhana's fall."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-gandhari-blindfold-critical",
+    "momentId": "gandhari-blindfold",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "The Critical Edition keeps the blindfold and gives the same reason: devoted to her husband, she would not be superior to him. The act is brief in the text, a few lines in the account of the Kuru marriages.",
+    "citation": { "kind": "vyasa", "edition": "critical-edition", "parva": "Adi", "note": "Confirm the verse in the CE constituted text." },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-gandhari-yuganta",
+    "momentId": "gandhari-blindfold",
+    "layer": "modern-literary",
+    "work": "Yuganta",
+    "summary": "Irawati Karve's essays read the epic's people as human beings with mixed motives. Her portrait of Gandhari questions the blindfold, seeing in it a proud woman's answer to a marriage she did not choose, paid for with the sight her family needed.",
+    "citation": {
+      "kind": "work",
+      "work": "Yuganta",
+      "author": "Irawati Karve",
+      "date": "1967",
+      "language": "Marathi",
+      "note": "Confirm that Karve's Gandhari essay makes this reading, and quote it, before publishing."
+    },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-gandhari-shakuni-grievance",
+    "momentId": "gandhari-blindfold",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "Popular retellings say Gandhara was forced into the match, and that Shakuni stayed at Hastinapura to avenge his sister. Some versions add that her horoscope required a first marriage to a goat, that the Kurus imprisoned and starved her family on learning of it, and that Shakuni's dice were made from his father's bones. None of this is in Vyasa, where Subala agrees to the marriage.",
+    "citation": {
+      "kind": "popular",
+      "note": "Circulates in oral retellings and on television. Trace which retellings carry the goat marriage and the dice of bones; confirm their absence from Ganguli and the CE."
+    },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-gandhari-two-boons",
+    "momentId": "gandhari-strikes-womb",
+    "layer": "vulgate",
+    "work": "Vulgate Adi Parva",
+    "summary": "Ganguli's text gives two sources for the hundred sons: an earlier boon from Shiva, mentioned when Bhishma seeks her, and Vyasa's boon during her pregnancy. As Vyasa divides the flesh, Gandhari also wishes for a daughter, and Duhshala is born from the extra part. Whether either detail is vulgate-only is not yet checked.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Check how the CE treats the Shiva boon and the daughter passage; it may keep both."
+    },
+    "status": "verify",
+    "vyasaPresence": "unclear"
+  },
+  {
+    "id": "telling-gandhari-gaze-armour",
+    "momentId": "gandhari-victory-to-dharma",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "In a widely told story, Gandhari asks Duryodhana to come before her unclothed on the eve of his duel with Bhima, so that her gaze, held back for a lifetime, can make his body invulnerable. Krishna meets him on the way and shames him into covering his loins, so the thighs stay unprotected, and that is where Bhima strikes. The story is not in the Critical Edition, and as far as can be determined not in Ganguli either; in Vyasa the thigh is the target because of Bhima's vow in the dice-game sabha.",
+    "citation": {
+      "kind": "popular",
+      "note": "Very widespread in oral retellings, children's books and television adaptations. High confidence it is absent from the CE; search Ganguli's Shalya and Stri Parvas to confirm it is also absent from the vulgate, and trace the earliest retelling (possibly a regional epic)."
+    },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-gandhari-motto",
+    "momentId": "gandhari-victory-to-dharma",
+    "layer": "popular",
+    "work": "Supreme Court of India motto",
+    "summary": "The words yato dharmas tato jayah, where dharma is there is victory, are the motto of the Supreme Court of India. The phrase occurs several times in the epic, spoken by more than one character, and Gandhari's use of it to her son is among the best known.",
+    "citation": {
+      "kind": "popular",
+      "note": "Confirm the motto's wording, and list the other places the phrase occurs in the epic before tying it to Gandhari alone."
+    },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-gandhari-glance-critical",
+    "momentId": "gandhari-glance",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "The Critical Edition keeps the glance: through a gap in the cloth her eyes fall on the tips of Yudhishthira's toes and his fine nails become marred. The scene's power rests on how little she sees.",
+    "citation": { "kind": "vyasa", "edition": "critical-edition", "parva": "Stri", "note": "Confirm the verse and the word used for the damaged nails." },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-gandhari-curse-critical",
+    "momentId": "gandhari-curses-krishna",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "The Critical Edition keeps the curse and Krishna's calm acceptance, including his remark that the Vrishnis could be destroyed by no one but himself, and his reply that the Kurus fell through Gandhari's own fault.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "critical-edition",
+      "parva": "Stri",
+      "note": "Confirm Krishna's rebuke is in the CE constituted text and not only in the vulgate."
+    },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-gandhari-andha-yug",
+    "momentId": "gandhari-curses-krishna",
+    "layer": "modern-literary",
+    "work": "Andha Yug",
+    "summary": "Dharamvir Bharati's verse play, set on the last day of the war and after, makes Gandhari's bitterness one of its centres. She curses Krishna, and Krishna accepts the curse, taking on himself the suffering of the war. The play reads the whole age as blind.",
+    "citation": {
+      "kind": "work",
+      "work": "Andha Yug",
+      "author": "Dharamvir Bharati",
+      "date": "1954",
+      "language": "Hindi",
+      "note": "Act numbers for the curse scene to be added."
+    },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-krishna-shishupalavadha",
+    "momentId": "krishna-first-honour",
+    "layer": "classical",
+    "work": "Shishupalavadha",
+    "summary": "Magha's Sanskrit court epic makes the killing of Shishupala its whole subject, expanding a few chapters of the Sabha Parva into a long poem of counsel, journey, assembly and battle. It became one of the classical models of Sanskrit poetry.",
+    "citation": {
+      "kind": "work",
+      "work": "Shishupalavadha",
+      "author": "Magha",
+      "language": "Sanskrit",
+      "note": "Date usually given as c. 7th to 8th century; confirm. Canto structure to be checked."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-krishna-bhagavata-jaya-vijaya",
+    "momentId": "krishna-first-honour",
+    "layer": "classical",
+    "work": "Bhagavata Purana",
+    "summary": "When Yudhishthira asks how a man who hated Krishna could merge into him at death, Narada explains that Shishupala was Vishnu's doorkeeper, cursed to be born three times as his enemy. Unbroken hatred kept his mind fixed on God as surely as devotion would have.",
+    "citation": {
+      "kind": "work",
+      "work": "Bhagavata Purana",
+      "language": "Sanskrit",
+      "note": "Narada's account to Yudhishthira, usually placed in Book 7; confirm."
+    },
+    "status": "verify",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-krishna-cut-finger",
+    "momentId": "krishna-first-honour",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "Popular memory says Krishna cut his finger on his discus when he killed Shishupala, and Draupadi tore a strip from her sari to bind it. He promised to repay every thread, and the endless sari in the dice-game sabha is told as that repayment. The episode is not in Vyasa's text.",
+    "citation": {
+      "kind": "popular",
+      "note": "Widespread in oral, devotional and television retellings; not found in Ganguli or the Critical Edition. Trace its earliest written source."
+    },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-krishna-dutavakya",
+    "momentId": "krishna-peace-mission",
+    "layer": "classical",
+    "work": "Dutavakya",
+    "summary": "This one-act Sanskrit play attributed to Bhasa stages the embassy from Duryodhana's side. Before Krishna arrives, Duryodhana admires a painting of Draupadi being dragged into the sabha; he refuses the envoy and tries to have him bound, and Krishna's weapons appear in person to defend him.",
+    "citation": {
+      "kind": "work",
+      "work": "Dutavakya",
+      "author": "Bhasa (attributed)",
+      "language": "Sanskrit",
+      "note": "One of the Trivandrum plays; confirm the painting scene and the appearance of the weapons."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-krishna-vidura-feast",
+    "momentId": "krishna-peace-mission",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "Krishna refuses Duryodhana's feast and eats at Vidura's simple house. In a well-loved devotional story Vidura's wife, overcome with joy, feeds him banana peels and throws away the fruit, and he eats them gladly. Vyasa has Krishna lodge and eat with Vidura, but the banana story is later tradition.",
+    "citation": { "kind": "popular", "note": "Common in devotional song and oral retelling; not in Ganguli or the Critical Edition. Trace the source." },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-krishna-five-villages",
+    "momentId": "krishna-peace-mission",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "Many retellings have Krishna himself ask the Kuru court for just five villages, one for each brother, and Duryodhana answer that he will not give even a needle's point of land. In Vyasa the offer of five villages is Yudhishthira's, sent through Sanjaya; whether Krishna repeats it in the court needs checking.",
+    "citation": {
+      "kind": "popular",
+      "note": "Check Ganguli's Udyoga Parva for where the five villages are named and by whom, and whether Krishna's speech in the assembly mentions them."
+    },
+    "status": "verify",
+    "vyasaPresence": "unclear"
+  },
+  {
+    "id": "telling-krishna-rashmirathi-offer",
+    "momentId": "krishna-tempts-karna",
+    "layer": "modern-literary",
+    "work": "Rashmirathi",
+    "summary": "Dinkar's poem gives Krishna's embassy and his offer to Karna great force. Krishna's warning to the Kaurava court is still recited on its own, and Karna's answer to Krishna, that he is made by his deeds and his friendships and not by his birth, is one of the poem's high points.",
+    "citation": {
+      "kind": "work",
+      "work": "Rashmirathi",
+      "author": "Ramdhari Singh Dinkar",
+      "date": "1952",
+      "language": "Hindi",
+      "note": "Usually placed in the third canto; confirm."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-krishna-anugita",
+    "momentId": "krishna-gita",
+    "layer": "vyasa-critical",
+    "work": "Anugita",
+    "summary": "After the war Arjuna asks Krishna to repeat the teaching of the battlefield, since he has forgotten it. Krishna reproaches him and says he cannot speak it again in the same way, having spoken then in a state of yoga, and gives a different teaching instead. The Critical Edition keeps the Anugita.",
+    "citation": { "kind": "vyasa", "edition": "critical-edition", "parva": "Ashvamedhika", "note": "Anugita sub-parva; confirm." },
+    "status": "verify"
+  },
+  {
+    "id": "telling-krishna-jnaneshwari",
+    "momentId": "krishna-gita",
+    "layer": "regional",
+    "work": "Dnyaneshwari",
+    "summary": "Jnaneshwar's Marathi verse commentary carried the Gita out of Sanskrit into a spoken language. It reads Krishna's teaching as a path of devotion and knowledge open to ordinary people, and became a foundation of the Varkari tradition.",
+    "citation": {
+      "kind": "work",
+      "work": "Jnaneshwari (Bhavartha Dipika)",
+      "author": "Jnaneshwar",
+      "language": "Marathi",
+      "note": "Traditionally dated 1290 (Shaka 1212); confirm.",
+      "date": "1290"
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-krishna-anasakti-yoga",
+    "momentId": "krishna-gita",
+    "layer": "modern-literary",
+    "work": "Anasakti Yoga",
+    "summary": "Gandhi translated and commented on the Gita as a guide to selfless action, and read its battlefield as the war between good and evil within each person. His reading sets aside the literal war that the epic describes.",
+    "citation": { "kind": "work", "work": "Anasakti Yoga", "author": "M.K. Gandhi", "language": "Gujarati", "note": "Date of first publication to be confirmed." },
+    "status": "verify"
+  },
+  {
+    "id": "telling-krishna-bhishma-stuti",
+    "momentId": "krishna-takes-up-the-wheel",
+    "layer": "classical",
+    "work": "Bhagavata Purana",
+    "summary": "Dying on his bed of arrows, Bhishma praises Krishna and remembers him rushing at him with the wheel, setting aside his own promise to make Bhishma's promise true. The Bhagavata turns the broken vow into a sign of Krishna's love for his devotee.",
+    "citation": { "kind": "work", "work": "Bhagavata Purana", "language": "Sanskrit", "note": "Bhishma's praise of Krishna, usually placed in Book 1; confirm." },
+    "status": "verify"
+  },
+  {
+    "id": "telling-krishna-bhishma-vow",
+    "momentId": "krishna-takes-up-the-wheel",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "Popular retellings say Bhishma swore that he would make Krishna break his vow and take up arms, so that both could not keep their word, and Krishna chose to let his own word break. Vyasa records the charge but no such vow by Bhishma.",
+    "citation": {
+      "kind": "popular",
+      "note": "Common in oral and television retellings; not found in Ganguli or the Critical Edition. Trace which retellings introduced Bhishma's counter-vow."
+    },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-krishna-venisamhara-ashvatthama",
+    "momentId": "krishna-drona-stratagem",
+    "layer": "classical",
+    "work": "Venisamhara",
+    "summary": "Bhatta Narayana's play shows the stratagem through the son it wronged. Ashvatthama learns that his father was killed through a lie while defenceless, quarrels bitterly with Karna, and swears revenge.",
+    "citation": {
+      "kind": "work",
+      "work": "Venisamhara",
+      "author": "Bhatta Narayana",
+      "language": "Sanskrit",
+      "note": "Act and date to be confirmed. Vyasa has an earlier clash between Ashvatthama and Karna in the Drona Parva, before Drona's death; compare how the play places and motivates the quarrel."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-krishna-andha-yug",
+    "momentId": "krishna-accepts-curse",
+    "layer": "modern-literary",
+    "work": "Andha Yug",
+    "summary": "Bharati's Hindi verse play, written in the years after Partition and the Second World War, is set on the last day of the war and after it. Gandhari curses Krishna and Krishna accepts the curse, taking the war's guilt on himself; the play closes with his death by the hunter's arrow.",
+    "citation": {
+      "kind": "work",
+      "work": "Andha Yug",
+      "author": "Dharamvir Bharati",
+      "date": "1954",
+      "language": "Hindi",
+      "note": "Confirm the date and which act carries the curse."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-krishna-bhagavata-departure",
+    "momentId": "krishna-accepts-curse",
+    "layer": "classical",
+    "work": "Bhagavata Purana",
+    "summary": "The Bhagavata tells the end of the Yadavas as Krishna's own design to lift the last burden from the earth: the sages' curse, the iron club, the slaughter at Prabhasa and the hunter Jara's arrow. Before he departs Krishna teaches his friend Uddhava. It names the sages' curse as the cause.",
+    "citation": {
+      "kind": "work",
+      "work": "Bhagavata Purana",
+      "language": "Sanskrit",
+      "note": "Book 11; confirm, and check whether Gandhari's curse is mentioned at all."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-krishna-jara-vali",
+    "momentId": "krishna-accepts-curse",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "A popular story makes the hunter Jara a rebirth of Vali, the monkey king whom Rama shot from hiding in the Ramayana. Krishna dies by the arrow of an unseen hunter, and Rama's hidden arrow is repaid. The link is not in Vyasa.",
+    "citation": { "kind": "popular", "note": "Found in later devotional and oral tradition; not in Ganguli or the Critical Edition. Trace the source." },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-krishna-sarala-jagannath",
+    "momentId": "krishna-accepts-curse",
+    "layer": "regional",
+    "work": "Sarala Mahabharata",
+    "summary": "In Sarala Das's Odia Mahabharata, Krishna's body does not burn fully on the pyre. What remains drifts to the coast at Puri and becomes the wooden image of Jagannath, so the god of Puri is tied to Krishna's death in the forest.",
+    "citation": {
+      "kind": "work",
+      "work": "Mahabharata",
+      "author": "Sarala Das",
+      "language": "Odia",
+      "note": "Usually dated to the 15th century. Confirm the episode and its details, including the role of the hunter Jara."
+    },
+    "status": "verify",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-kunti-ce-kundalaharana",
+    "momentId": "kunti-abandons-child",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "The Critical Edition keeps both accounts of the birth: the brief one in Adi Parva and the long one in Vana Parva, where Kunti pleads with Surya, he restores her maidenhood, and she weeps over the basket and commits the child to the river.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "critical-edition",
+      "parva": "Vana",
+      "note": "Confirm that the Kundalaharana episode, including Kunti's lament, stands in the CE constituted text."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-kunti-ear-birth",
+    "momentId": "kunti-abandons-child",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "A common retelling says Karna was born from Kunti's ear, so that she remained a maiden, and that this is why he was called Karna. Vyasa does not describe a birth through the ear: he says Surya restored her maidenhood after a natural birth.",
+    "citation": { "kind": "popular", "note": "Widespread in oral retellings. Not in Ganguli or the CE; check whether any Puranic or regional text carries it." },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-kunti-yuganta",
+    "momentId": "kunti-abandons-child",
+    "layer": "modern-literary",
+    "work": "Yuganta",
+    "summary": "Irawati Karve's essays read the epic's people as human beings. Her Kunti is a woman shaped by loss from childhood: given away by her own father, and then giving away her own first child.",
+    "citation": {
+      "kind": "work",
+      "work": "Yuganta",
+      "author": "Irawati Karve",
+      "language": "Marathi",
+      "note": "Confirm the essay on Kunti and the points attributed to it here, and the date of first publication."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-kunti-parva-niyoga",
+    "momentId": "kunti-niyoga",
+    "layer": "modern-literary",
+    "work": "Parva",
+    "summary": "S.L. Bhyrappa's Kannada novel removes the miracles from the epic. The sons Kunti bears in the forest are fathered by men through niyoga, and the divine names become a story told about them.",
+    "citation": {
+      "kind": "work",
+      "work": "Parva",
+      "author": "S.L. Bhyrappa",
+      "date": "1979",
+      "language": "Kannada",
+      "note": "Confirm how the novel names or identifies the fathers."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-kunti-randamoozham-niyoga",
+    "momentId": "kunti-niyoga",
+    "layer": "modern-literary",
+    "work": "Randamoozham",
+    "summary": "M.T. Vasudevan Nair's Malayalam novel, told by Bhima, treats the divine births as human unions arranged in the forest, and hints that Vidura was Yudhishthira's father.",
+    "citation": {
+      "kind": "work",
+      "work": "Randamoozham",
+      "author": "M.T. Vasudevan Nair",
+      "date": "1984",
+      "language": "Malayalam",
+      "note": "Confirm the treatment of each son's father in the novel."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-kunti-nishadin",
+    "momentId": "kunti-lacquer-house",
+    "layer": "modern-literary",
+    "work": "Kunti and the Nishadin",
+    "summary": "Mahasweta Devi's story finds Kunti in the forest at the end of her life, privately counting her wrongs, chiefly toward Karna. A Nishada woman tells her she has forgotten the greater one: the tribal woman and her five sons left to burn in the lacquer house so that a royal family could escape.",
+    "citation": {
+      "kind": "work",
+      "work": "Kunti and the Nishadin",
+      "author": "Mahasweta Devi",
+      "language": "Bengali",
+      "note": "Confirm the date of first publication and the English translation (in the collection After Kurukshetra)."
+    },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-kunti-ce-alms",
+    "momentId": "kunti-share-equally",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "The Critical Edition keeps the scene: the brothers announce their alms, Kunti answers without looking, and she is dismayed when she sees Draupadi. The unseeing word is old in the tradition, not a later addition.",
+    "citation": { "kind": "vyasa", "edition": "critical-edition", "parva": "Adi", "note": "Confirm Kunti's words and her dismay in the CE constituted text." },
+    "status": "verify"
+  },
+  {
+    "id": "telling-kunti-careless-word",
+    "momentId": "kunti-share-equally",
+    "layer": "popular",
+    "work": "Popular retellings",
+    "summary": "Popular retellings often give Kunti's careless sentence as the whole reason for the shared marriage. Vyasa makes her words only the occasion, adds Yudhishthira's fear of division among the brothers, and justifies the marriage with Draupadi's past-life boon.",
+    "citation": { "kind": "popular", "note": "Common in oral and screen retellings and school summaries; the fuller reasoning is in Adi Parva." },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-kunti-ce-vidula",
+    "momentId": "kunti-vidula",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "The Critical Edition keeps Kunti's message and the long embedded dialogue of Vidula and her son, so the call to war in a mother's voice belongs to the oldest recoverable text.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "critical-edition",
+      "parva": "Udyoga",
+      "note": "Confirm that the Vidula chapters stand in the CE constituted text."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-kunti-mrityunjaya",
+    "momentId": "kunti-reveals-karna",
+    "layer": "modern-literary",
+    "work": "Mrityunjaya",
+    "summary": "Shivaji Sawant's novel gives Kunti a narrating voice of her own among the voices around Karna, so that the secret she carries to the riverbank is told from inside her silence.",
+    "citation": {
+      "kind": "work",
+      "work": "Mrityunjaya",
+      "author": "Shivaji Sawant",
+      "date": "1967",
+      "language": "Marathi",
+      "note": "Confirm that Kunti narrates a section and what it covers."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-kunti-ce-putradarshana",
+    "momentId": "kunti-to-the-forest",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "The Critical Edition keeps Kunti's confession to Vyasa in the forest and his reassurance, and the night on which the dead of the war rise from the Ganga, Karna among them, to meet the living.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "critical-edition",
+      "parva": "Ashramavasika",
+      "note": "Confirm the confession and the Putradarshana episode in the CE constituted text."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-kunti-karna-kunti-samvad",
+    "momentId": "karna-kunti",
+    "layer": "modern-literary",
+    "work": "Karna-Kunti Samvad",
+    "summary": "Rabindranath Tagore's dramatic poem stages the meeting on the bank of the Ganga as Karna prays to the sun. Kunti claims him as her son; he answers with the wound of his abandonment and, foreseeing the Pandavas' victory, chooses to stay with the side that will lose.",
+    "citation": {
+      "kind": "work",
+      "work": "Karna-Kunti Samvad",
+      "author": "Rabindranath Tagore",
+      "language": "Bengali",
+      "note": "Confirm the date and collection (around 1900)."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-vidura-bhagavata-aryaman",
+    "momentId": "vidura-mandavya-curse",
+    "layer": "classical",
+    "work": "Bhagavata Purana",
+    "summary": "The Bhagavata Purana adds that Mandavya's curse held for a hundred years, and that while Yama lived as Vidura the god Aryaman took over his office of judging the dead.",
+    "citation": {
+      "kind": "work",
+      "work": "Bhagavata Purana",
+      "language": "Sanskrit",
+      "note": "First skandha, in the account of Vidura's return to Hastinapura after the war. Confirm the verse."
+    },
+    "status": "verify",
+    "vyasaPresence": "unclear"
+  },
+  {
+    "id": "telling-vidura-mlechchha-tongue",
+    "momentId": "vidura-coded-warning",
+    "layer": "vulgate",
+    "work": "Vulgate Adi Parva",
+    "summary": "In Ganguli's translation Vidura gives his warning in the language of the Mlechchhas, so that no one else present can follow, and Yudhishthira replies that he has understood. Kunti asks afterwards what was said. How the Critical Edition words the riddling speech still needs to be checked.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Confirm the phrase about the Mlechchha language in Ganguli and compare the Critical Edition's wording."
+    },
+    "status": "verify",
+    "vyasaPresence": "unclear"
+  },
+  {
+    "id": "telling-vidura-niti",
+    "momentId": "vidura-counsel-at-night",
+    "layer": "popular",
+    "work": "Vidura Niti",
+    "summary": "The counsel of that night circulates on its own as the Vidura Niti, a book of maxims on wisdom, statecraft and conduct, printed and recited apart from the epic. Read alone, the sayings lose their setting: a frightened king who agrees with every word and still will not act.",
+    "citation": {
+      "kind": "popular",
+      "note": "Drawn from the Prajagara sub-parva of the Udyoga Parva and widely printed as a separate book. Confirm the chapter range in Ganguli and the Critical Edition."
+    },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-vidura-bhagavata-pilgrimage",
+    "momentId": "vidura-counsel-at-night",
+    "layer": "classical",
+    "work": "Bhagavata Purana",
+    "summary": "In the Bhagavata Purana, Vidura's advice to give the Pandavas their due so angers Duryodhana that he orders him out of the palace. Vidura leaves his bow at the door and goes on a long pilgrimage, away from the war. On his travels he meets Uddhava and then the sage Maitreya, whose teaching to him fills much of the third book.",
+    "citation": {
+      "kind": "work",
+      "work": "Bhagavata Purana",
+      "language": "Sanskrit",
+      "note": "Opening chapters of the third skandha. Confirm the verses, including the bow left at the door."
+    },
+    "status": "verify",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-vidura-broken-bow",
+    "momentId": "vidura-counsel-at-night",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "Popular retellings say that when Duryodhana insulted him for welcoming Krishna, Vidura broke his bow, a weapon strong enough to have turned the war, and so stayed out of the fighting. Vyasa has no such scene: there Vidura simply does not fight.",
+    "citation": {
+      "kind": "popular",
+      "note": "Common in oral and devotional retellings, and often credited to regional epics such as the Tamil Villi Bharatam. Identify which written works carry it."
+    },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-vidura-karve-father",
+    "momentId": "vidura-merges-with-yudhishthira",
+    "layer": "modern-literary",
+    "work": "Yuganta",
+    "summary": "Irawati Karve reads the merging at Vidura's death, and the epic's insistence that both men are Dharma, as a hint that Vidura may have been Yudhishthira's natural father. She offers it as a reading of the evidence; Vyasa never says so.",
+    "citation": {
+      "kind": "work",
+      "work": "Yuganta",
+      "author": "Irawati Karve",
+      "language": "Marathi",
+      "note": "Marathi original, later translated into English by the author. Confirm the date, the chapter, and how firmly Karve states the suggestion."
+    },
+    "status": "verify",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-vidura-bhagavata-forest",
+    "momentId": "vidura-merges-with-yudhishthira",
+    "layer": "classical",
+    "work": "Bhagavata Purana",
+    "summary": "In the Bhagavata Purana, Vidura returns from his pilgrimage after the war, rebukes Dhritarashtra for living on the bounty of the sons he wronged, and leads him and Gandhari away to the forest without telling Yudhishthira. In Vyasa the departure is made openly, with Yudhishthira's reluctant leave.",
+    "citation": {
+      "kind": "work",
+      "work": "Bhagavata Purana",
+      "language": "Sanskrit",
+      "note": "First skandha. Confirm the verses and whether Kunti goes with them in this telling."
+    },
+    "status": "verify",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-yudhishthira-ce-five-indras",
+    "momentId": "yudhishthira-shared-marriage",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "The Critical Edition keeps the debate at Drupada's court and Vyasa's two justifications of the marriage: the five Indras and the woman who asked Shiva for a husband five times. Scholars have long discussed whether these stories were added to defend an unusual marriage; the edition's treatment of them should be checked against its apparatus.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "critical-edition",
+      "parva": "Adi",
+      "note": "Confirm that the Panchendra story stands in the constituted text, and note any starred or appendix passages."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-yudhishthira-palace-shared-marriage",
+    "momentId": "yudhishthira-shared-marriage",
+    "layer": "modern-literary",
+    "work": "The Palace of Illusions",
+    "summary": "Chitra Banerjee Divakaruni's novel tells the marriage in Draupadi's voice. The brothers' decision is something done to her, and she weighs Kunti's words and Yudhishthira's reasoning against her own wishes.",
+    "citation": { "kind": "work", "work": "The Palace of Illusions", "author": "Chitra Banerjee Divakaruni", "date": "2008", "language": "English" },
+    "status": "verify"
+  },
+  {
+    "id": "telling-yudhishthira-yajnaseni-shared-marriage",
+    "momentId": "yudhishthira-shared-marriage",
+    "layer": "modern-literary",
+    "work": "Yajnaseni",
+    "summary": "Pratibha Ray's Odia novel, told by Draupadi, dwells on the pain and loneliness of being divided among five husbands when she had chosen one.",
+    "citation": {
+      "kind": "work",
+      "work": "Yajnaseni",
+      "author": "Pratibha Ray",
+      "language": "Odia",
+      "note": "Confirm the date of first publication (mid 1980s)."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-yudhishthira-bone-dice",
+    "momentId": "yudhishthira-accepts-dice",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "A popular story says Shakuni's dice were made from his father's bones and would always fall as he wished, a revenge on the Kurus for the ruin of his family. Vyasa says Shakuni was a skilled and deceitful player but tells no such story.",
+    "citation": {
+      "kind": "popular",
+      "note": "Widespread in oral retellings and on screen; not found in Ganguli or the Critical Edition. Trace which retellings introduced it."
+    },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-yudhishthira-brook-game",
+    "momentId": "yudhishthira-accepts-dice",
+    "layer": "modern-literary",
+    "work": "The Mahabharata (Peter Brook)",
+    "summary": "Peter Brook and Jean-Claude Carriere's stage version names its first part \"The Game of Dice\", making Yudhishthira's acceptance of the game the hinge on which the whole story turns.",
+    "citation": {
+      "kind": "work",
+      "work": "The Mahabharata",
+      "author": "Peter Brook and Jean-Claude Carriere",
+      "date": "1985",
+      "note": "Staged first in French in 1985, later in English and as a film (1989). Confirm the part titles."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-yudhishthira-yajnaseni-stake",
+    "momentId": "yudhishthira-stakes-draupadi",
+    "layer": "modern-literary",
+    "work": "Yajnaseni",
+    "summary": "In Pratibha Ray's novel Draupadi asks how a husband devoted to dharma could treat his wife as property to be wagered, and the question shadows her relationship with Yudhishthira ever after.",
+    "citation": { "kind": "work", "work": "Yajnaseni", "author": "Pratibha Ray", "language": "Odia" },
+    "status": "verify"
+  },
+  {
+    "id": "telling-yudhishthira-palace-stake",
+    "momentId": "yudhishthira-stakes-draupadi",
+    "layer": "modern-literary",
+    "work": "The Palace of Illusions",
+    "summary": "Divakaruni's Draupadi learns she has been staked and lost while she waits in her rooms, and her anger falls on the husband who wagered her as much as on the Kauravas.",
+    "citation": { "kind": "work", "work": "The Palace of Illusions", "author": "Chitra Banerjee Divakaruni", "date": "2008", "language": "English" },
+    "status": "verify"
+  },
+  {
+    "id": "telling-yudhishthira-ce-yaksha",
+    "momentId": "yudhishthira-yaksha",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "The Critical Edition keeps the yaksha episode near the close of the forest book, which it calls the Aranyaka Parva. The questions in its constituted text should be compared with Ganguli's, which may carry verses the edition sets aside.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "critical-edition",
+      "parva": "Vana",
+      "note": "The CE calls this book the Aranyaka Parva; confirm the questions kept in the constituted text."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-yudhishthira-yaksha-prashna",
+    "momentId": "yudhishthira-yaksha",
+    "layer": "popular",
+    "work": "Yaksha Prashna",
+    "summary": "The questions and answers circulate on their own as the Yaksha Prashna, recited and taught as a short text of practical wisdom, often without the deaths, the choice of Nakula or Dharma's test that frame them in the epic.",
+    "citation": { "kind": "popular", "note": "Printed and recited separately in many languages; identify representative editions." },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-yudhishthira-ce-half-truth",
+    "momentId": "yudhishthira-half-truth",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "In the Critical Edition Yudhishthira says Ashvatthama is slain and speaks the word for elephant indistinctly, and his chariot sinks to the earth. The famous half-line \"man or elephant\" is not clearly part of this text.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "critical-edition",
+      "parva": "Drona",
+      "note": "Confirm the exact Sanskrit of Yudhishthira's words in the constituted text and the apparatus."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-yudhishthira-naro-va-kunjaro",
+    "momentId": "yudhishthira-half-truth",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "Popular memory gives Yudhishthira the words \"Ashvatthama hatah, naro va kunjaro va\": Ashvatthama is dead, whether man or elephant. The phrase has become a proverb for a technically true lie.",
+    "citation": {
+      "kind": "popular",
+      "note": "Proverbial in many Indian languages. Check whether any recension of Vyasa, in Ganguli or the CE apparatus, has this wording, or whether it comes from later retellings."
+    },
+    "status": "verify",
+    "vyasaPresence": "unclear"
+  },
+  {
+    "id": "telling-yudhishthira-conch",
+    "momentId": "yudhishthira-half-truth",
+    "layer": "popular",
+    "work": "Oral and screen retellings",
+    "summary": "Many retellings have Krishna blow his conch, or the drums sound, at the moment Yudhishthira says \"elephant\", so that Drona cannot hear it. This makes Krishna the author of the deception's final step.",
+    "citation": {
+      "kind": "popular",
+      "note": "Common in oral tellings and screen versions. Check whether Ganguli or any recension has the conch or drums drowning the word, and which adaptations show it."
+    },
+    "status": "verify",
+    "vyasaPresence": "unclear"
+  },
+  {
+    "id": "telling-yudhishthira-andha-yug",
+    "momentId": "yudhishthira-half-truth",
+    "layer": "modern-literary",
+    "work": "Andha Yug",
+    "summary": "Dharamvir Bharati's verse play, set on the last day of the war and after, gives voice to Ashvatthama, for whom Yudhishthira's half-truth is the betrayal that turned him into a creature of pure revenge.",
+    "citation": { "kind": "work", "work": "Andha Yug", "author": "Dharamvir Bharati", "date": "1954", "language": "Hindi" },
+    "status": "verify"
+  },
+  {
+    "id": "telling-yudhishthira-curse-on-women",
+    "momentId": "yudhishthira-would-renounce",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "Yudhishthira's curse that no woman will be able to keep a secret, spoken in grief at Kunti's silence about Karna, is widely retold as a folk explanation, usually without the grief and guilt that produce it.",
+    "citation": {
+      "kind": "popular",
+      "note": "Common in oral retellings. The curse itself appears in Vyasa near the opening of Shanti Parva; confirm the passage in Ganguli and the CE."
+    },
+    "status": "verify",
+    "vyasaPresence": "present"
+  },
+  {
+    "id": "telling-yudhishthira-ce-hell",
+    "momentId": "yudhishthira-dog",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "The Critical Edition carries the story past the dog into the Svargarohana: Yudhishthira's anger at finding Duryodhana in heaven, his choice to stay in hell with his brothers, and Indra's explanation that the hell was an illusion owed for the lie to Drona.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "critical-edition",
+      "parva": "Svargarohana",
+      "note": "Confirm that Indra links the vision of hell to the deception of Drona in the constituted text."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-yudhishthira-yajnaseni-fall",
+    "momentId": "yudhishthira-dog",
+    "layer": "modern-literary",
+    "work": "Yajnaseni",
+    "summary": "Pratibha Ray frames her novel as Draupadi's account, written after she falls on the final journey and her husbands walk on. The scene Vyasa passes over in a few lines becomes the place from which her whole life is told.",
+    "citation": {
+      "kind": "work",
+      "work": "Yajnaseni",
+      "author": "Pratibha Ray",
+      "language": "Odia",
+      "note": "Confirm the framing (Draupadi's letter to Krishna from the mountain path)."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-yudhishthira-palace-fall",
+    "momentId": "yudhishthira-dog",
+    "layer": "modern-literary",
+    "work": "The Palace of Illusions",
+    "summary": "Divakaruni's novel ends on the mountain with Draupadi fallen and left behind. The fault Vyasa's Yudhishthira names for her, that she loved Arjuna best, is answered in the novel by her own memory of Karna.",
+    "citation": {
+      "kind": "work",
+      "work": "The Palace of Illusions",
+      "author": "Chitra Banerjee Divakaruni",
+      "date": "2008",
+      "language": "English",
+      "note": "Confirm whether the novel has Yudhishthira voice the charge or whether Draupadi recalls it."
     },
     "status": "verify"
   }

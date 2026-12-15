@@ -35,10 +35,7 @@
       "competingDuty": { "kind": "duty-as-wife", "note": "The custom that a woman has one husband, which Drupada defends." },
       "intent": "To keep Kunti's word true and keep the brothers united.",
       "action": "The five brothers marry Draupadi.",
-      "contextRevealed": {
-        "summary": "The past-life boon is told to Drupada to show that the marriage was ordained.",
-        "contextIds": ["context-shiva-boon"]
-      },
+      "contextRevealed": { "summary": "The past-life boon is told to Drupada to show that the marriage was ordained.", "contextIds": ["context-shiva-boon"] },
       "consequence": "A shared marriage that later becomes the ground for Karna's insult in the sabha.",
       "stance": { "value": "contested", "note": "Drupada and Dhrishtadyumna object inside the text; Vyasa and Yudhishthira argue it is dharma." }
     }
@@ -62,10 +59,7 @@
       "competingDuty": { "kind": "protection-of-the-vulnerable", "note": "The courtesy owed to a guest and kinsman." },
       "intent": "Celebration of the completed rajasuya.",
       "action": "Duryodhana is laughed at in the hall.",
-      "contextRevealed": {
-        "summary": "The humiliation feeds Duryodhana's envy, which Shakuni turns into the plan for the dice game.",
-        "contextIds": []
-      },
+      "contextRevealed": { "summary": "The humiliation feeds Duryodhana's envy, which Shakuni turns into the plan for the dice game.", "contextIds": [] },
       "consequence": "The dice game is arranged to take the Pandavas' wealth.",
       "stance": { "value": "open", "note": "The text records the insult and its effect; blame for the dice game rests mainly on Duryodhana and Shakuni." }
     }
@@ -111,10 +105,7 @@
       "competingDuty": { "kind": "obedience-to-elders", "note": "The court's acceptance of the dice game's result." },
       "intent": "Duryodhana's side means to shame the Pandavas through her.",
       "action": "The garment keeps replenishing and the stripping fails.",
-      "contextRevealed": {
-        "summary": "How the cloth is renewed depends on the version: some tellings make it Krishna's answer to her prayer.",
-        "contextIds": []
-      },
+      "contextRevealed": { "summary": "How the cloth is renewed depends on the version: some tellings make it Krishna's answer to her prayer.", "contextIds": [] },
       "consequence": "Bhima's vows of vengeance, and the war's terrible debts.",
       "stance": { "value": "contested", "note": "Vikarna and Vidura condemn the act inside the text; the elders do not stop it." }
     }
@@ -146,7 +137,6 @@
       "stance": { "value": "open", "note": "The war's justice is affirmed and mourned in the same text." }
     }
   },
-
   {
     "id": "karna-birth",
     "sector": "karna",
@@ -161,10 +151,7 @@
       "competingDuty": { "kind": "duty-as-mother", "note": "A mother's duty to the child she bore." },
       "intent": "To hide a birth that would have shamed her.",
       "action": "She sets the infant adrift.",
-      "contextRevealed": {
-        "summary": "The mantra was a boon from Durvasa, used by a young girl to see if it worked.",
-        "contextIds": ["context-durvasa-mantra"]
-      },
+      "contextRevealed": { "summary": "The mantra was a boon from Durvasa, used by a young girl to see if it worked.", "contextIds": ["context-durvasa-mantra"] },
       "consequence": "Karna grows up as a suta's son, a status that shapes every insult and loyalty that follows.",
       "stance": { "value": "open", "note": "Kunti's choice is understood but its cost is laid out across the whole epic." }
     }
@@ -183,10 +170,7 @@
       "competingDuty": { "kind": "truth", "note": "Judging Duryodhana's cause on its merits." },
       "intent": "To accept the honour and repay it with lifelong loyalty.",
       "action": "Karna accepts the crown of Anga and Duryodhana's friendship.",
-      "contextRevealed": {
-        "summary": "Duryodhana's gift also wins him a warrior who can match Arjuna.",
-        "contextIds": ["context-duryodhana-friendship"]
-      },
+      "contextRevealed": { "summary": "Duryodhana's gift also wins him a warrior who can match Arjuna.", "contextIds": ["context-duryodhana-friendship"] },
       "consequence": "Karna's loyalty to Duryodhana becomes the axis of his life.",
       "stance": { "value": "open", "note": "The friendship is shown as both generous and calculated." }
     }
@@ -227,10 +211,7 @@
       "competingDuty": { "kind": "warrior-code", "note": "Keeping the protection that makes him hard to kill." },
       "intent": "To stay true to his name as a giver, whatever it costs.",
       "action": "He cuts off the armour and earrings and hands them over.",
-      "contextRevealed": {
-        "summary": "Indra acts to protect his son Arjuna. Karna knows this and gives anyway.",
-        "contextIds": ["context-karna-giving-vow"]
-      },
+      "contextRevealed": { "summary": "Indra acts to protect his son Arjuna. Karna knows this and gives anyway.", "contextIds": ["context-karna-giving-vow"] },
       "consequence": "He becomes vulnerable; the spear is later spent on Ghatotkacha, not Arjuna.",
       "stance": { "value": "endorsed", "note": "His generosity is praised, and the deception is Indra's." }
     }
@@ -260,7 +241,7 @@
   {
     "id": "karna-sunk-wheel",
     "sector": "karna",
-    "characterIds": ["karna"],
+    "characterIds": ["karna", "arjuna", "krishna"],
     "title": "The sunk wheel",
     "summary": "In his final duel with Arjuna, Karna's chariot wheel sinks into the earth. He asks Arjuna to wait by the rules of fair combat while he frees it. Krishna answers by listing Karna's own past wrongs, including the sabha. Arjuna kills him.",
     "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Karna" },
@@ -279,7 +260,6 @@
       "stance": { "value": "contested", "note": "The epic voices both Karna's appeal and Krishna's reply." }
     }
   },
-
   {
     "id": "bhishma-vow",
     "sector": "bhishma",
@@ -343,10 +323,7 @@
       "competingDuty": { "kind": "protection-of-the-vulnerable", "note": "An elder's duty to protect a woman of his family." },
       "intent": "To answer honestly that the law is unclear.",
       "action": "He states the difficulty and does not intervene.",
-      "contextRevealed": {
-        "summary": "His vow binds him to whoever holds the throne, even in its worst hour.",
-        "contextIds": ["context-bhishma-vow"]
-      },
+      "contextRevealed": { "summary": "His vow binds him to whoever holds the throne, even in its worst hour.", "contextIds": ["context-bhishma-vow"] },
       "consequence": "Draupadi is left to defend herself; the insult hardens into war.",
       "stance": { "value": "open", "note": "This is the question at the centre of the wheel." }
     }
@@ -354,7 +331,7 @@
   {
     "id": "bhishma-bound-by-wealth",
     "sector": "bhishma",
-    "characterIds": ["bhishma"],
+    "characterIds": ["bhishma", "yudhishthira"],
     "title": "Bound by the Kauravas' wealth",
     "summary": "Before the battle, Yudhishthira crosses the field to ask his elders' blessing. Bhishma blesses him and says that a man is the slave of wealth, but wealth is no one's slave: he is bound to the Kauravas by what he has received from them, and so must fight for them.",
     "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Bhishma" },
@@ -393,6 +370,1952 @@
       },
       "consequence": "From the bed of arrows he later teaches Yudhishthira on dharma.",
       "stance": { "value": "endorsed", "note": "The text frames his fall as the fulfilment of Amba's vow and his own choice." }
+    }
+  },
+  {
+    "id": "amba-rejected-by-shalva",
+    "sector": "amba",
+    "characterIds": ["amba", "bhishma"],
+    "title": "Shalva turns her away",
+    "summary": "Carried off from her svayamvara by Bhishma, Amba tells him that she had already chosen Shalva, king of Saubha, and that he had chosen her. Bhishma lets her go. Shalva refuses her: she was won by another man, who took her by the hand, and he will not accept her. With no place left in either house, Amba weighs who is to blame and settles on Bhishma.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Udyoga",
+      "note": "Ambopakhyana, told by Bhishma to Duryodhana; the abduction itself is also told in Adi Parva. Confirm Shalva's words and the order in which Amba blames Bhishma, Shalva, her father and herself."
+    },
+    "status": "verify",
+    "storyOrder": 0,
+    "lens": {
+      "dutyInvoked": { "kind": "duty-as-wife", "note": "She keeps faith with the husband she had chosen in her heart and who had promised himself to her." },
+      "competingDuty": {
+        "kind": "honour",
+        "note": "Shalva's honour as a king beaten by Bhishma in front of the other kings: he says he cannot take back a woman another man has won."
+      },
+      "intent": "To go back to the man she had chosen and become his wife.",
+      "action": "She pleads with Shalva, and when he refuses her a second time she turns away from both her father's house and Hastinapura and resolves that Bhishma must answer for her ruin.",
+      "contextRevealed": {
+        "summary": "Bhishma's vow of celibacy means he cannot marry her himself, and he will not give his brother a woman whose heart is given to another. He had won the Kashi princesses by carrying them off from the svayamvara, a form of winning a bride that a kshatriya could claim, which is how Shalva came to count Amba as another man's.",
+        "contextIds": ["context-bhishma-vow"]
+      },
+      "consequence": "She goes to the hermits of the forest, and her grief hardens into a wish to see Bhishma fall.",
+      "stance": {
+        "value": "open",
+        "note": "Bhishma, who tells the whole story, does not hide her suffering or his part in it. Shalva's refusal is reported without a verdict, and Amba herself blames several people in turn before choosing Bhishma."
+      }
+    }
+  },
+  {
+    "id": "amba-seeks-parashurama",
+    "sector": "amba",
+    "characterIds": ["amba", "bhishma"],
+    "title": "Parashurama fights for her",
+    "summary": "In the forest Amba meets her maternal grandfather, the royal sage Hotravahana, who sends her to his friend Parashurama. Asked whether she wants Shalva or Bhishma brought to account, she names Bhishma. Parashurama commands his old pupil to take her back; Bhishma refuses, and teacher and pupil fight at Kurukshetra for many days until the gods and ancestors stop them. Parashurama tells Amba he has done all he can, and advises her to seek Bhishma's protection.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Udyoga",
+      "note": "Ambopakhyana. Confirm the role of Akritavrana, Parashurama's companion, who asks Amba whom she wants punished, and the length of the duel (twenty-three days in Bhishma's account, to be checked)."
+    },
+    "status": "verify",
+    "storyOrder": 1,
+    "lens": {
+      "dutyInvoked": { "kind": "justice", "note": "Amba asks a protector of the wronged to make the man who uprooted her life answer for it." },
+      "competingDuty": {
+        "kind": "vow",
+        "note": "Bhishma will not break his vow of celibacy even at his own teacher's command, and he will not give his brother a woman who loves another."
+      },
+      "intent": "To have Bhishma either take her back or be defeated, since she judges him the root of her suffering.",
+      "action": "She chooses Bhishma, over Shalva, as the man to be punished, and Parashurama goes to war with Bhishma on her behalf.",
+      "contextRevealed": {
+        "summary": "Parashurama has given his word to Amba, and Bhishma is bound by the vow he swore for his father. Each man holds to a promise, and Amba is caught between them.",
+        "contextIds": ["context-amba-parashurama-promise", "context-bhishma-vow"]
+      },
+      "consequence": "The duel ends with no victor. Amba refuses to seek Bhishma's protection and turns instead to austerity.",
+      "stance": {
+        "value": "contested",
+        "note": "Parashurama and the sages take up Amba's claim; Bhishma holds that his vow comes first; the gods and ancestors halt the fight without deciding between them."
+      }
+    }
+  },
+  {
+    "id": "amba-pyre",
+    "sector": "amba",
+    "characterIds": ["amba"],
+    "title": "Austerity and the pyre",
+    "summary": "Amba undertakes fierce austerities to bring about Bhishma's death. Ganga, Bhishma's mother, curses her, and in Bhishma's telling half of her becomes a crooked river, the Amba, dry for most of the year, while the other half goes on with her penance. Shiva appears and promises that she will kill Bhishma: reborn in Drupada's house, she will in time become a man and remember her purpose. She builds a pyre on the bank of the Yamuna and enters the fire, declaring that she does it for Bhishma's destruction.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Udyoga",
+      "note": "Ambopakhyana. Confirm the details of Ganga's curse and the river, and the wording of Shiva's promise that she would become a man and keep her memory."
+    },
+    "status": "verify",
+    "storyOrder": 2,
+    "lens": {
+      "dutyInvoked": { "kind": "justice", "note": "Redress for a life taken from her: no husband, no home, and no standing in any court." },
+      "competingDuty": { "kind": "duty-as-mother", "note": "Ganga, Bhishma's mother, defends her son against penance aimed at his death and curses Amba for it." },
+      "intent": "To win by austerity the power to cause Bhishma's death, since no warrior could do it for her.",
+      "action": "She accepts Shiva's promise and enters the fire to reach the next life sooner.",
+      "contextRevealed": {
+        "summary": "Shiva's boon turns her grievance into a fate that will meet Bhishma on the battlefield decades later, and Ganga's curse shows that even her penance has a cost.",
+        "contextIds": ["context-amba-vow", "context-amba-ganga-curse"]
+      },
+      "consequence": "She is reborn as the child of Drupada, king of the Panchalas.",
+      "stance": {
+        "value": "contested",
+        "note": "Shiva grants her wish and Ganga condemns it. Bhishma, who tells the tale, does not dispute her right to seek redress, and holds himself bound not to fight the one she becomes."
+      }
+    }
+  },
+  {
+    "id": "shikhandi-exchange",
+    "sector": "amba",
+    "characterIds": ["amba"],
+    "title": "Shikhandini and the yaksha",
+    "summary": "Drupada, promised by Shiva a child who would be born a daughter and later become a man, has his daughter Shikhandini raised as a son. When she is married to the daughter of Hiranyavarman, king of Dasharna, the bride's household discovers she is a woman, and Hiranyavarman threatens war on Drupada. In despair Shikhandini goes into the forest, where the yaksha Sthunakarna, out of compassion, exchanges sexes with her for a time. She returns as Shikhandi, a man; when Kubera curses the yaksha to keep the woman's form until Shikhandi dies, the change lasts for Shikhandi's life.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Udyoga",
+      "note": "Ambopakhyana. Confirm Drupada's boon, Hiranyavarman's examination, the terms of the exchange and of Kubera's curse, and the statement that Shikhandi was trained in arms by Drona."
+    },
+    "status": "verify",
+    "storyOrder": 3,
+    "lens": {
+      "dutyInvoked": { "kind": "duty-to-throne", "note": "Shikhandini wants to save her father and his kingdom from a war brought on by the secret of her birth." },
+      "competingDuty": { "kind": "truth", "note": "Drupada's household had presented a daughter as a son, and the marriage with Dasharna rested on that concealment." },
+      "intent": "To end the danger to her father's kingdom, by her own death if nothing else will serve.",
+      "action": "She accepts the yaksha's offer and returns to Drupada's court as a man, who satisfies Hiranyavarman's examiners.",
+      "contextRevealed": {
+        "summary": "Drupada had asked Shiva for a son who would kill Bhishma and was told the child would be a daughter who became a man. The yaksha's gift fulfils that word, and Kubera's curse makes it hold until Shikhandi's death.",
+        "contextIds": ["context-amba-drupada-boon", "context-amba-kubera-curse", "context-amba-vow"]
+      },
+      "consequence": "Hiranyavarman withdraws his threat, and Shikhandi grows into a warrior who will command one of the Pandava armies.",
+      "stance": {
+        "value": "open",
+        "note": "The text presents the change as the working out of Shiva's word and the yaksha's kindness. Kubera punishes the yaksha, and Bhishma later refuses to recognise Shikhandi as a man, while the Pandavas and the narrative treat him as one."
+      }
+    }
+  },
+  {
+    "id": "shikhandi-before-bhishma",
+    "sector": "amba",
+    "characterIds": ["amba", "arjuna", "bhishma"],
+    "title": "Before Arjuna's chariot",
+    "summary": "Shikhandi is one of the commanders of the Pandava army. Bhishma has said he will not raise weapons against him, since he regards Shikhandi as a woman. On the tenth day Shikhandi rides in front of Arjuna and strikes Bhishma with his arrows; Bhishma does not answer him, and Arjuna's arrows bring the old man down. Bhishma says that the arrows cutting him are Arjuna's, not Shikhandi's.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Bhishma",
+      "note": "Confirm that Shikhandi is named among the seven commanders of the Pandava armies (Udyoga Parva), his words to Bhishma on the field, and Bhishma's remark about whose arrows wound him."
+    },
+    "status": "verify",
+    "storyOrder": 4,
+    "lens": {
+      "dutyInvoked": { "kind": "vow", "note": "The purpose carried across two lives: to be the cause of Bhishma's death, as Shiva promised Amba." },
+      "competingDuty": {
+        "kind": "warrior-code",
+        "note": "The code that warriors meet those who will fight back. Bhishma has lowered his bow before this opponent, so the attack falls on a man who will not defend himself against it."
+      },
+      "intent": "To bring down the Kaurava commander for the Pandavas and fulfil Amba's vow.",
+      "action": "He leads Arjuna's chariot into Bhishma and shoots him, while Bhishma refuses to reply.",
+      "contextRevealed": {
+        "summary": "Bhishma himself told the Pandavas how he could be defeated, and his father's boon lets him choose when to die. The man before him is, in the epic's account, Amba reborn.",
+        "contextIds": ["context-amba-vow", "context-death-at-will"]
+      },
+      "consequence": "Bhishma falls onto a bed of arrows. Amba's vow is fulfilled, yet Bhishma credits the wounds to Arjuna.",
+      "stance": {
+        "value": "contested",
+        "note": "The Pandavas act on Bhishma's own advice and the fall is treated as fated; Arjuna is reluctant to strike his grandfather this way; Bhishma insists Shikhandi is a woman, while the narrative names him a warrior and a commander."
+      }
+    }
+  },
+  {
+    "id": "shikhandi-night-raid",
+    "sector": "amba",
+    "characterIds": ["amba"],
+    "title": "The night raid",
+    "summary": "On the night after Duryodhana's fall, Ashvatthama, with Kripa and Kritavarma, enters the sleeping Pandava camp. He kills Dhrishtadyumna, Draupadi's sons and Shikhandi among many others. With Shikhandi's death the life that began as Amba's ends, and by the terms of Kubera's curse the yaksha Sthunakarna regains his own form.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Sauptika",
+      "note": "Confirm how Shikhandi is killed and by whom. The yaksha's restoration at Shikhandi's death is stated in the Ambopakhyana (Udyoga Parva), not in the Sauptika narrative."
+    },
+    "status": "verify",
+    "storyOrder": 5,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "duty-as-son",
+        "note": "Ashvatthama avenges his father Drona, killed by Dhrishtadyumna, Shikhandi's brother, after laying down his arms."
+      },
+      "competingDuty": { "kind": "warrior-code", "note": "The rule never to strike those who are asleep, unarmed or unready." },
+      "intent": "Ashvatthama means to destroy the Panchalas, the house of his father's killer.",
+      "action": "Shikhandi is killed in the camp, with no chance to fight.",
+      "contextRevealed": {
+        "summary": "The vow that shaped Shikhandi's life was already fulfilled at Bhishma's fall. His death also ends the term of Kubera's curse, so the yaksha's gift returns to its owner.",
+        "contextIds": ["context-amba-kubera-curse"]
+      },
+      "consequence": "The Panchala princes are almost all destroyed, and Krishna curses Ashvatthama to wander for ages.",
+      "stance": {
+        "value": "contested",
+        "note": "Ashvatthama argues that the Pandavas' own stratagems freed him from the rules; Kripa first urges him to wait and take counsel; the text records the raid as a horror."
+      }
+    }
+  },
+  {
+    "id": "arjuna-breaks-the-rule",
+    "sector": "arjuna",
+    "characterIds": ["arjuna", "yudhishthira", "draupadi"],
+    "title": "The weapons in the forbidden room",
+    "summary": "The brothers have agreed that whoever intrudes while another is alone with Draupadi must go into exile for twelve years. Thieves drive off a brahmin's cattle, and Arjuna's weapons lie in the room where Yudhishthira sits with Draupadi. Arjuna enters, takes them, recovers the cattle, and then insists on the exile, though Yudhishthira tells him a younger brother's entry is no offence.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "The compact made at Narada's counsel and Arjuna's exile both fall in Adi Parva; confirm the length of the exile and the wording of Yudhishthira's pardon in Ganguli and the Critical Edition."
+    },
+    "status": "verify",
+    "storyOrder": 0,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "protection-of-the-vulnerable",
+        "note": "A brahmin cries out at the gate that his cattle are being stolen, and a kshatriya who turns away from such a cry fails his first duty."
+      },
+      "competingDuty": {
+        "kind": "vow",
+        "note": "The brothers' compact about Draupadi, sworn to keep their shared marriage from dividing them, carries a fixed penalty for whoever breaks it."
+      },
+      "intent": "To answer the brahmin at once, knowing he will have to pay for it afterwards.",
+      "action": "He enters the room, takes his bow, recovers the cattle, and then leaves for twelve years rather than accept his brother's pardon.",
+      "contextRevealed": {
+        "summary": "The rule was made on Narada's advice, with the story of the demon brothers Sunda and Upasunda, who destroyed each other over one woman. Keeping the penalty is what keeps the rule meaningful.",
+        "contextIds": ["context-arjuna-narada-rule"]
+      },
+      "consequence": "The exile takes him to Ulupi, Chitrangada and Subhadra. Ulupi argues that his vow of chastity concerned Draupadi alone, and the text lets her argument stand.",
+      "stance": {
+        "value": "endorsed",
+        "note": "Yudhishthira tries to release him, but Arjuna answers that dharma is not to be practised by quibbling, and the text honours his choice to keep the compact."
+      }
+    }
+  },
+  {
+    "id": "arjuna-urvashi",
+    "sector": "arjuna",
+    "characterIds": ["arjuna"],
+    "title": "Urvashi's curse",
+    "summary": "While Arjuna stays in Indra's heaven to gain divine weapons, the apsara Urvashi comes to him at night. He refuses her, saying that as the wife of his ancestor Pururavas she is a mother of his line. Scorned, she curses him to live among women as a dancer without manhood; Indra limits the curse to one year of Arjuna's choosing, and he spends the year in hiding as Brihannala. The Critical Edition appears to set this episode aside as a later addition; see the citation note.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Vana",
+      "note": "Ganguli (vulgate) tells it during Arjuna's stay in Indra's world. The Critical Edition is reported to place the Urvashi episode in an appendix rather than its constituted text (van Buitenen notes its absence); confirm, and if so treat the curse as vulgate-only. Arjuna's reference to the curse in Virata Parva should be checked too."
+    },
+    "status": "verify",
+    "storyOrder": 1,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "obedience-to-elders",
+        "note": "Reverence for Urvashi as an ancestress of the Kuru line, whom he had gazed at in Indra's hall only as one looks at an elder."
+      },
+      "competingDuty": {
+        "kind": "hospitality",
+        "note": "His host and father Indra had sent her to him, and in her own account an apsara is bound by no such kinship rule, so his refusal shames a gift."
+      },
+      "intent": "To keep the respect he owes a mother of his line, even at the cost of offending heaven.",
+      "action": "He refuses her with folded hands and accepts her curse.",
+      "contextRevealed": {
+        "summary": "Indra turns the curse into a resource: the year without manhood becomes the perfect disguise for the thirteenth year of exile, when the Pandavas must live unrecognised.",
+        "contextIds": ["context-arjuna-urvashi-curse"]
+      },
+      "consequence": "In Virata's court he lives as Brihannala, teaching dance to the princess Uttara, until the Kaurava cattle raid calls him back to his bow.",
+      "stance": {
+        "value": "endorsed",
+        "note": "Indra praises Arjuna's restraint and softens the curse; Urvashi's grievance is recorded, but the text sides with Arjuna."
+      }
+    }
+  },
+  {
+    "id": "arjuna-despair",
+    "sector": "arjuna",
+    "characterIds": ["arjuna", "krishna"],
+    "title": "The bow set down",
+    "summary": "Between the two armies at Kurukshetra, Arjuna sees his grandfather, his teacher, his cousins and their sons arrayed against him. He lets the Gandiva slip, says he would rather live by begging than win a kingdom by killing them, and warns that the slaughter of families destroys the dharma of families. Krishna answers him at length in the Bhagavad Gita, and at the end Arjuna takes up his bow.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Bhishma",
+      "note": "The Gita is part of Bhishma Parva, told by Sanjaya to Dhritarashtra after Bhishma's fall has been reported. Confirm the framing in both editions."
+    },
+    "status": "verify",
+    "storyOrder": 2,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "compassion",
+        "note": "The dharma of the family: those who kill their own kin, teachers and elders, he argues, destroy the order that holds a family together."
+      },
+      "competingDuty": {
+        "kind": "warrior-code",
+        "note": "The svadharma of a kshatriya in a just war, which Krishna says he must perform without attachment to its fruits."
+      },
+      "intent": "To avoid a victory bought with the blood of the people he loves.",
+      "action": "He sits down in his chariot, bow dropped, and refuses to fight.",
+      "contextRevealed": {
+        "summary": "Krishna reveals who he is, and tells Arjuna that both of them have lived many lives; he says the warriors before them are already slain, and that Arjuna is only the instrument.",
+        "contextIds": ["context-krishna-nara-narayana"]
+      },
+      "consequence": "Arjuna fights, and the war is won. The grief he foresaw returns after it, in Yudhishthira's wish to renounce and in Gandhari's lament.",
+      "stance": {
+        "value": "contested",
+        "note": "Krishna calls Arjuna's despair a weakness unworthy of him, and the Gita is the epic's fullest answer to it; yet the epic gives Arjuna's fears their full voice first, and the mourning after the war echoes them."
+      }
+    }
+  },
+  {
+    "id": "arjuna-behind-shikhandi",
+    "sector": "arjuna",
+    "characterIds": ["arjuna", "bhishma", "amba", "krishna"],
+    "title": "Behind Shikhandi",
+    "summary": "Bhishma himself tells the Pandavas he will not raise his bow against Shikhandi, who was born a woman. Arjuna grieves at the plan, remembering how he climbed into the grandsire's lap as a child, but on the tenth day he shoots from behind Shikhandi's chariot. Bhishma, recognising whose arrows pierce him, falls onto a bed of arrows; Arjuna gives him a pillow of arrows and, when he asks for water, draws it from the earth with an arrow.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Bhishma",
+      "note": "Check Arjuna's lament before the tenth day and Bhishma's words recognising Arjuna's arrows in both editions."
+    },
+    "status": "verify",
+    "storyOrder": 3,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "warrior-code",
+        "note": "His duty to win the war for his brother, by the only means the invincible commander of the enemy has left open."
+      },
+      "competingDuty": {
+        "kind": "obedience-to-elders",
+        "note": "The reverence owed to the grandsire who raised him, and the rule against striking one who will not strike back."
+      },
+      "intent": "To end Bhishma's slaughter of the Pandava army using the path Bhishma himself pointed to.",
+      "action": "He shoots Bhishma from behind Shikhandi, who also shoots, while Bhishma refuses to answer Shikhandi.",
+      "contextRevealed": {
+        "summary": "Shikhandi is Amba reborn, sworn to cause Bhishma's death, and Bhishma's boon means he dies only when he chooses. Much later, in the Ashvamedhika Parva, Ulupi reveals that the Vasus cursed Arjuna for this killing.",
+        "contextIds": ["context-amba-vow", "context-death-at-will", "context-arjuna-vasus-curse"]
+      },
+      "consequence": "Bhishma lies on the arrows until the winter solstice and teaches Yudhishthira; Arjuna carries a curse he learns of only years later.",
+      "stance": {
+        "value": "contested",
+        "note": "Bhishma consents to his own fall and blesses Arjuna, but Duryodhana later names it among the Pandavas' unfair killings, and the Vasus' curse marks it as a wrong needing expiation."
+      }
+    }
+  },
+  {
+    "id": "arjuna-bhurishravas",
+    "sector": "arjuna",
+    "characterIds": ["arjuna", "krishna"],
+    "title": "The arm of Bhurishravas",
+    "summary": "On the day Arjuna has sworn to kill Jayadratha before sunset, his pupil Satyaki fights through to reach him and is overpowered by Bhurishravas, who drags him by the hair and raises his sword. At Krishna's urging Arjuna, engaged elsewhere, cuts off Bhurishravas's arm with an arrow. Bhurishravas reproaches him for striking unwarned a man fighting someone else; Arjuna answers with Abhimanyu's killing. As Bhurishravas sits in meditation to die, Satyaki beheads him, while warriors on both sides cry out against it.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Drona",
+      "note": "Check Bhurishravas's reproach, Arjuna's reply and the outcry at Satyaki's act in both editions."
+    },
+    "status": "verify",
+    "storyOrder": 4,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "protection-of-the-vulnerable",
+        "note": "Satyaki is his pupil and ally, about to be killed while exhausted and helpless, and Arjuna has promised to protect those who follow him."
+      },
+      "competingDuty": { "kind": "warrior-code", "note": "The rule that a warrior engaged with one opponent may not be struck by another without warning." },
+      "intent": "To save Satyaki's life in the only moment he has.",
+      "action": "He severs the arm that holds the sword, without challenge or warning.",
+      "contextRevealed": {
+        "summary": "The rules were already broken on both sides: Satyaki was being killed while unable to defend himself, and Abhimanyu had been killed by many warriors at once. An old feud between Satyaki's grandfather Sini and Bhurishravas's father Somadatta lies behind the duel itself.",
+        "contextIds": []
+      },
+      "consequence": "Satyaki kills the disarmed Bhurishravas, and Arjuna reaches Jayadratha. The deed is later listed among the Pandava side's unfair acts.",
+      "stance": {
+        "value": "contested",
+        "note": "Bhurishravas and the Kaurava warriors condemn the blow; Arjuna and Krishna defend it, and the text records both arguments and the outcry at Satyaki's beheading."
+      }
+    }
+  },
+  {
+    "id": "arjuna-gandiva-vow",
+    "sector": "arjuna",
+    "characterIds": ["arjuna", "yudhishthira", "krishna"],
+    "title": "The vow of the Gandiva",
+    "summary": "Wounded by Karna and humiliated, Yudhishthira rages at Arjuna for not having killed Karna and tells him to give the Gandiva to someone more worthy. Arjuna has secretly vowed to kill anyone who says this, and draws his sword on his brother. Krishna stops him and teaches that truth serves the welfare of beings, telling of an ascetic who went to hell for a truth that led to murder; Arjuna instead insults his brother, which Krishna counts as killing him, and then, ashamed, praises himself, which Krishna counts as dying.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Karna",
+      "note": "Check the stories of Kaushika and of the hunter Balaka, and Krishna's resolution of the vow, in both editions."
+    },
+    "status": "verify",
+    "storyOrder": 5,
+    "lens": {
+      "dutyInvoked": { "kind": "vow", "note": "A vow once sworn must be kept, and Arjuna has sworn to kill whoever tells him to hand over the Gandiva." },
+      "competingDuty": { "kind": "duty-as-brother", "note": "Yudhishthira is his eldest brother and king, the one for whose sake the whole war is fought." },
+      "intent": "To keep his word as a warrior even when it points at his brother.",
+      "action": "He draws his sword, is stopped by Krishna, and keeps the vow in form by insulting Yudhishthira instead.",
+      "contextRevealed": {
+        "summary": "Krishna's teaching reframes the vow: a truth that harms the innocent is not dharma, and the spirit of a vow can be honoured by a lesser act. The Gandiva itself was Agni's gift, given before the burning of the Khandava forest.",
+        "contextIds": ["context-arjuna-gandiva-vow"]
+      },
+      "consequence": "The brothers are reconciled in tears, and Arjuna goes out swearing to kill Karna that day.",
+      "stance": {
+        "value": "endorsed",
+        "note": "The text gives Krishna the last word: truth is to be judged by its effect on beings, and Arjuna's literal reading of his vow is shown as nearly catastrophic."
+      }
+    }
+  },
+  {
+    "id": "arjuna-kills-karna",
+    "sector": "arjuna",
+    "characterIds": ["arjuna", "karna", "krishna"],
+    "title": "The arrow at Karna",
+    "summary": "In their final duel Karna's chariot wheel sinks into the earth and he asks Arjuna to wait, as the rules of fair combat require. Krishna answers by naming Karna's own wrongs, the sabha and Abhimanyu among them. Arjuna, urged on by Krishna, looses the arrow that cuts off Karna's head. He does not know that Karna is his eldest brother.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Karna",
+      "note": "Karna-vadha sub-parva; confirm Karna's appeal, Krishna's list of Karna's wrongs, and the arrow that kills him."
+    },
+    "status": "verify",
+    "storyOrder": 6,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "warrior-code",
+        "note": "He has sworn to kill Karna, and the duel is the decisive contest of the war, which Krishna tells him not to throw away."
+      },
+      "competingDuty": {
+        "kind": "warrior-code",
+        "note": "The same code forbids striking a warrior who is dismounted and struggling with his chariot, and Karna invokes it."
+      },
+      "intent": "To end the war's most dangerous enemy while the chance lasts.",
+      "action": "He shoots Karna while Karna is trying to free his wheel.",
+      "contextRevealed": {
+        "summary": "Karna's death has been prepared from many sides: the brahmin's curse that sank the wheel, Parashurama's curse that took away his weapon, the armour he gave to Indra, Arjuna's father, and Kunti's silence, which kept the brothers ignorant of each other.",
+        "contextIds": ["context-brahmin-curse", "context-parashurama-curse", "context-karna-giving-vow", "context-durvasa-mantra", "context-krishna-nara-narayana"]
+      },
+      "consequence": "The Kaurava army breaks. After the war Kunti reveals that Karna was her son, and the Pandavas mourn the brother they killed.",
+      "stance": {
+        "value": "contested",
+        "note": "Karna's appeal and Krishna's reply are both given full weight; Duryodhana later lists Karna's killing as unfair, and Krishna defends it as necessary."
+      }
+    }
+  },
+  {
+    "id": "drona-drupada-insult",
+    "sector": "drona",
+    "characterIds": ["drona", "arjuna", "bhishma", "duryodhana"],
+    "title": "Spurned by a friend, repaid by a student",
+    "summary": "Drona and Drupada studied together as boys. Years later, poor and unable to give his son milk, Drona goes to Drupada, now king of Panchala, and greets him as a friend; Drupada answers that a king cannot be the friend of a poor brahmin. Drona comes to Hastinapura, where Bhishma makes him teacher of the princes, and asks as his fee that they bring Drupada to him captive. The Kaurava princes attack first and are driven back; Arjuna, with Bhima, takes Drupada prisoner, and Drona keeps half of Panchala, returns the other half and offers his friendship again.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Drona tells Bhishma of his poverty and Drupada's words; the capture of Drupada follows the princes' training. Confirm that the Kauravas attack first and fail, and which details (the boyhood promise, the milk) are in the Critical Edition."
+    },
+    "status": "verify",
+    "storyOrder": 0,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "honour",
+        "note": "Drupada had treated their boyhood friendship as nothing; Drona holds that the insult to a brahmin and former companion must be answered."
+      },
+      "competingDuty": {
+        "kind": "duty-as-teacher",
+        "note": "A teacher's fee is meant to serve the teacher's need; Drona turns his students' first great feat into an instrument of his own grievance."
+      },
+      "intent": "To humble Drupada and restore, on equal terms, the friendship he had been refused.",
+      "action": "He sends his pupils against Panchala, takes Drupada prisoner, keeps half the kingdom and hands back the rest.",
+      "contextRevealed": {
+        "summary": "Drona's poverty is what drove him to Drupada and then to the Kuru court, which maintains him ever after. The settlement does not end the quarrel: Drupada, unable to defeat Drona by arms, performs a sacrifice for a son who will kill him.",
+        "contextIds": ["context-drona-drupada-friendship", "context-drona-dhrishtadyumna", "context-drona-poverty"]
+      },
+      "consequence": "From Drupada's sacrifice come Dhrishtadyumna, born to slay Drona, and Draupadi. Drona is bound to Hastinapura, and Panchala becomes his enemy for life.",
+      "stance": {
+        "value": "open",
+        "note": "The text gives Drupada's contempt as a real wrong and Drona's revenge as a real victory, and then shows the revenge breeding the fire that will consume him. No one in the scene pronounces on it."
+      }
+    }
+  },
+  {
+    "id": "drona-ekalavya",
+    "sector": "drona",
+    "characterIds": ["drona", "arjuna"],
+    "title": "Ekalavya's thumb",
+    "summary": "Ekalavya, son of a Nishada chief, asks Drona to teach him and is refused because he is a Nishada. He makes a clay image of Drona in the forest and trains before it until his archery surpasses Arjuna's. When Arjuna reminds Drona of his promise that no pupil would equal him, Drona goes to Ekalavya and asks for his right thumb as his fee. Ekalavya cuts it off and gives it gladly, and afterwards cannot shoot as swiftly.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Check the wording of Drona's reason for refusing Ekalavya; some versions add that he feared the Nishada would outshine his high-born pupils."
+    },
+    "status": "verify",
+    "storyOrder": 1,
+    "lens": {
+      "dutyInvoked": { "kind": "vow", "note": "Drona had promised Arjuna that no archer in the world would be his equal, and Arjuna holds him to it." },
+      "competingDuty": {
+        "kind": "justice",
+        "note": "Ekalavya honoured Drona as his teacher without being taught, and is maimed for the excellence his devotion earned."
+      },
+      "intent": "To keep his word to Arjuna, his favourite pupil, and the order of the Kuru school intact.",
+      "action": "He claims a teacher's fee from a pupil he had refused, and the fee is the thumb that draws the bow.",
+      "contextRevealed": {
+        "summary": "The promise to Arjuna explains the demand without excusing it. Much later, in the Drona Parva, Krishna tells Arjuna that Ekalavya was deprived of his thumb for Arjuna's sake, counting it among the things done to clear his path.",
+        "contextIds": ["context-drona-promise-to-arjuna"]
+      },
+      "consequence": "Arjuna is left without a rival among archers. Ekalavya keeps shooting with his fingers, his skill diminished.",
+      "stance": {
+        "value": "open",
+        "note": "No one in the scene objects, the narrator dwells on Ekalavya's devotion, and Arjuna is said to be glad. Krishna's later remark frames it as done for Arjuna's good. The epic records the cost and gives no verdict."
+      }
+    }
+  },
+  {
+    "id": "drona-bound-by-wealth",
+    "sector": "drona",
+    "characterIds": ["drona", "yudhishthira"],
+    "title": "The teacher who blesses the other side",
+    "summary": "Before the battle Yudhishthira lays down his arms and walks across to the Kaurava lines to ask his elders' leave. Drona blesses him, says he will fight for the Kauravas because a man is the slave of wealth and he has been maintained by them, and wishes him victory. Asked how he can be overcome, Drona says he will lay down his weapons only on hearing grievous news from a man whose word he trusts.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Bhishma",
+      "note": "The same scene in which Bhishma, Kripa and Shalya are approached, just after the Gita. Confirm the wording of Drona's condition for his own death and of his wish for Yudhishthira's victory."
+    },
+    "status": "verify",
+    "storyOrder": 2,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "gratitude",
+        "note": "The Kuru house took him in when he was poor and has kept him since; he holds that he cannot turn on those who feed him."
+      },
+      "competingDuty": {
+        "kind": "justice",
+        "note": "He tells Yudhishthira that victory will be the Pandavas', whose cause is righteous and who have Krishna with them, and the Pandavas are his own pupils."
+      },
+      "intent": "To pay his debt to the Kauravas with his arms while giving the Pandavas his blessing and even the means of his own defeat.",
+      "action": "He blesses Yudhishthira, refuses to change sides, and tells him the condition on which he will stop fighting.",
+      "contextRevealed": {
+        "summary": "The debt goes back to the years of poverty that sent Drona first to Drupada and then to Bhishma. The condition he names is the one Krishna will later turn into a stratagem.",
+        "contextIds": ["context-drona-poverty"]
+      },
+      "consequence": "Drona fights for Duryodhana, and after Bhishma's fall commands his army, while having told the enemy how he may be undone.",
+      "stance": {
+        "value": "open",
+        "note": "The text presents his candour with respect and leaves the position unresolved. Duryodhana, for his part, repeatedly accuses Drona of holding back out of love for the Pandavas."
+      }
+    }
+  },
+  {
+    "id": "drona-abhimanyu",
+    "sector": "drona",
+    "characterIds": ["drona", "karna", "duryodhana", "yudhishthira"],
+    "title": "The wheel formation and Abhimanyu",
+    "summary": "Pressed by Duryodhana, who accuses him of sparing the Pandavas, Drona draws up the wheel formation on the thirteenth day while Arjuna is drawn away to another part of the field. Yudhishthira asks Arjuna's young son Abhimanyu to break it; he enters, but the other Pandavas are held back at the breach by Jayadratha. Drona praises the boy's skill aloud, then tells Karna to cut his bow from behind, and several warriors fall on him together. Disarmed and fighting on foot, Abhimanyu is killed by Duhshasana's son.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Drona",
+      "note": "Abhimanyu-vadha sub-parva; confirm Drona's advice to Karna, the list of warriors who attack together, and that Duhshasana's son strikes the final blow."
+    },
+    "status": "verify",
+    "storyOrder": 3,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "duty-to-throne",
+        "note": "As commander he owes Duryodhana results, and he had promised to capture Yudhishthira if Arjuna could be kept away."
+      },
+      "competingDuty": {
+        "kind": "warrior-code",
+        "note": "The rules agreed before the war forbid many attacking one and striking a man who is disarmed; Abhimanyu is also his own pupil's son."
+      },
+      "intent": "To break the Pandava army's spearhead on a day when Arjuna is absent and to answer Duryodhana's charge that he is half-hearted.",
+      "action": "He admires the boy and then advises how to disarm him, joining the warriors who surround him.",
+      "contextRevealed": {
+        "summary": "Drona's promise to take Yudhishthira alive and Duryodhana's constant suspicion explain why he presses so hard. The poverty that bound him to the Kuru house stands behind both.",
+        "contextIds": ["context-drona-poverty"]
+      },
+      "consequence": "Arjuna vows to kill Jayadratha by the next sunset. The killing is remembered on the Pandava side, and Krishna names it when Karna later asks for fair fighting.",
+      "stance": {
+        "value": "contested",
+        "note": "The Pandavas mourn it as a breach of the warrior's law and Krishna throws it back at Karna; on the Kaurava side it is counted a victory. The text lets Drona's praise of Abhimanyu and his part in the killing stand side by side."
+      }
+    }
+  },
+  {
+    "id": "drona-lays-down-arms",
+    "sector": "drona",
+    "characterIds": ["drona", "yudhishthira", "krishna", "arjuna"],
+    "title": "The teacher lays down his bow",
+    "summary": "On the fifteenth day Drona is destroying the Pandava ranks, using celestial weapons on ordinary soldiers. On Krishna's advice Bhima kills an elephant named Ashvatthama and tells Drona his son is dead; seers appear and tell Drona his time has come. Drona asks Yudhishthira, the man he trusts never to lie, and Yudhishthira, urged by Krishna, says that Ashvatthama is dead and adds the word \"elephant\" indistinctly; his chariot, which had moved above the ground, now touches it. Drona puts down his weapons and departs in yoga, and Dhrishtadyumna beheads him while Arjuna cries out to take him alive.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Drona",
+      "note": "Drona-vadha sub-parva. Confirm the order of the seers' visit and Yudhishthira's answer, the seers named, Bhima's rebuke of a brahmin who fights, and the passage on Drona's soul leaving before the sword falls."
+    },
+    "status": "verify",
+    "storyOrder": 4,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "duty-as-father",
+        "note": "Ashvatthama was the reason he sought wealth and fought on; with his son dead, the purpose of his fighting is gone."
+      },
+      "competingDuty": {
+        "kind": "duty-to-throne",
+        "note": "He is the Kaurava commander in the middle of battle, and laying down arms abandons the army that depends on him."
+      },
+      "intent": "Grief-stricken and rebuked by the seers, he gives up the fight and turns to yoga to leave his body.",
+      "action": "He sets down his bow on the word of the man he trusted never to lie, a word that was true only in part.",
+      "contextRevealed": {
+        "summary": "Dhrishtadyumna was born from Drupada's fire for exactly this purpose, and Drona had taught him knowing it. Drona himself had told Yudhishthira before the war that grievous news from a trusted mouth would disarm him, and Krishna turns that into the stratagem. The seers' rebuke recalls that he is a brahmin who took up the warrior's life.",
+        "contextIds": ["context-drona-dhrishtadyumna", "context-drona-drupada-friendship"]
+      },
+      "consequence": "The Kaurava army breaks. Ashvatthama, learning how his father died, looses the Narayana weapon and later carries out the night raid in which Dhrishtadyumna is killed.",
+      "stance": {
+        "value": "contested",
+        "note": "Arjuna and Satyaki condemn the deceit and the beheading; Dhrishtadyumna and Bhima defend them, Dhrishtadyumna recalling Drona's own breaches of the warrior's law. Yudhishthira's chariot sinking to the ground marks a cost to the liar, and the text also grants Drona a yogic death and an ascent seen by only a few."
+      }
+    }
+  },
+  {
+    "id": "duryodhana-crowns-karna",
+    "sector": "duryodhana",
+    "characterIds": ["duryodhana", "karna"],
+    "title": "A crown for the charioteer's son",
+    "summary": "At the princes' tournament Karna matches Arjuna and challenges him, and Kripa asks for his lineage. Duryodhana answers that royalty can be claimed by birth, by valour or by leading armies, and has Karna anointed king of Anga on the spot. When Bhima mocks Karna as a charioteer's son, Duryodhana defends him: the origins of heroes, like the sources of rivers, are hard to know.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "The tournament in the Sambhava section. Confirm the wording of the three sources of royalty and the rivers simile in Ganguli and the Critical Edition."
+    },
+    "status": "verify",
+    "storyOrder": 0,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "justice",
+        "note": "A warrior should be measured by his deeds, and a man of Karna's skill should not be shut out of the contest by the accident of his birth."
+      },
+      "competingDuty": {
+        "kind": "duty-as-brother",
+        "note": "The Pandavas are his kin, and the crown also arms him against them: he has found the one bowman who can stand against Arjuna."
+      },
+      "intent": "To honour a shamed warrior and, in the same act, win a champion equal to Arjuna.",
+      "action": "He makes Karna king of Anga and asks only for his friendship in return.",
+      "contextRevealed": {
+        "summary": "The friendship sealed here holds to the end: Karna will not leave Duryodhana even when he learns he is Kunti's son. Neither man yet knows that the rival Duryodhana has armed is the Pandavas' eldest brother.",
+        "contextIds": ["context-duryodhana-friendship"]
+      },
+      "consequence": "Karna's lifelong loyalty, and a rivalry with Arjuna that runs to Kurukshetra.",
+      "stance": {
+        "value": "open",
+        "note": "The text gives Duryodhana's defence of Karna real eloquence and also makes plain that he has found a match for Arjuna; it lets the act be generous and calculated at once. Kripa and Bhima stand on birth, and the text records their objection without settling it."
+      }
+    }
+  },
+  {
+    "id": "duryodhana-lacquer-house",
+    "sector": "duryodhana",
+    "characterIds": ["duryodhana"],
+    "title": "The house of lac",
+    "summary": "The citizens begin to say that Yudhishthira should be king. Duryodhana, who had earlier tried to poison Bhima, tells his father that their line was already passed over once for Dhritarashtra's blindness and will now be shut out for good. He persuades Dhritarashtra to send the Pandavas to Varanavata, where his agent Purochana builds them a house of lac to burn.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Jatugriha section. Check who shares the plot with Duryodhana (Karna, Shakuni and Duhshasana are named in some passages) and how far Dhritarashtra consents."
+    },
+    "status": "verify",
+    "storyOrder": 1,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "duty-to-throne",
+        "note": "He argues for his father's line: Dhritarashtra lost the throne to a brother once, and if Yudhishthira is crowned, Duryodhana's sons will live as dependents forever."
+      },
+      "competingDuty": {
+        "kind": "non-violence",
+        "note": "The Pandavas are his cousins and his father's wards; to burn them in their sleep is the murder of kin under the cover of hospitality."
+      },
+      "intent": "To secure the succession for himself by removing his rivals in a way that looks like an accident.",
+      "action": "He arranges the Varanavata visit and the trap of lac.",
+      "contextRevealed": {
+        "summary": "Vyasa's frame names Duryodhana a portion of Kali, the spirit of strife, born on earth. Read with that frame the plot looks fated; read without it, it is the act of a prince who fears being displaced as his father was.",
+        "contextIds": ["context-duryodhana-kali"]
+      },
+      "consequence": "Vidura warns Yudhishthira, the Pandavas escape by a tunnel, and a Nishada woman and her five sons die in the fire in their place.",
+      "stance": {
+        "value": "contested",
+        "note": "Vidura and the narrator present the plot as wicked; Duryodhana's own argument about his displaced line is given a hearing, and Dhritarashtra half accepts it."
+      }
+    }
+  },
+  {
+    "id": "duryodhana-humiliated-in-maya-sabha",
+    "sector": "duryodhana",
+    "characterIds": ["duryodhana"],
+    "title": "Envy in the hall of illusions",
+    "summary": "After Yudhishthira's royal consecration, Duryodhana stays on in the hall built by Maya. He mistakes crystal floor for water and water for floor, falls into a pool, and is laughed at. At home he tells his father he cannot eat or sleep for the Pandavas' splendour, and argues that for a king discontent is the root of prosperity. Shakuni offers to win their wealth at dice.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Sabha",
+      "note": "Narrative has Bhima and attendants laughing; Duryodhana's later complaint to Dhritarashtra widens the list. Check exactly who laughs, and whether Draupadi is named, in Ganguli and the Critical Edition."
+    },
+    "status": "verify",
+    "storyOrder": 2,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "duty-as-king",
+        "note": "He cites the kshatriya teaching that a king must never be content while rivals grow, and that a prosperous enemy is a danger to be cut down."
+      },
+      "competingDuty": {
+        "kind": "duty-as-brother",
+        "note": "Dhritarashtra and Vidura remind him that the Pandavas are kin who have done him no wrong and whose wealth takes nothing from his."
+      },
+      "intent": "To end the humiliation and take back a fortune he feels has eclipsed his own.",
+      "action": "He presses his father until the dice game is agreed.",
+      "contextRevealed": {
+        "summary": "The laughter wounds a man who has measured himself against his cousins since childhood. Popular memory sharpens it with Draupadi's taunt about a blind man's son, which Vyasa does not contain.",
+        "contextIds": ["context-duryodhana-kali"]
+      },
+      "consequence": "Yudhishthira is invited to the dice game in Hastinapura.",
+      "stance": {
+        "value": "contested",
+        "note": "Vidura warns that the game will destroy the line and Dhritarashtra hesitates; the text sets Duryodhana's political argument beside their objections and lets the consequences speak."
+      }
+    }
+  },
+  {
+    "id": "duryodhana-gandharvas",
+    "sector": "duryodhana",
+    "characterIds": ["duryodhana", "karna", "yudhishthira", "arjuna"],
+    "title": "Saved by his enemies",
+    "summary": "During the Pandavas' exile Duryodhana goes to the Dvaita forest with Karna and Shakuni, on the pretext of a cattle count, to show off his wealth. Gandharvas capture him and Karna is driven from the field. Yudhishthira sends his brothers to free him. Released by the men he meant to shame, Duryodhana resolves to fast to death, and is turned back only by Karna's pleading and a vision of demons who promise him victory.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Vana",
+      "note": "Ghosha-yatra section. Check the order of Karna's appeal and the Danava episode, and whether the Critical Edition keeps both."
+    },
+    "status": "verify",
+    "storyOrder": 3,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "honour",
+        "note": "A king who owes his life to his enemies' mercy has lost the standing that makes him a king; he would rather die than live by their grace."
+      },
+      "competingDuty": {
+        "kind": "duty-as-king",
+        "note": "His brothers, his friends and his kingdom depend on him. Karna argues that a ruler has no right to throw his life away over shame."
+      },
+      "intent": "To erase the disgrace by his own death.",
+      "action": "He sits down to fast to death, then gives up the fast.",
+      "contextRevealed": {
+        "summary": "Karna's friendship is what reaches him first. The Danavas then tell him he was made for this war and that they will enter Bhishma, Drona and Karna to fight for him, which hardens him against peace.",
+        "contextIds": ["context-duryodhana-friendship", "context-duryodhana-danava-promise"]
+      },
+      "consequence": "Karna vows to kill Arjuna, and Duryodhana returns to Hastinapura no more reconciled than before.",
+      "stance": {
+        "value": "open",
+        "note": "The text honours Yudhishthira's mercy and Karna's loyalty in the same episode, and lets Duryodhana's shame be both understood and fatal."
+      }
+    }
+  },
+  {
+    "id": "duryodhana-needle-point",
+    "sector": "duryodhana",
+    "characterIds": ["duryodhana", "krishna", "gandhari", "bhishma", "drona", "vidura"],
+    "title": "Not even a needle's point",
+    "summary": "When the exile is over, Krishna comes to Hastinapura as the Pandavas' envoy. Bhishma, Drona, Vidura and Gandhari herself urge Duryodhana to make peace. He answers that he will not give the Pandavas even as much land as the point of a needle can pierce, and with his friends plans to seize Krishna.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Udyoga",
+      "note": "Bhagavadyana section. Confirm the exact setting and wording of the needle's-point refusal, and the plot to seize Krishna."
+    },
+    "status": "verify",
+    "storyOrder": 4,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "duty-to-throne",
+        "note": "He holds that the kingdom is his father's, that the Pandavas lost their share by their own staking at dice, and that a kshatriya does not hand over land except in battle."
+      },
+      "competingDuty": {
+        "kind": "obedience-to-elders",
+        "note": "Every elder of his house, and his own mother brought into the hall to speak to him, asks him to share the kingdom and save the line."
+      },
+      "intent": "To keep what he holds and settle the question by war rather than concession.",
+      "action": "He refuses every offer, down to five villages, and leaves the assembly.",
+      "contextRevealed": {
+        "summary": "He trusts in Karna above all, and in the Danavas' promise that the great warriors will fight for him. The Kali frame presents his refusal as the strife of the age taking human shape.",
+        "contextIds": ["context-duryodhana-friendship", "context-duryodhana-danava-promise", "context-duryodhana-kali"]
+      },
+      "consequence": "The embassy fails and both sides march to Kurukshetra.",
+      "stance": {
+        "value": "contested",
+        "note": "Bhishma, Drona, Vidura, Gandhari and Krishna all condemn the refusal; the text still gives Duryodhana's case for holding what he won at length."
+      }
+    }
+  },
+  {
+    "id": "duryodhana-broken-thigh",
+    "sector": "duryodhana",
+    "characterIds": ["duryodhana", "krishna", "yudhishthira", "arjuna"],
+    "title": "The broken thigh",
+    "summary": "With his army gone, Duryodhana hides in a lake. Found and taunted, he says he no longer wants an earth emptied of his friends, then accepts single combat with the mace when Yudhishthira rashly offers him the kingdom if he can defeat any one of them, and he chooses Bhima. When Bhima cannot win fairly, Krishna reminds Arjuna of Bhima's vow, Arjuna signals by striking his own thigh, and Bhima smashes Duryodhana's thighs, a blow forbidden in mace combat, over Balarama's furious protest. The fallen king tells Krishna that he lived as a king should and dies a warrior's death, and flowers fall on him from the sky.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Shalya",
+      "note": "Gada-yuddha section. Confirm Yudhishthira's offer and Krishna's rebuke of it, the wording of the last speech and the shower of flowers. His death comes later, in Sauptika Parva, after Ashvatthama reports the night raid. In Svargarohana Parva Yudhishthira finds him in heaven."
+    },
+    "status": "verify",
+    "storyOrder": 5,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "warrior-code",
+        "note": "Alone and beaten, he still rises from the water to fight in single combat, and at the end claims a kshatriya's death facing his enemy."
+      },
+      "competingDuty": {
+        "kind": "justice",
+        "note": "The reckoning owed for the dice-game sabha: Bhima vowed there to break the thigh Duryodhana bared to Draupadi, and Krishna justifies the foul blow by that debt."
+      },
+      "intent": "To fight to the end rather than surrender, and to die as a king.",
+      "action": "He fights Bhima with the mace and falls to a blow below the navel.",
+      "contextRevealed": {
+        "summary": "Two old words come due: Bhima's vow in the sabha, and the sage Maitreya's curse after Duryodhana slapped his thigh at him in contempt. Duryodhana answers by naming every trick that killed Bhishma, Drona, Karna and Bhurishravas.",
+        "contextIds": ["context-duryodhana-bhima-vow", "context-duryodhana-maitreya-curse"]
+      },
+      "consequence": "Gandhari confronts Bhima over the blow; from the field Duryodhana names Ashvatthama commander, which leads to the night raid.",
+      "stance": {
+        "value": "contested",
+        "note": "Balarama condemns the blow and Yudhishthira rebukes Bhima for kicking the fallen king; Krishna defends the stratagem; the gods honour Duryodhana with flowers and the Pandavas are left ashamed."
+      }
+    }
+  },
+  {
+    "id": "gandhari-blindfold",
+    "sector": "gandhari",
+    "characterIds": ["gandhari", "bhishma"],
+    "title": "The bound eyes",
+    "summary": "Bhishma seeks Gandhari, princess of Gandhara, as wife for the blind prince Dhritarashtra, having heard that she has a boon of a hundred sons. Her father Subala hesitates over the groom's blindness but agrees for the sake of the Kuru line. When Gandhari learns that her husband is blind, she takes a cloth, folds it many times and binds her own eyes, resolved not to exceed her husband. Her brother Shakuni brings her to Hastinapura.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Sambhava sub-parva, the marriages of Dhritarashtra and Pandu; confirm the wording of her resolve."
+    },
+    "status": "verify",
+    "storyOrder": 0,
+    "lens": {
+      "dutyInvoked": { "kind": "duty-as-wife", "note": "To share her husband's condition and never stand above him; the text calls her devoted to her husband." },
+      "competingDuty": {
+        "kind": "duty-to-throne",
+        "note": "A queen beside a blind king might have been the eyes of his household, for him and for the hundred sons she was promised. The epic does not raise this; later readers do."
+      },
+      "intent": "Not to enjoy what her husband cannot, so that she would not surpass him.",
+      "action": "She binds her eyes with a folded cloth on learning of the match, and keeps them bound for the rest of her life.",
+      "contextRevealed": {
+        "summary": "The match was sought because of her boon of a hundred sons. Bhishma's vow had left the Kuru line resting on Vichitravirya's sons, the elder of them blind, and it was Bhishma who arranged their brides.",
+        "contextIds": ["context-gandhari-blindfold-vow", "context-gandhari-hundred-sons", "context-bhishma-vow"]
+      },
+      "consequence": "The blindfold becomes the mark of her life. In later scenes the long restraint behind it is felt in the force of her glance and her curse.",
+      "stance": {
+        "value": "endorsed",
+        "note": "Vyasa presents the act as a wife's devotion and praises it. No one in the epic is shown objecting; the questioning comes from later readers."
+      }
+    }
+  },
+  {
+    "id": "gandhari-strikes-womb",
+    "sector": "gandhari",
+    "characterIds": ["gandhari"],
+    "title": "The lump of flesh",
+    "summary": "Pleased by Gandhari's care when he arrived tired and hungry, Vyasa grants her a hundred sons. She carries the pregnancy for two years, and when she hears that Kunti has borne a son, she strikes her womb in grief and envy, without her husband's knowledge. A hard mass of flesh comes out, and she is about to throw it away when Vyasa returns, divides it into a hundred and one parts and has them kept in pots of clarified butter.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Sambhava sub-parva, the birth of the Kauravas; confirm the two-year term and the order of births."
+    },
+    "status": "verify",
+    "storyOrder": 1,
+    "lens": {
+      "dutyInvoked": { "kind": "duty-as-mother", "note": "To bring forth the hundred sons she was promised, and to have them born as heirs, not second to Kunti's." },
+      "competingDuty": { "kind": "protection-of-the-vulnerable", "note": "The unborn life inside her, which a blow struck in anger puts at risk." },
+      "intent": "To end a pregnancy that had lasted two years, after news that Kunti's son had come first.",
+      "action": "She strikes her womb and delivers a mass of flesh, which she would have discarded had Vyasa not come.",
+      "contextRevealed": {
+        "summary": "Vyasa's boon had promised a hundred sons, and he tells her his word will not prove false. The epic also mentions an earlier boon of a hundred sons from Shiva.",
+        "contextIds": ["context-gandhari-hundred-sons"]
+      },
+      "consequence": "Duryodhana is born from the first pot, after Yudhishthira, and his birth is met by ill omens that lead Vidura and the brahmins to advise abandoning him. A daughter, Duhshala, comes from the hundred and first part.",
+      "stance": {
+        "value": "open",
+        "note": "Vyasa asks her what she has done and then saves the children. The text records her envy plainly and passes no further judgment on it."
+      }
+    }
+  },
+  {
+    "id": "gandhari-abandon-son",
+    "sector": "gandhari",
+    "characterIds": ["gandhari"],
+    "title": "Cast off our son",
+    "summary": "After the first dice game and the outrage done to Draupadi, Duryodhana persuades Dhritarashtra to summon the Pandavas for a second game. Gandhari urges her husband to abandon their son. She reminds him that Vidura advised casting Duryodhana off at his birth, and warns that he will destroy the family. Dhritarashtra answers that if the line must end, let it end; he cannot restrain his son.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Sabha", "note": "Anudyuta sub-parva, before the second game; confirm." },
+    "status": "verify",
+    "storyOrder": 2,
+    "lens": {
+      "dutyInvoked": { "kind": "justice", "note": "The survival of the Kuru house and fair dealing with the Pandavas, who have just been wronged in the assembly." },
+      "competingDuty": { "kind": "duty-as-mother", "note": "Her love for her firstborn, whom she asks her husband to cast off." },
+      "intent": "To stop Duryodhana before his greed brings ruin on the whole family.",
+      "action": "She tells Dhritarashtra not to allow the second game and to abandon their son, as he was advised at the birth.",
+      "contextRevealed": {
+        "summary": "At Duryodhana's birth, Vidura and the brahmins read the omens and advised abandoning the child; Dhritarashtra refused out of love. Gandhari now sides with that old advice against her own son.",
+        "contextIds": ["context-duryodhana-kali"]
+      },
+      "consequence": "Dhritarashtra will not act. The second game is played, Yudhishthira loses again, and the Pandavas go into exile for thirteen years.",
+      "stance": {
+        "value": "endorsed",
+        "note": "The text gives her counsel as wise: Vidura has said the same, and Dhritarashtra admits that only his attachment to his son keeps him from heeding it."
+      }
+    }
+  },
+  {
+    "id": "gandhari-victory-to-dharma",
+    "sector": "gandhari",
+    "characterIds": ["gandhari", "duryodhana"],
+    "title": "Where dharma is, there is victory",
+    "summary": "Through the eighteen days of battle, as Vyasa later recalls, Duryodhana came to his mother each day for her blessing. She would not bless his victory and answered only: where dharma is, there is victory. After the war Krishna, and then Vyasa, remind her of these words when she is overwhelmed by grief and anger.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Stri",
+      "note": "Vyasa recalls her words in Stri Parva; Krishna also recalls them when sent to calm her near the end of Shalya Parva. Check whether the scene itself is narrated in Udyoga Parva, where she also rebukes Duryodhana in the assembly."
+    },
+    "status": "verify",
+    "storyOrder": 3,
+    "lens": {
+      "dutyInvoked": { "kind": "duty-as-mother", "note": "To bless her son, who asks for her blessing as he goes to war." },
+      "competingDuty": { "kind": "truth", "note": "She will not say what she does not believe, that his cause is right." },
+      "intent": "To give her son the only blessing she can give honestly.",
+      "action": "Asked day after day to bless his victory, she says only that victory follows dharma.",
+      "contextRevealed": {
+        "summary": "In the assembly after Krishna's failed embassy she had already told Duryodhana to make peace and give the Pandavas their share. Popular memory adds a different scene on the eve of the last duel, in which she unbinds her eyes to armour his body; Vyasa has no such scene.",
+        "contextIds": ["context-gandhari-blindfold-vow"]
+      },
+      "consequence": "Her sons fall one by one. When she rages after the war, her own words are turned back to her: she had said where victory would go.",
+      "stance": {
+        "value": "endorsed",
+        "note": "Vyasa praises her truthfulness when he restrains her anger in Stri Parva, and Krishna appeals to the same words."
+      }
+    }
+  },
+  {
+    "id": "gandhari-glance",
+    "sector": "gandhari",
+    "characterIds": ["gandhari", "yudhishthira", "arjuna", "krishna"],
+    "title": "The glance beneath the cloth",
+    "summary": "After the war the Pandavas come to Gandhari. She wishes to curse Yudhishthira, and Vyasa restrains her. She turns on Bhima for striking Duryodhana below the navel; Bhima answers that he acted out of fear and to keep his vow, and recalls the sabha. When Yudhishthira bows and asks to be cursed, her glance falls from beneath the edge of the blindfold on his toes, and his nails are scorched. Arjuna moves behind Krishna.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Stri",
+      "note": "Stri Parva, the Pandavas' meeting with Gandhari; confirm Bhima's reply and the detail of the nails."
+    },
+    "status": "verify",
+    "storyOrder": 4,
+    "lens": {
+      "dutyInvoked": { "kind": "justice", "note": "A hundred sons dead, the eldest by a blow the rules of the mace duel forbade; she wants a reckoning." },
+      "competingDuty": { "kind": "compassion", "note": "Vyasa asks her to set anger aside, and Kunti's sons are also children of her house." },
+      "intent": "To curse the man she holds responsible, then to call Bhima to account for the unfair blow.",
+      "action": "Held back from cursing, she rebukes Bhima and listens to his defence. A single glance at Yudhishthira's feet is enough to burn his nails.",
+      "contextRevealed": {
+        "summary": "Her years of restraint behind the blindfold give even a glimpse this force. Bhima's reply reaches back to the dice-game sabha, where Duryodhana bared his thigh to Draupadi.",
+        "contextIds": ["context-gandhari-blindfold-vow", "context-duryodhana-bhima-vow"]
+      },
+      "consequence": "Her anger spent, she comforts Kunti and the Pandavas, then goes to see the battlefield and the dead.",
+      "stance": {
+        "value": "contested",
+        "note": "Vyasa forbids the curse. Bhima defends himself while partly admitting fault, and Gandhari presses her charge. The text gives weight both to her grievance and to the restraint asked of her."
+      }
+    }
+  },
+  {
+    "id": "gandhari-curses-krishna",
+    "sector": "gandhari",
+    "characterIds": ["gandhari", "krishna"],
+    "title": "The curse on Krishna",
+    "summary": "Seeing the field strewn with her sons and the grieving Kuru women, Gandhari turns on Krishna: he could have stopped the war and did not. By the merit of her service to her husband she curses him: in the thirty-sixth year he will bring about the death of his own kin and perish alone by an ignoble means, and the Vrishni women will weep as the Bharata women weep now. Krishna smiles and accepts, saying he already knew.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Stri", "note": "Stri Parva, after Gandhari's lament on the field; confirm Krishna's reply." },
+    "status": "verify",
+    "storyOrder": 5,
+    "lens": {
+      "dutyInvoked": { "kind": "justice", "note": "Krishna had the power to stop the slaughter and let it happen; she holds him answerable." },
+      "competingDuty": {
+        "kind": "truth",
+        "note": "Her own saying that victory follows dharma places Krishna's side in the right, and the epic honours him as divine."
+      },
+      "intent": "To make Krishna and his people suffer the loss the Kuru women now suffer.",
+      "action": "She pronounces a curse on Krishna and the Vrishnis.",
+      "contextRevealed": {
+        "summary": "Krishna answers that no one but he could destroy the Vrishnis, and that she has only spoken what must happen. He also tells her that the slaughter came about through her fault, since she indulged Duryodhana's wrongs.",
+        "contextIds": ["context-gandhari-curse", "context-gandhari-blindfold-vow"]
+      },
+      "consequence": "Thirty-six years later the Yadavas destroy one another at Prabhasa and Krishna dies from a hunter's arrow, as told in Mausala Parva, where a curse laid by sages on Samba also seals their end.",
+      "stance": {
+        "value": "contested",
+        "note": "Krishna accepts the curse without protest yet rebukes her in turn. The text neither withdraws her charge nor settles how far Krishna is answerable."
+      }
+    }
+  },
+  {
+    "id": "gandhari-to-the-forest",
+    "sector": "gandhari",
+    "characterIds": ["gandhari", "kunti", "vidura", "yudhishthira"],
+    "title": "Into the forest",
+    "summary": "Fifteen years after the war Dhritarashtra resolves to leave Hastinapura for a life of austerity, and Gandhari goes with him, her eyes still bound. Kunti, who could have stayed with her victorious sons, leads her by the hand. Yudhishthira begs them to stay. In the forest Vyasa grants a night in which the dead warriors rise from the Ganga and the mothers see their sons again.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Ashramavasika",
+      "note": "Confirm the fifteen years, the order of the procession, and the Putradarshana night."
+    },
+    "status": "verify",
+    "storyOrder": 6,
+    "lens": {
+      "dutyInvoked": { "kind": "duty-as-wife", "note": "Where her husband goes she goes; she bound her eyes for him and now leaves the world with him." },
+      "competingDuty": {
+        "kind": "duty-as-elder",
+        "note": "Yudhishthira begs the elders to remain in Hastinapura and let him go on serving them, and to leave would refuse a son's offer of honour."
+      },
+      "intent": "To end her life in austerity beside her husband, away from the court where her sons once ruled.",
+      "action": "She leaves for the forest with Dhritarashtra, her hand on Kunti's shoulder as Kunti leads; Vidura and Sanjaya go too.",
+      "contextRevealed": {
+        "summary": "The years under Yudhishthira had been honourable, though Bhima's words wounded Dhritarashtra. The blindfold she took as a bride she keeps to the end.",
+        "contextIds": ["context-gandhari-blindfold-vow"]
+      },
+      "consequence": "Some years later a forest fire reaches their retreat. Dhritarashtra, Gandhari and Kunti meet it in meditation and die; Sanjaya escapes. Vidura has already died in the forest.",
+      "stance": {
+        "value": "endorsed",
+        "note": "Vyasa and Yudhishthira accept the departure as right, and the text treats the elders' end in austerity with reverence."
+      }
+    }
+  },
+  {
+    "id": "krishna-first-honour",
+    "sector": "krishna",
+    "characterIds": ["krishna", "yudhishthira", "bhishma"],
+    "title": "The first honour at the Rajasuya",
+    "summary": "At Yudhishthira's royal consecration, Bhishma proposes that the first honour of the rite go to Krishna, and Sahadeva offers it. Shishupala, king of Chedi and Krishna's cousin, protests that Krishna is neither a king, nor the eldest, nor a teacher, and reviles both him and Bhishma before the assembled kings. Krishna bears the insults until the measure he had promised is full, then cuts off Shishupala's head with his discus, and the rite is completed.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Sabha",
+      "note": "Arghaharana and Shishupala-vadha sub-parvas; confirm. Check the list of Shishupala's earlier offences that Krishna recites, and whether the light that leaves Shishupala's body and enters Krishna stands in the Critical Edition."
+    },
+    "status": "verify",
+    "storyOrder": 0,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "vow",
+        "note": "He had promised Shishupala's mother, his own aunt, to pardon a hundred of her son's offences, and he keeps that word through a long tirade."
+      },
+      "competingDuty": {
+        "kind": "hospitality",
+        "note": "Shishupala is a kinsman and a guest at a sacrifice, where bloodshed is out of place; the killing turns the consecration hall into a battlefield for a moment."
+      },
+      "intent": "Krishna names Shishupala's earlier wrongs against the Yadavas and declares the promised pardon spent. He acts to end a long enmity and to let the rite go on.",
+      "action": "He beheads Shishupala in the assembly with his discus.",
+      "contextRevealed": {
+        "summary": "Shishupala was born with an extra eye and two extra arms, and a voice foretold that they would fall away on the lap of the one who would kill him. They fell away when Krishna held him, and his mother begged for mercy. Later devotional tellings add a past life in which Shishupala's hatred is itself a road to God.",
+        "contextIds": ["context-krishna-hundred-offences"]
+      },
+      "consequence": "The Rajasuya is completed and Yudhishthira is acknowledged as emperor. The splendour of the rite also feeds Duryodhana's envy, which leads to the dice game.",
+      "stance": {
+        "value": "contested",
+        "note": "The text gives Shishupala's protest at length: in his eyes the honour insults every king present, and some kings side with him. Bhishma answers that Krishna is worthy of worship above all. The killing ends the argument without the epic pretending the objection was never made."
+      }
+    }
+  },
+  {
+    "id": "krishna-peace-mission",
+    "sector": "krishna",
+    "characterIds": ["krishna", "duryodhana", "vidura", "bhishma", "drona", "gandhari", "draupadi"],
+    "title": "The embassy to Hastinapura",
+    "summary": "Before the war Krishna goes to the Kuru court as the Pandavas' envoy. He declines Duryodhana's hospitality, lodges with Vidura, and in the full assembly urges Dhritarashtra and Duryodhana to restore the Pandavas' share. Bhishma, Drona, Vidura and Gandhari all press Duryodhana to accept; he refuses and plots to seize the envoy, and Krishna reveals his divine power before he leaves.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Udyoga",
+      "note": "Bhagavadyana sub-parva; confirm. Check whether the revelation of Krishna's universal form in the court, and Dhritarashtra's brief gift of sight to see it, stand in the Critical Edition or only in the vulgate."
+    },
+    "status": "verify",
+    "storyOrder": 1,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "non-violence",
+        "note": "As envoy he tries to stop a war that will destroy both families, offering the Kauravas a peace that leaves their honour intact."
+      },
+      "competingDuty": {
+        "kind": "justice",
+        "note": "Before he sets out, Draupadi holds up her loosened hair and asks him not to forget the insult of the sabha. A peace bought by giving up the Pandavas' claim would leave that wrong unanswered."
+      },
+      "intent": "Krishna tells the Pandavas that he will try for peace though he expects to fail, so that no one can later say they did not try, and so that the blame for the war will fall where it belongs. Readers have long argued whether he wanted peace or wanted the Kauravas to be seen refusing it.",
+      "action": "He makes the case for peace before the assembly, and when Duryodhana walks out and plans to bind him, he shows his power and departs.",
+      "contextRevealed": {
+        "summary": "Throughout the Udyoga Parva, Bhishma warns Duryodhana that Krishna and Arjuna are the ancient seers Narayana and Nara, and that no army can stand against them together.",
+        "contextIds": ["context-krishna-nara-narayana"]
+      },
+      "consequence": "The embassy fails. Duryodhana will not give up even as much land as a needle's point covers, and both sides prepare for war. On his way out of the city Krishna takes Karna aside.",
+      "stance": {
+        "value": "open",
+        "note": "Every elder in the hall supports Krishna's proposal, and Duryodhana's plot to seize an envoy is condemned by Vidura and the others. Duryodhana, for his part, sees Krishna as a partisan of the Pandavas from the start. Whether peace was ever possible the text leaves open."
+      }
+    }
+  },
+  {
+    "id": "krishna-tempts-karna",
+    "sector": "krishna",
+    "characterIds": ["krishna", "karna"],
+    "title": "The offer to Karna",
+    "summary": "Leaving Hastinapura, Krishna takes Karna into his chariot and tells him the secret of his birth: he is Kunti's son, born before her marriage, and so by law the eldest of the Pandavas. Krishna offers him the throne, the homage of all five brothers, and a share in Draupadi. Karna refuses: he owes his life to the charioteer couple who raised him and his standing to Duryodhana, and he asks Krishna to keep the secret from Yudhishthira.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Udyoga",
+      "note": "Bhagavadyana sub-parva; confirm the terms of the offer, including Draupadi coming to Karna in the sixth turn, and Karna's account of his dreams of Kaurava defeat."
+    },
+    "status": "verify",
+    "storyOrder": 2,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "truth",
+        "note": "Karna has a right to know who he is, and the law Krishna invokes makes Kunti's premarital son the eldest heir of Pandu."
+      },
+      "competingDuty": {
+        "kind": "loyalty-to-friend",
+        "note": "The offer asks Karna to desert Duryodhana on the eve of war, and it serves Krishna's own side: to win Karna is to take away Duryodhana's chief hope."
+      },
+      "intent": "Krishna presents it as a way to end the war before it begins. The text does not say whether he expected Karna to accept, and Karna's reply suggests he already knew how the war would end.",
+      "action": "He reveals Karna's birth and offers him kingship over Pandavas and Kauravas alike.",
+      "contextRevealed": {
+        "summary": "The mantra Durvasa gave the young Kunti, and the friendship Duryodhana gave Karna when others shunned him, together make the offer both true and impossible to accept.",
+        "contextIds": ["context-durvasa-mantra", "context-duryodhana-friendship"]
+      },
+      "consequence": "Karna stays with Duryodhana and asks that Yudhishthira not be told, fearing he would hand the kingdom to Karna, who would give it to Duryodhana. He speaks of the coming war as a great sacrifice. Kunti makes her own appeal soon after.",
+      "stance": {
+        "value": "open",
+        "note": "No one in the epic rebukes Krishna for the offer, and Karna's refusal is given great dignity. Whether it was generosity, strategy, or both, the text leaves to the reader."
+      }
+    }
+  },
+  {
+    "id": "krishna-gita",
+    "sector": "krishna",
+    "characterIds": ["krishna", "arjuna"],
+    "title": "The song on the battlefield",
+    "summary": "Between the two armies at Kurukshetra, Arjuna sees his grandfather, his teachers and his kin, and lays down his bow. Krishna, his charioteer, answers him: the self is not slain when the body is, a warrior's own duty is to fight a righteous war, and action done without craving for its fruit does not bind. He reveals his universal form, and Arjuna takes up the bow again.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Bhishma",
+      "note": "Bhagavadgita sub-parva; commonly given as Critical Edition adhyayas 23 to 40 of the Bhishma Parva. Confirm."
+    },
+    "status": "verify",
+    "storyOrder": 3,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "warrior-code",
+        "note": "Krishna holds that a kshatriya's own duty is to fight a just war, and that to turn away now would be a failure of duty and of nerve."
+      },
+      "competingDuty": {
+        "kind": "compassion",
+        "note": "Arjuna's case is that killing teachers and kin destroys families and the order they keep, and that he would rather live by begging than enjoy a kingdom stained with their blood."
+      },
+      "intent": "To move Arjuna from grief into action without hatred, by teaching that the outcome belongs to God and only the act is his to do.",
+      "action": "He gives the teaching and shows Arjuna his form as all-devouring Time.",
+      "contextRevealed": {
+        "summary": "Krishna is Arjuna's charioteer only because he promised to bear no weapon in the war. The epic also presents the two as the ancient seers Nara and Narayana, so this conversation is between companions of many lives.",
+        "contextIds": ["context-krishna-no-arms-vow", "context-krishna-nara-narayana"]
+      },
+      "consequence": "Arjuna fights. After the war, in the Anugita, he admits he has forgotten the teaching, and Krishna says it cannot be repeated as it was first given.",
+      "stance": {
+        "value": "endorsed",
+        "note": "The epic presents the teaching as the highest wisdom it holds, and no one inside the text disputes it. Arjuna's grief is treated with sympathy, and his questions shape the whole dialogue."
+      }
+    }
+  },
+  {
+    "id": "krishna-takes-up-the-wheel",
+    "sector": "krishna",
+    "characterIds": ["krishna", "bhishma", "arjuna"],
+    "title": "The broken promise",
+    "summary": "Krishna has promised to bear no weapon in the war. As Bhishma cuts down the Pandava ranks and Arjuna fights his grandfather with half his strength, Krishna leaps from the chariot and runs at Bhishma: on the third day with his discus raised, and on the ninth with only his whip in hand. Bhishma lowers his bow and welcomes death at Krishna's hands. Arjuna runs after him, holds him back, and promises to fight in earnest.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Bhishma",
+      "note": "Two such charges are described, on the third day and the ninth; confirm both, and which weapon Krishna carries each time, in Ganguli and in the Critical Edition."
+    },
+    "status": "verify",
+    "storyOrder": 4,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "loyalty-to-friend",
+        "note": "Arjuna is holding back against his grandfather, and the army Krishna has guided is being destroyed in front of him."
+      },
+      "competingDuty": { "kind": "vow", "note": "His own word, given to Arjuna and Duryodhana alike at Dvaraka, that he would not take up arms in the war." },
+      "intent": "To shame Arjuna into fighting, or to kill Bhishma himself if Arjuna would not. The text leaves room for both readings.",
+      "action": "He runs at Bhishma with a weapon in hand, until Arjuna stops him.",
+      "contextRevealed": {
+        "summary": "By his father's boon Bhishma can die only when he chooses, so the charge could not have ended him against his will. And Bhishma, who reveres Krishna, receives the attack as an honour.",
+        "contextIds": ["context-krishna-no-arms-vow", "context-death-at-will"]
+      },
+      "consequence": "Arjuna fights harder, but Bhishma still cannot be overcome. On the ninth night the Pandavas, with Krishna, go to Bhishma himself to ask how he can be defeated.",
+      "stance": {
+        "value": "contested",
+        "note": "Arjuna objects in the moment, reminding Krishna of his promise and begging him not to break it for Arjuna's sake. Bhishma welcomes the charge. Later devotional tellings read the broken promise as Krishna keeping his devotee's word above his own."
+      }
+    }
+  },
+  {
+    "id": "krishna-drona-stratagem",
+    "sector": "krishna",
+    "characterIds": ["krishna", "yudhishthira", "drona", "arjuna"],
+    "title": "The counsel to deceive Drona",
+    "summary": "On the fifteenth day Drona is destroying the Pandava army. Krishna tells the Pandavas that Drona cannot be beaten in fair fight while he holds his weapons, and that he will lay them down if he hears that his son Ashvatthama is dead. Arjuna refuses to take part; the others agree. Bhima kills an elephant named Ashvatthama, and Krishna presses Yudhishthira, whom Drona trusts never to lie, to confirm the news.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Drona",
+      "note": "Drona-vadha sub-parva; confirm Krishna's words on when an untruth is permitted, and Arjuna's refusal."
+    },
+    "status": "verify",
+    "storyOrder": 5,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "protection-of-the-vulnerable",
+        "note": "Drona is burning whole divisions with celestial weapons that ordinary soldiers cannot answer, and Krishna weighs their lives against one untruth."
+      },
+      "competingDuty": { "kind": "truth", "note": "The plan turns Drona's trust in Yudhishthira's honesty into a weapon against a teacher and a brahmin." },
+      "intent": "Krishna argues that an untruth spoken to save life does not stain the speaker, and presents the deception as the only way to stop a slaughter.",
+      "action": "He devises the stratagem and urges Yudhishthira to speak the lie.",
+      "contextRevealed": {
+        "summary": "Before the battle Drona had himself told Yudhishthira that he would lay down his arms only on hearing grievous news from a man whose word he trusted. In the same battle seers appear to Drona and tell him to put down his weapons, since he has used celestial weapons on men who did not know them.",
+        "contextIds": ["context-drona-dhrishtadyumna"]
+      },
+      "consequence": "Drona lays down his arms and is killed by Dhrishtadyumna. Ashvatthama's fury at the deception leads to the night raid on the sleeping camp. Dying, Duryodhana names Drona's death among Krishna's unfair deeds.",
+      "stance": {
+        "value": "contested",
+        "note": "Arjuna refuses the plan and afterwards condemns the lie; Duryodhana, his thigh broken, lists it among Krishna's crimes; and Yudhishthira's chariot touching the ground marks its cost. Krishna answers Duryodhana that the Kaurava champions could not have been killed by fair means. The text keeps both the justification and the objection."
+      }
+    }
+  },
+  {
+    "id": "krishna-accepts-curse",
+    "sector": "krishna",
+    "characterIds": ["krishna", "gandhari"],
+    "title": "Gandhari's curse",
+    "summary": "After the war Gandhari, who has lost a hundred sons, turns on Krishna: he could have stopped the slaughter and did not. She curses him that thirty-six years from now he will bring about the death of his own kin and die alone by ignoble means, and that the Vrishni women will weep as the Kuru women weep now. Krishna answers that he already knew it, since no one but he could destroy the Vrishnis. Thirty-six years later the Yadavas kill one another in a drunken brawl, and Krishna, sitting alone in the forest, is struck in the foot by the arrow of a hunter named Jara.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Stri",
+      "note": "The curse is in the Stri Parva and its fulfilment in the Mausala Parva. Confirm Krishna's reply, including whether he also tells Gandhari that the slaughter came from her own indulgence of her son."
+    },
+    "status": "verify",
+    "storyOrder": 6,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "justice",
+        "note": "Gandhari's grief has a claim on him: he had the power to prevent the war, and the epic lets her say so to his face."
+      },
+      "competingDuty": { "kind": "protection-of-the-vulnerable", "note": "His own people of Dvaraka, whose destruction he accepts without protest." },
+      "intent": "The text gives his reply briefly. He receives the curse as something already decided, and in Ganguli he also tells her that the carnage grew from her son's wrongs and her own failure to restrain him.",
+      "action": "He accepts the curse without trying to turn it aside.",
+      "contextRevealed": {
+        "summary": "Years later Yadava youths mock visiting sages, who curse the clan to destruction by an iron club; Krishna lets this second curse stand as well. After the war the sage Utanka also confronts Krishna for failing to prevent it.",
+        "contextIds": ["context-krishna-mausala-curse"]
+      },
+      "consequence": "In the Mausala Parva the Yadavas destroy each other, Balarama leaves his body, and Krishna dies of the hunter's arrow. Arjuna reaches Dvaraka too late and cannot protect the Vrishni women on the road.",
+      "stance": {
+        "value": "contested",
+        "note": "Gandhari's accusation is never refuted, and the epic fulfils her curse to the letter. Krishna does not deny his part; he answers that the end was already fixed. Utanka raises the same charge after the war and is answered with a vision of Krishna's divine form, so the objection is recorded and answered on the text's own terms."
+      }
+    }
+  },
+  {
+    "id": "kunti-abandons-child",
+    "sector": "kunti",
+    "characterIds": ["kunti", "karna"],
+    "title": "The basket on the river",
+    "summary": "As a girl in Kuntibhoja's house, Kunti tries the mantra Durvasa gave her and the sun god Surya appears. She begs him to go, but he will not leave without giving her a son, and warns that her refusal would bring his anger on her father and on the brahmin who taught her. She bears a son with armour and earrings, and, fearing what her family and the world will say, lays him in a basket and sets him on the river, grieving and blessing him as he goes.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Adi Parva gives a short account; the fuller story, with Surya's threat and Kunti's lament at the river, is in Vana Parva (the Kundalaharana episode). Confirm both."
+    },
+    "status": "verify",
+    "storyOrder": 0,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "honour",
+        "note": "An unmarried girl in her adoptive father's house: a child would shame Kuntibhoja, whose guests she was trusted to serve, and the father who gave her away."
+      },
+      "competingDuty": { "kind": "duty-as-mother", "note": "The newborn is wholly in her care, and she knows that sending him away gives him up to chance." },
+      "intent": "To hide a birth that would have shamed her and her family, while giving the child what chance of life she can.",
+      "action": "She seals the infant in a basket and puts it into the river.",
+      "contextRevealed": {
+        "summary": "She called the god out of a girl's curiosity, with a mantra given to her as a reward for serving Durvasa, and could not send him back. She was herself a child given away: born Pritha to Shura, she was handed to Kuntibhoja to keep her father's promise.",
+        "contextIds": ["context-durvasa-mantra", "context-kunti-given-away"]
+      },
+      "consequence": "The child is found by the charioteer Adhiratha and his wife Radha and grows up as a suta's son. Kunti keeps the secret for the rest of her life, and her sons by Pandu meet him as a rival.",
+      "stance": {
+        "value": "contested",
+        "note": "Before the war Karna tells Kunti that her abandoning him did him more harm than an enemy could. Long after his death Vyasa tells her that she did no wrong, since the gods have their way. The epic keeps both judgements."
+      }
+    }
+  },
+  {
+    "id": "kunti-niyoga",
+    "sector": "kunti",
+    "characterIds": ["kunti"],
+    "title": "Three sons, and no more",
+    "summary": "Pandu, cursed to die if he lies with a wife, begs Kunti to bear sons by others, citing old precedents. Kunti tells him of Durvasa's mantra and, at his direction, calls Dharma, Vayu and Indra, bearing Yudhishthira, Bhima and Arjuna. When Pandu asks for more, she refuses: the wise allow no fourth, she says, and a woman who goes to four men is called wanton, and one who goes to five a bandhaki. She shares the mantra once with Madri, who calls the twin Ashvins, and when Pandu asks again on Madri's behalf she refuses, saying Madri outwitted her by calling two gods at once.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Sambhava episode of Adi Parva; confirm Kunti's words on the fourth and fifth union, the term bandhaki, and her reason for refusing a second use to Madri (the vulgate has her fear being surpassed)."
+    },
+    "status": "verify",
+    "storyOrder": 1,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "duty-as-wife",
+        "note": "Pandu needs sons to carry the line and to free him from his debt to the ancestors, and he asks her to provide them."
+      },
+      "competingDuty": {
+        "kind": "honour",
+        "note": "Her own sense of a wife's limits: she resists at first, then draws a firm line at three, and will not be pressed beyond it."
+      },
+      "intent": "To give her husband sons without crossing the bound she believes a woman must keep.",
+      "action": "She bears three sons by three gods, lends the mantra to Madri once, and refuses every further request, Madri's included.",
+      "contextRevealed": {
+        "summary": "Pandu's plight comes from the dying curse of the sage Kindama, whom he shot while the sage mated in the form of a deer. Kunti's mantra was Durvasa's gift, which the text says he gave foreseeing this need. The text does not have her mention the son she bore before marriage, which would make Arjuna's birth her fourth.",
+        "contextIds": ["context-kunti-kindama-curse", "context-durvasa-mantra"]
+      },
+      "consequence": "Five sons are born in the forest. The word Kunti uses for a woman of five men is the word Karna later throws at Draupadi, wife of five, in the dice-game sabha.",
+      "stance": {
+        "value": "endorsed",
+        "note": "Pandu argues the case at length and the births are presented as lawful and blessed by the gods; Kunti's refusal of a fourth is accepted without rebuke."
+      }
+    }
+  },
+  {
+    "id": "kunti-lacquer-house",
+    "sector": "kunti",
+    "characterIds": ["kunti", "yudhishthira"],
+    "title": "The feast before the fire",
+    "summary": "Warned by Vidura, the Pandavas live watchfully in the lacquer house at Varanavata while a tunnel is dug. One night Kunti gives a feast for brahmins and women of the town. A Nishada woman comes with her five sons in search of food, and, the text says, as if driven by fate; they drink, and fall asleep in the house. That night Bhima sets the fire and the family escape through the tunnel. The bodies of the Nishada woman and her sons are found in the ashes and taken for Kunti and the Pandavas.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Jatugriha episode of Adi Parva; confirm the wording about the Nishada woman, who is described as impelled by fate, and whether the Critical Edition keeps the passage unchanged."
+    },
+    "status": "verify",
+    "storyOrder": 2,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "duty-as-mother",
+        "note": "She must bring her sons out of a trap set to burn them, and leave Duryodhana's men believing they are dead."
+      },
+      "competingDuty": { "kind": "hospitality", "note": "The Nishada woman and her sons came to her feast as guests seeking food, and died under her roof." },
+      "intent": "The text gives the feast as an act of giving; it does not say that Kunti meant the guests to die or to stand in for her family.",
+      "action": "She holds the feast; the sleeping guests are left in the house when it burns.",
+      "contextRevealed": {
+        "summary": "Duryodhana's plot built the house to kill them, and only Vidura's coded warning let them prepare. The text speaks of fate, not of Kunti, bringing the Nishada family there.",
+        "contextIds": ["context-vidura-guardian-of-the-pandavas"]
+      },
+      "consequence": "The world believes the Pandavas dead, and they live hidden as brahmins until Draupadi's svayamvara.",
+      "stance": {
+        "value": "open",
+        "note": "Vyasa records the six deaths in a few lines and moves on; no one in the epic reproaches Kunti for them, and the text neither excuses nor condemns. Later writers have made this silence their subject."
+      }
+    }
+  },
+  {
+    "id": "kunti-share-equally",
+    "sector": "kunti",
+    "characterIds": ["kunti", "yudhishthira", "arjuna", "draupadi"],
+    "title": "\"Share it all equally\"",
+    "summary": "Arjuna and Bhima come home with Draupadi and call out that they have brought alms. Kunti, inside the hut and not looking, tells them to enjoy it all together. Then she sees the princess and cries out at what she has said. She turns to Yudhishthira and asks how her words can be kept from being false without bringing wrong on the daughter of Drupada.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Svayamvara and Vaivahika episodes of Adi Parva; confirm Kunti's exact words and her appeal to Yudhishthira."
+    },
+    "status": "verify",
+    "storyOrder": 3,
+    "lens": {
+      "dutyInvoked": { "kind": "truth", "note": "A mother's word, once spoken to her sons, is held to bind; she fears the sin of having it prove false." },
+      "competingDuty": {
+        "kind": "protection-of-the-vulnerable",
+        "note": "The young bride, won by Arjuna alone, must not be made to suffer a wrong because of a careless sentence."
+      },
+      "intent": "She spoke out of habit, thinking of alms. Once she sees Draupadi, her aim is to find a way that keeps both her word and the girl's honour.",
+      "action": "She speaks without seeing, then hands the dilemma to Yudhishthira.",
+      "contextRevealed": {
+        "summary": "Vyasa later reveals that the marriage was ordained: Draupadi had asked Shiva for a husband five times in a past life. Kunti's words become the occasion for something the text says was already settled.",
+        "contextIds": ["context-shiva-boon", "context-yudhishthira-five-indras"]
+      },
+      "consequence": "Yudhishthira decides that all five will marry Draupadi, and Drupada is persuaded by Vyasa.",
+      "stance": {
+        "value": "contested",
+        "note": "Kunti herself is shaken by what she has said, and Drupada and Dhrishtadyumna object to the marriage it leads to; Vyasa and Yudhishthira argue that it is dharma."
+      }
+    }
+  },
+  {
+    "id": "kunti-vidula",
+    "sector": "kunti",
+    "characterIds": ["kunti", "krishna"],
+    "title": "The hour a kshatriya woman bears sons for",
+    "summary": "Kunti has spent the years of exile in Vidura's house. When Krishna's peace embassy fails, she gives him a message for her sons: Yudhishthira must not let a king's dharma wither into meekness. She tells the old story of Vidula, who roused her defeated son Sanjaya to rise and fight, saying it is better to blaze for a moment than smoulder for long. To Arjuna and Bhima she sends word that the hour has come for which a kshatriya woman bears sons, and she names Draupadi's humiliation as the grief that hurts her most.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Udyoga",
+      "note": "Bhagavadyana episode of Udyoga Parva, with the story of Vidula and her son; confirm the order of the message and the Vidula chapters."
+    },
+    "status": "verify",
+    "storyOrder": 4,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "warrior-code",
+        "note": "A kshatriya mother's teaching that her sons must reclaim what is theirs and avenge the insult to Draupadi, rather than live on others' sufferance."
+      },
+      "competingDuty": {
+        "kind": "duty-as-mother",
+        "note": "Her firstborn, whom no one knows as hers, stands with Duryodhana; the war she urges will set her sons against him."
+      },
+      "intent": "To stiffen her sons for a war she judges necessary for their honour and Draupadi's.",
+      "action": "She sends Krishna back with the Vidula story and a call to fight.",
+      "contextRevealed": {
+        "summary": "Within days she goes secretly to Karna to ask him to change sides. The mantra that gave her a son before marriage stands behind both errands.",
+        "contextIds": ["context-durvasa-mantra", "context-vidura-guardian-of-the-pandavas"]
+      },
+      "consequence": "Krishna carries the message to the Pandavas. Kunti goes to Karna at the river and comes away with his promise to spare four of her sons.",
+      "stance": {
+        "value": "endorsed",
+        "note": "The text presents her counsel as a true kshatriya mother's speech, and Krishna carries it. Years later Bhima asks why she urged them to war only to leave the kingdom, and she defends it as done for their honour and Draupadi's, not for her own enjoyment."
+      }
+    }
+  },
+  {
+    "id": "kunti-reveals-karna",
+    "sector": "kunti",
+    "characterIds": ["kunti", "yudhishthira", "karna"],
+    "title": "Water for the eldest son",
+    "summary": "After the war, as the survivors offer water to the dead on the bank of the Ganga, Kunti tells her sons to make offerings for Karna too. He was her firstborn, she says, son of the sun, born with armour and earrings: their eldest brother. Yudhishthira is overwhelmed with grief and reproaches her for keeping the secret; the brothers make the offerings for Karna and his family.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Stri",
+      "note": "The revelation closes the Stri Parva; Yudhishthira's reproach and Kunti's reply, that she and the sun both tried to win Karna over, open the Shanti Parva. Confirm both."
+    },
+    "status": "verify",
+    "storyOrder": 5,
+    "lens": {
+      "dutyInvoked": { "kind": "duty-as-mother", "note": "Her dead son must receive the funeral water as a member of his family, from his brothers' hands." },
+      "competingDuty": { "kind": "compassion", "note": "Her living sons, above all Yudhishthira, will learn that they have killed their own elder brother." },
+      "intent": "To give Karna his place among the dead at last, now that the secret can no longer change the war.",
+      "action": "She names Karna as her son before all the survivors.",
+      "contextRevealed": {
+        "summary": "She had confirmed the secret to Karna himself before the war and received his promise to kill none of her sons but Arjuna. He kept it: four of them owe him their lives. The secret began with Durvasa's mantra.",
+        "contextIds": ["context-durvasa-mantra", "context-kunti-five-sons-promise"]
+      },
+      "consequence": "Yudhishthira's grief turns his victory to ashes and he resolves to renounce the throne; in his anguish he curses women never to keep a secret.",
+      "stance": {
+        "value": "contested",
+        "note": "Yudhishthira blames her concealment for his brother's death; Kunti answers that she tried to bring Karna to their side. The text gives voice to both and does not settle it."
+      }
+    }
+  },
+  {
+    "id": "kunti-to-the-forest",
+    "sector": "kunti",
+    "characterIds": ["kunti", "gandhari", "yudhishthira"],
+    "title": "Leaving the kingdom she urged them to win",
+    "summary": "Fifteen years into Yudhishthira's reign, Dhritarashtra and Gandhari leave for the forest, and Kunti goes with them, leading the blindfolded Gandhari. Her sons beg her to stay, and Bhima asks why she pressed them into war only to abandon the kingdom. She answers that she urged them to fight for their honour, not for her own pleasure in royalty, and that she will now serve her elders and seek her husband's world through austerity. In the forest she confesses the story of Karna's birth to Vyasa. Later the three elders die in a forest fire, sitting in meditation.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Ashramavasika",
+      "note": "Confirm the length of the reign, Bhima's reproach and Kunti's reply, her confession to Vyasa before the night of the dead, and Narada's report of the fire."
+    },
+    "status": "verify",
+    "storyOrder": 6,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "renunciation",
+        "note": "Having seen her sons restored, she turns to austerity and to serving Dhritarashtra and Gandhari, the elders whose sons hers have killed."
+      },
+      "competingDuty": {
+        "kind": "duty-as-mother",
+        "note": "Her sons plead with her not to leave, and Bhima reminds her that the war was fought partly at her urging."
+      },
+      "intent": "To end her life in service and penance, owing nothing to the kingdom.",
+      "action": "She walks out of Hastinapura with the old king and queen.",
+      "contextRevealed": {
+        "summary": "Before Vyasa she finally speaks of the son she set adrift, and he tells her she was not at fault. On the night he calls the dead from the Ganga, Karna is among them.",
+        "contextIds": ["context-durvasa-mantra"]
+      },
+      "consequence": "She dies in the forest fire with Dhritarashtra and Gandhari; Narada tells Yudhishthira that the fire came from the old king's own sacrificial fires, left untended in the forest.",
+      "stance": {
+        "value": "endorsed",
+        "note": "Vyasa urges Yudhishthira to let the elders go, and Narada tells him not to grieve, since they died in their own sacred fire and reached a good end. Bhima's reproach is answered, not dismissed."
+      }
+    }
+  },
+  {
+    "id": "vidura-mandavya-curse",
+    "sector": "vidura",
+    "characterIds": ["vidura"],
+    "title": "Dharma judged by his own law",
+    "summary": "The sage Mandavya, impaled on a stake for a theft he knew nothing of, goes to Dharma, the god who judges the dead, and asks what he did to deserve it. Dharma names a childhood act: as a boy he pierced an insect with a blade of grass. Mandavya answers that a child's acts cannot carry such weight and curses Dharma to be born of a Shudra woman. Dharma is born as Vidura, son of Vyasa by the maidservant sent in Ambika's place.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "The Animandavya story, told when Vidura's birth is explained. Confirm the age below which Mandavya rules that acts are not sin; retellings give twelve or fourteen."
+    },
+    "status": "verify",
+    "storyOrder": 0,
+    "lens": {
+      "dutyInvoked": { "kind": "justice", "note": "Dharma's office is to see that every act bears its fruit, however small and however long ago." },
+      "competingDuty": { "kind": "compassion", "note": "Mandavya's demand for proportion: a punishment must weigh the age and understanding of the one who acted." },
+      "intent": "To repay an act exactly, as the law of action and result requires.",
+      "action": "Dharma lets a great ascetic suffer the stake for a boy's cruelty to an insect.",
+      "contextRevealed": {
+        "summary": "Vidura's wisdom, the low birth that bars him from the throne, and his closeness to Yudhishthira, who is also born of Dharma, all trace back to this curse.",
+        "contextIds": ["context-vidura-mandavya-curse", "context-yudhishthira-son-of-dharma"]
+      },
+      "consequence": "Mandavya sets a new rule that acts done in childhood do not count as sin. Dharma lives a human life as Vidura, the wisest voice at the Kuru court, who can never be its king.",
+      "stance": { "value": "endorsed", "note": "The text sides with Mandavya: Dharma accepts the curse, and the rule Mandavya lays down stands as law." }
+    }
+  },
+  {
+    "id": "vidura-abandon-newborn",
+    "sector": "vidura",
+    "characterIds": ["vidura", "duryodhana"],
+    "title": "Give up one for the family",
+    "summary": "When Duryodhana is born, jackals howl and asses bray, and Vidura, with the Brahmins, tells Dhritarashtra that the omens foretell ruin. He advises giving up the child: for a family one may abandon one man, for a village a family, for the country a village, and for the self the whole earth. Dhritarashtra, loving his firstborn, keeps him.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Birth of Dhritarashtra's sons. Confirm the wording of the saying and who joins Vidura in giving the advice."
+    },
+    "status": "verify",
+    "storyOrder": 1,
+    "lens": {
+      "dutyInvoked": { "kind": "duty-to-throne", "note": "A counsellor's duty to protect the line and the kingdom from a danger he can foresee." },
+      "competingDuty": { "kind": "compassion", "note": "Mercy for a newborn who has done nothing yet, and for a brother's love of his son." },
+      "intent": "To spare the Kuru house the destruction he reads in the omens.",
+      "action": "He counsels the king to give up his newborn son.",
+      "contextRevealed": {
+        "summary": "Vidura is Dharma in human birth, and the epic treats his reading of the signs as true sight. As the king's counsellor he owes him plain speech, however hard.",
+        "contextIds": ["context-vidura-mandavya-curse", "context-vidura-servant-of-the-throne", "context-duryodhana-kali"]
+      },
+      "consequence": "The child is kept. Gandhari takes up the same counsel after the dice game, Dhritarashtra again refuses, and the war fulfils the omens.",
+      "stance": {
+        "value": "endorsed",
+        "note": "The narration and later events bear Vidura out, and Dhritarashtra comes to lament that he did not listen. The text does not dwell on what the advice asks of a father."
+      }
+    }
+  },
+  {
+    "id": "vidura-coded-warning",
+    "sector": "vidura",
+    "characterIds": ["vidura", "yudhishthira", "kunti"],
+    "title": "A warning in riddles",
+    "summary": "As the Pandavas leave for Varanavata, where Duryodhana has had a house built of lac so that it will burn, Vidura warns Yudhishthira in veiled words that only he understands: of a weapon not made of steel, and of how one who knows the ways of fire and of burrows will survive. He then sends a trusted miner to dig a tunnel under the house, and later a boat to carry the family across the Ganga.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Jatugriha episode. Confirm the wording of the riddle and the later help of the miner and the boat."
+    },
+    "status": "verify",
+    "storyOrder": 2,
+    "lens": {
+      "dutyInvoked": { "kind": "protection-of-the-vulnerable", "note": "Saving his brother Pandu's widow and sons from a murder planned within his own court." },
+      "competingDuty": {
+        "kind": "duty-to-throne",
+        "note": "His service to Dhritarashtra, whose son devised the plot and whose consent lies behind the Pandavas being sent away."
+      },
+      "intent": "To save the Pandavas without openly accusing the king's son.",
+      "action": "He warns in riddles, then secretly arranges the tunnel and the boat.",
+      "contextRevealed": {
+        "summary": "Vidura lives at Dhritarashtra's court and serves him, yet he has watched over Pandu's family since Pandu's death. The riddle is how he keeps faith with both.",
+        "contextIds": ["context-vidura-servant-of-the-throne", "context-vidura-guardian-of-the-pandavas"]
+      },
+      "consequence": "The Pandavas escape through the tunnel when the house burns. A Nishada woman and her five sons, asleep inside, die in the fire, and Hastinapura believes the Pandavas dead.",
+      "stance": {
+        "value": "endorsed",
+        "note": "The epic presents Vidura's secret help as wise and right, and no one in it faults him for hiding it from the king."
+      }
+    }
+  },
+  {
+    "id": "vidura-carries-the-invitation",
+    "sector": "vidura",
+    "characterIds": ["vidura", "yudhishthira", "draupadi", "duryodhana"],
+    "title": "The messenger who opposed the message",
+    "summary": "Vidura tells Dhritarashtra that the dice game will split the family, but the king orders him to carry the invitation to Indraprastha, and he goes, telling Yudhishthira plainly that he opposed it. In the hall he calls the game ruinous, argues that Draupadi was not won because Yudhishthira staked her after losing himself, and is abused by Duryodhana as a man who eats the Kurus' food and wishes them harm.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Sabha",
+      "note": "Dyuta sub-parva. Confirm Vidura's argument that Draupadi was not won, and his story of Prahlada judging between Virochana and Sudhanvan, told to press the assembly to answer her."
+    },
+    "status": "verify",
+    "storyOrder": 3,
+    "lens": {
+      "dutyInvoked": { "kind": "obedience-to-elders", "note": "Dhritarashtra is his king and his elder brother, and the order is direct." },
+      "competingDuty": { "kind": "truth", "note": "To prevent what he can see will destroy the family, and to say so to everyone, including the man who sent him." },
+      "intent": "To obey his king while making his own opposition known.",
+      "action": "He delivers the invitation, warns Yudhishthira, and protests in the sabha, but he neither refuses the errand nor leaves the hall.",
+      "contextRevealed": {
+        "summary": "As a servant of the throne, born below the royal brothers, Vidura has the right to counsel and no power to forbid. His bond with the Pandavas is why Duryodhana treats his warnings as treachery.",
+        "contextIds": ["context-vidura-servant-of-the-throne", "context-vidura-guardian-of-the-pandavas"]
+      },
+      "consequence": "Yudhishthira accepts the summons from his elder, the game is played, and Draupadi is dragged into the hall. Vidura's protests are heard and set aside.",
+      "stance": {
+        "value": "open",
+        "note": "The narration honours Vidura's warnings and Duryodhana condemns them as disloyalty. The text does not say whether he should have refused to carry the invitation."
+      }
+    }
+  },
+  {
+    "id": "vidura-counsel-at-night",
+    "sector": "vidura",
+    "characterIds": ["vidura"],
+    "title": "Counsel to a sleepless king",
+    "summary": "After Sanjaya returns from the Pandavas, Dhritarashtra cannot sleep and sends for Vidura in the night. Vidura speaks at length on the marks of the wise and the foolish and the duties of a king, and urges him to give the Pandavas their share. Asked about death and the eternal, he says his birth from a Shudra woman does not permit him to teach it, and calls the sage Sanatsujata instead.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Udyoga",
+      "note": "Prajagara and Sanatsujata sub-parvas. Confirm the exact words of Vidura's deferral to Sanatsujata."
+    },
+    "status": "verify",
+    "storyOrder": 4,
+    "lens": {
+      "dutyInvoked": { "kind": "duty-as-brother", "note": "He owes his elder brother and king the truth, even when the king sends for comfort." },
+      "competingDuty": {
+        "kind": "obedience-to-elders",
+        "note": "A servant's place: to advise and never compel, and to stay within what his birth allows him to teach."
+      },
+      "intent": "To bring Dhritarashtra to restore the Pandavas' kingdom and so prevent the war.",
+      "action": "He counsels through the night, then stands aside and summons Sanatsujata for the teaching he will not give himself.",
+      "contextRevealed": {
+        "summary": "Mandavya's curse explains the boundary: Dharma himself, born as Vidura, holds back from teaching the highest knowledge. The text keeps that line of birth even for its wisest man.",
+        "contextIds": ["context-vidura-mandavya-curse", "context-vidura-servant-of-the-throne"]
+      },
+      "consequence": "Dhritarashtra agrees with every word and still cannot act against his son. The embassies fail and the war comes.",
+      "stance": {
+        "value": "endorsed",
+        "note": "The epic presents the night's counsel as wisdom, and Dhritarashtra himself grants that it is true while saying he cannot give up Duryodhana."
+      }
+    }
+  },
+  {
+    "id": "vidura-merges-with-yudhishthira",
+    "sector": "vidura",
+    "characterIds": ["vidura", "yudhishthira"],
+    "title": "One life entering another",
+    "summary": "Vidura goes to the forest with Dhritarashtra, Gandhari and Kunti and lives in fierce austerity. When Yudhishthira visits, the wasted and silent Vidura turns back into the forest; Yudhishthira follows him to a lonely place where he stands leaning against a tree. There Vidura fixes his eyes on Yudhishthira's and by yoga enters his body, limb into limb and breath into breath, leaving his own body lifeless. A voice forbids Yudhishthira to burn it, and Vyasa later says that Vidura was Dharma, as Yudhishthira too is born of Dharma.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Ashramavasika",
+      "note": "Confirm the scene of the merging, the voice forbidding cremation, and Vyasa's words about Dharma. The Svargarohana Parva later says Vidura and Yudhishthira entered Dharma; confirm that too."
+    },
+    "status": "verify",
+    "storyOrder": 5,
+    "lens": {
+      "dutyInvoked": { "kind": "renunciation", "note": "The ascetic's path, every tie laid down, ending in the forest far from the court he served." },
+      "competingDuty": {
+        "kind": "duty-as-elder",
+        "note": "His lifelong guardianship of Pandu's sons, which he completes by giving his own life and strength to the eldest."
+      },
+      "intent": "To end his life and give what remains of it to Yudhishthira.",
+      "action": "He enters Yudhishthira's body by yoga.",
+      "contextRevealed": {
+        "summary": "Both men are portions of Dharma: the god cursed by Mandavya to be born as Vidura, and the god Kunti called to father Yudhishthira. A strange death becomes the god's two human lives rejoining.",
+        "contextIds": ["context-vidura-mandavya-curse", "context-yudhishthira-son-of-dharma", "context-vidura-guardian-of-the-pandavas"]
+      },
+      "consequence": "Yudhishthira feels himself grow stronger and wiser, and the body is left unburned. In the last book Vidura and Yudhishthira are said to enter Dharma together.",
+      "stance": {
+        "value": "endorsed",
+        "note": "The text presents the merging as the fruit of Vidura's yoga and confirms its meaning through Vyasa, without explaining it further."
+      }
+    }
+  },
+  {
+    "id": "yudhishthira-shared-marriage",
+    "sector": "yudhishthira",
+    "characterIds": ["yudhishthira", "draupadi", "arjuna", "kunti"],
+    "title": "One wife for five brothers",
+    "summary": "Arjuna has won Draupadi, and Kunti has told her sons to share what they brought. Arjuna asks his eldest brother to marry first; Yudhishthira sees all his brothers gazing at Draupadi and, fearing that she could divide them, declares that she will be the wife of all five. When Drupada protests that this is against custom, Yudhishthira answers that dharma is subtle and its course hard to know, cites earlier women who had several husbands, and says his tongue has never spoken untruth.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Vaivahika sub-parva; confirm, including the precedents Yudhishthira cites (Jatila of Gautama's line, and the daughter of a sage who married the ten Prachetas)."
+    },
+    "status": "verify",
+    "storyOrder": 0,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "duty-as-brother",
+        "note": "As eldest he must keep the five united; the text says he acted from fear of division among them, and to keep his mother's word from being false."
+      },
+      "competingDuty": {
+        "kind": "justice",
+        "note": "Arjuna won her alone, and Drupada and Dhrishtadyumna say one woman with many husbands is against the Veda and custom. Draupadi herself is not asked."
+      },
+      "intent": "To keep the brothers bound together and keep Kunti's words true, while holding that the act is lawful.",
+      "action": "He declares Draupadi the common wife of the five and argues the case before Drupada.",
+      "contextRevealed": {
+        "summary": "Vyasa tells Drupada two hidden stories: the five brothers are five Indras of earlier ages, with Draupadi as Shri born to be their wife, and in a past life she asked Shiva for a husband five times. The marriage is presented as ordained before it was chosen.",
+        "contextIds": ["context-yudhishthira-five-indras", "context-shiva-boon"]
+      },
+      "consequence": "The five marry Draupadi one after another. The shared marriage holds the brothers together, and it later gives Karna the ground for calling her a woman of many men in the sabha.",
+      "stance": {
+        "value": "contested",
+        "note": "Drupada and Dhrishtadyumna object inside the text; Yudhishthira and then Vyasa argue that it is dharma, and Drupada yields to Vyasa's account."
+      }
+    }
+  },
+  {
+    "id": "yudhishthira-accepts-dice",
+    "sector": "yudhishthira",
+    "characterIds": ["yudhishthira", "vidura", "duryodhana"],
+    "title": "Accepting the invitation to dice",
+    "summary": "Vidura brings Dhritarashtra's invitation to a game of dice in the new hall at Hastinapura, and makes plain that he opposed it. Yudhishthira says that dice breed quarrels and that he knows Shakuni is a cunning player, yet he goes: he will not disobey Dhritarashtra, and he will not refuse a challenge once it is made. At the table he objects that winning by deceit is sinful, and still plays.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Sabha",
+      "note": "Dyuta sub-parva; confirm Yudhishthira's words to Vidura and his exchange with Shakuni before play."
+    },
+    "status": "verify",
+    "storyOrder": 1,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "obedience-to-elders",
+        "note": "Dhritarashtra is his father's elder brother and the senior king; a summons from him is not to be refused, and Yudhishthira also treats a challenge to play as binding."
+      },
+      "competingDuty": {
+        "kind": "duty-as-king",
+        "note": "A king must guard his kingdom, his brothers and his people; he himself says dice lead to strife, and Vidura has warned him."
+      },
+      "intent": "To keep faith with his elder and with his own rule of never turning down a challenge, and to avoid the quarrel he has resolved never to start.",
+      "action": "He travels to Hastinapura and sits down to play against Shakuni, who throws for Duryodhana.",
+      "contextRevealed": {
+        "summary": "After the Rajasuya, Vyasa foretold that thirteen years later the kshatriyas would be destroyed with Yudhishthira as the occasion, and Yudhishthira resolved never to speak harshly to his kin or refuse what they asked. Refusing his uncle's invitation would break that resolve. He also holds that a challenged kshatriya does not withdraw.",
+        "contextIds": ["context-yudhishthira-vyasa-prophecy", "context-yudhishthira-never-refuse"]
+      },
+      "consequence": "The game that follows costs him his wealth, his kingdom, his brothers, himself and Draupadi. After Dhritarashtra undoes the result, he accepts a second summons and loses again, and the Pandavas go into exile.",
+      "stance": {
+        "value": "contested",
+        "note": "Vidura opposes the game to Dhritarashtra's face; in the forest Draupadi and Bhima reproach Yudhishthira for it, and he blames himself. The sage Brihadashva consoles him with the story of Nala, another king ruined at dice."
+      }
+    }
+  },
+  {
+    "id": "yudhishthira-stakes-draupadi",
+    "sector": "yudhishthira",
+    "characterIds": ["yudhishthira", "draupadi", "duryodhana", "vidura"],
+    "title": "Staking Draupadi",
+    "summary": "Having lost his wealth and kingdom, Yudhishthira stakes his brothers one by one and then himself, and loses each throw. Shakuni points out that one stake remains, Draupadi, and Yudhishthira wagers her, praising her beauty and virtue as he does so. The elders are shaken, Vidura sits with his head in his hands, and the throw goes to Shakuni.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Sabha",
+      "note": "Dyuta sub-parva; confirm the order in which the brothers are staked and the reaction of the assembly."
+    },
+    "status": "verify",
+    "storyOrder": 2,
+    "lens": {
+      "dutyInvoked": { "kind": "vow", "note": "His rule that a challenged player does not withdraw keeps him at the table, wager after wager." },
+      "competingDuty": {
+        "kind": "duty-as-husband",
+        "note": "A husband must protect his wife; Draupadi is also the wife of four brothers who did not choose to stake her."
+      },
+      "intent": "The text gives him no stated reason beyond the run of the game and Shakuni's prompting. Readers often suppose he hoped one throw would win everything back, but Vyasa does not say so.",
+      "action": "He wagers Draupadi after he has already lost himself.",
+      "contextRevealed": {
+        "summary": "Because he staked her after losing himself, Draupadi asks whether a man who is no longer his own master can wager anyone. Vidura says she was not lawfully won. The question turns his act into a problem of law that the assembly cannot settle.",
+        "contextIds": ["context-yudhishthira-never-refuse"]
+      },
+      "consequence": "Draupadi is dragged into the hall, insulted and nearly stripped. Bhima tells Sahadeva to bring fire so he can burn his brother's hands, and Arjuna restrains him.",
+      "stance": {
+        "value": "contested",
+        "note": "Vidura, Vikarna and Bhima condemn the wager; Karna and Duryodhana's party treat it as lawful; Bhishma says he cannot decide. The legal question itself is left open."
+      }
+    }
+  },
+  {
+    "id": "yudhishthira-yaksha",
+    "sector": "yudhishthira",
+    "characterIds": ["yudhishthira", "arjuna"],
+    "title": "The yaksha's questions",
+    "summary": "In the forest, chasing a deer that carried off a brahmin's fire-sticks, the brothers grow thirsty. One by one they drink from a lake despite a voice that forbids it, and fall dead. Yudhishthira answers the questions of the voice, a yaksha, and when offered the life of one brother he chooses Nakula, Madri's son, so that each of Pandu's wives has a living son. The yaksha reveals himself as Dharma, his father, and restores all four.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Vana",
+      "note": "Araneya sub-parva near the end of Vana Parva; confirm. Check whether Yudhishthira names non-cruelty (anrishamsya) as the highest dharma when he makes his choice."
+    },
+    "status": "verify",
+    "storyOrder": 3,
+    "lens": {
+      "dutyInvoked": { "kind": "justice", "note": "Fairness to Madri's line: Kunti has him, so Madri too should have a son alive." },
+      "competingDuty": {
+        "kind": "duty-as-king",
+        "note": "A king facing war would choose Bhima or Arjuna, whose strength his cause depends on; the yaksha asks him why he does not."
+      },
+      "intent": "To act without cruelty and without favouring his own mother's sons.",
+      "action": "He answers every question and asks for Nakula's life.",
+      "contextRevealed": {
+        "summary": "The yaksha is Dharma, the god Kunti called for Yudhishthira's birth. The scene is a father testing his son, and Dharma rewards him with the lives of all four brothers and a promise that they will pass their thirteenth year unrecognised.",
+        "contextIds": ["context-yudhishthira-son-of-dharma"]
+      },
+      "consequence": "All five brothers live, and Dharma's boon helps them through the year in disguise at Virata's court.",
+      "stance": { "value": "endorsed", "note": "Dharma himself praises the choice and rewards it; no one in the text objects." }
+    }
+  },
+  {
+    "id": "yudhishthira-half-truth",
+    "sector": "yudhishthira",
+    "characterIds": ["yudhishthira", "krishna", "drona", "arjuna"],
+    "title": "\"Ashvatthama is dead\"",
+    "summary": "Drona is destroying the Pandava army. On Krishna's advice Bhima kills an elephant named Ashvatthama and tells Drona his son is dead; Drona doubts him and asks Yudhishthira, whom he trusts never to lie. Urged by Krishna and Bhima, Yudhishthira says that Ashvatthama is slain and adds, indistinctly, that it was the elephant. His chariot, which had always run a little above the ground, touches the earth.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Drona",
+      "note": "Drona-vadha sub-parva; confirm the exact words, the detail of the chariot, and who urges Yudhishthira."
+    },
+    "status": "verify",
+    "storyOrder": 4,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "duty-as-king",
+        "note": "His soldiers are dying; Krishna tells him that if Drona fights on for half a day the army will be destroyed, and that an untruth spoken to save life does not stain."
+      },
+      "competingDuty": {
+        "kind": "truth",
+        "note": "Truthfulness is the virtue he is known for, and the reason Drona asks him; to use that trust to deceive his own teacher is a double wrong."
+      },
+      "intent": "The text says he was afraid of untruth but set on victory, and tried to keep the letter of the truth by muttering the word for elephant.",
+      "action": "He speaks the half-truth to his teacher.",
+      "contextRevealed": {
+        "summary": "As Dharma's son, Yudhishthira's truthfulness was visible: his chariot never touched the ground. The lie costs him that sign at once. Much later, at the gate of heaven, Indra tells him he was shown a false hell as repayment for this deception.",
+        "contextIds": ["context-yudhishthira-son-of-dharma"]
+      },
+      "consequence": "Drona lays down his weapons and is beheaded by Dhrishtadyumna. Ashvatthama's rage at his father's death leads to the night raid.",
+      "stance": {
+        "value": "contested",
+        "note": "Arjuna condemns the deception bitterly after Drona's death and Satyaki attacks Dhrishtadyumna's deed, while Bhima and Dhrishtadyumna defend it. The epic itself exacts a price, in the chariot and in the vision of hell."
+      }
+    }
+  },
+  {
+    "id": "yudhishthira-would-renounce",
+    "sector": "yudhishthira",
+    "characterIds": ["yudhishthira", "kunti", "karna", "arjuna", "draupadi", "krishna"],
+    "title": "The victor who wants to leave",
+    "summary": "At the water rites after the war, Kunti tells her sons that Karna was her firstborn. Yudhishthira is shattered: he has won a kingdom by killing his elder brother and almost all his kin. He resolves to give up the throne and live as a forest ascetic, and his brothers, Draupadi, Vyasa and Krishna argue with him at length before he agrees to rule.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Shanti",
+      "note": "Kunti's revelation closes the Stri Parva; the grief, the wish to renounce and the arguments open the Shanti Parva. Confirm both, and whether Yudhishthira here recalls that Karna's feet resembled Kunti's."
+    },
+    "status": "verify",
+    "storyOrder": 5,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "renunciation",
+        "note": "Having caused the deaths of kin, teachers and a brother, he feels bound to atone by leaving the world and its rewards."
+      },
+      "competingDuty": {
+        "kind": "duty-as-king",
+        "note": "The kingdom has no other ruler; his brothers and Draupadi say a kshatriya's dharma is to rule and protect, and that walking away would make the slaughter pointless."
+      },
+      "intent": "To atone and to escape a victory he now sees as a crime.",
+      "action": "He announces that he will renounce the throne, then after long argument accepts it.",
+      "contextRevealed": {
+        "summary": "Kunti's secret, kept since she used Durvasa's mantra as a girl, means he killed his own brother. Vyasa's old prophecy that he would be the occasion of the kshatriyas' destruction has come true. In his grief he curses all women never to be able to keep a secret.",
+        "contextIds": ["context-durvasa-mantra", "context-yudhishthira-vyasa-prophecy"]
+      },
+      "consequence": "He is crowned, goes to Bhishma on his bed of arrows, and receives the long instruction on kingship and dharma that fills the Shanti and Anushasana Parvas.",
+      "stance": {
+        "value": "contested",
+        "note": "Arjuna, Bhima, Draupadi, Nakula, Sahadeva, Vyasa and Krishna all argue against renouncing; the text has him rule, yet gives his grief full voice and never says his guilt was mistaken."
+      }
+    }
+  },
+  {
+    "id": "yudhishthira-dog",
+    "sector": "yudhishthira",
+    "characterIds": ["yudhishthira", "draupadi", "arjuna"],
+    "title": "Refusing heaven without the dog",
+    "summary": "On their last journey the brothers and Draupadi fall one by one on the mountain path, and Yudhishthira walks on, naming a fault for each. Only a dog that has followed him is left when Indra arrives to carry him to heaven in his body. He refuses to abandon the dog, saying that to cast off one who is devoted is as grave a sin as killing a brahmin, and the dog reveals itself as Dharma.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Mahaprasthanika",
+      "note": "The further tests (Duryodhana in heaven, the vision of hell) follow in the Svargarohana Parva; confirm both."
+    },
+    "status": "verify",
+    "storyOrder": 6,
+    "lens": {
+      "dutyInvoked": {
+        "kind": "protection-of-the-vulnerable",
+        "note": "A creature that has sought his protection and stayed loyal must not be abandoned, even for heaven."
+      },
+      "competingDuty": {
+        "kind": "duty-as-brother",
+        "note": "Indra tells him his brothers and Draupadi have gone ahead to heaven; he did not turn back for them when they fell, yet he will not leave the dog."
+      },
+      "intent": "To keep faith with the one companion who never left him, whatever heaven's rules say.",
+      "action": "He turns down heaven unless the dog may enter with him.",
+      "contextRevealed": {
+        "summary": "The dog is Dharma, testing his son a final time as he did at the lake. In heaven he finds Duryodhana honoured and his brothers apparently in hell, and chooses to stay with them; Indra explains the hell was an illusion owed for the deception of Drona.",
+        "contextIds": ["context-yudhishthira-son-of-dharma"]
+      },
+      "consequence": "He enters heaven in his body, and after the vision of hell bathes in the heavenly Ganga, leaves his human form and joins his brothers, Draupadi and Karna.",
+      "stance": {
+        "value": "endorsed",
+        "note": "Dharma praises his compassion and Indra welcomes him. The text is less settled about the faults he names for those who fell, especially that Draupadi loved Arjuna best."
+      }
     }
   }
 ]

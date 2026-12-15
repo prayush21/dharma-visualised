@@ -40,9 +40,9 @@ keyboard), not top to bottom.
 
 1. Centre: Bhishma's answer to Draupadi in the dice-game sabha, "the way of dharma is
    subtle" (Sabha Parva). Clicking it opens a short introduction and starts the journey.
-2. Ring 1, characters: each owns a sector. Seeded: Draupadi, Karna, Bhishma. Planned:
-   Krishna, Yudhishthira, Arjuna, Kunti, Gandhari, Drona, Duryodhana, Vidura,
-   Amba/Shikhandi (10 to 15 total).
+2. Ring 1, characters: each owns a sector. Twelve in data, clockwise from the top:
+   Draupadi, Yudhishthira, Arjuna, Krishna, Kunti, Karna, Duryodhana, Gandhari, Vidura,
+   Drona, Bhishma, Amba/Shikhandi (one sector spanning two lives).
 3. Ring 2, moments: decision points in Vyasa's text, in story order within the sector.
 4. Ring 3, tellings: later versions of each moment, tied to the moment they retell.
 5. Outer halo, context: vows, curses, boons, past lives, debts, friendships, drawn as
