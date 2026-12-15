@@ -125,7 +125,9 @@ character chooses between duties, such as the "decide" step of each journey stop
 
 ```
 data/                 seed content (JSON)
-scripts/              validate-data.ts (later: content pipeline)
+scripts/              validate-data.ts; pipeline/ (Ganguli corpus, LLM drafting, review, promote:
+                      see scripts/pipeline/README.md)
+drafts/               pipeline draft folders awaiting human review (never loaded by the site)
 src/app/              routes; `/` is the wheel, `/list` the accessible list fallback
 src/components/mandala/  the radial canvas (camera, inputs, culling, threads)
 src/components/detail/   the detail panel (dharma lens, citations, source chips)
@@ -147,6 +149,8 @@ tests/                node:test suites (run with tsx)
 - `npm run validate`: check `/data`
 - `npm test`: validator tests
 - `npm run typecheck`, `npm run lint`
+- `npm run pipeline:fetch`, `pipeline:index`, `pipeline:locate`, `pipeline:draft`, `pipeline:promote`:
+  the content pipeline (drafting needs `ant auth login` or `ANTHROPIC_API_KEY`)
 
 ## Milestones
 
@@ -156,5 +160,6 @@ tests/                node:test suites (run with tsx)
 4. Semantic zoom levels and minimap. (done)
 5. Guided journey with "decide, then reveal". (done)
 6. Content pipeline: pull passages from the Ganguli text, draft moments and tellings
-   with an LLM, mark every item `verify` until a human confirms it.
+   with an LLM, mark every item `verify` until a human confirms it. (done: tooling;
+   no drafts run yet)
 7. Expand to 10+ characters; polish, accessibility pass, deploy.
