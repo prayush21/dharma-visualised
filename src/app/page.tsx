@@ -3,6 +3,7 @@ import type { NodeDetails } from "@/components/mandala/types";
 import { data } from "@/lib/data";
 import { formatCitation } from "@/lib/format";
 import { buildDetails as buildPanels } from "@/lib/detail";
+import { buildJourney } from "@/lib/journey";
 import {
   LAYOUT,
   computeLayout,
@@ -33,13 +34,15 @@ export default function Home() {
   };
   // Semantic zoom: each label's side and the smallest zoom at which it fits without overlapping.
   const labels = planLabels(layout.nodes);
+  const panels = buildPanels(data);
   return (
     <Mandala
       layout={layout}
       details={buildDetails()}
-      panels={buildPanels(data)}
+      panels={panels}
       threads={paths}
       labels={labels}
+      journey={buildJourney(data, panels)}
     />
   );
 }

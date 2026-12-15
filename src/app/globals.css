@@ -243,6 +243,70 @@ a {
   stroke-width: 2;
 }
 
+/* Guided journey: the path, the stop markers, and context nodes lit by a reveal. */
+.journey-leg,
+.journey-stop,
+.mark--lit {
+  vector-effect: non-scaling-stroke;
+}
+.journey-leg {
+  fill: none;
+  stroke: var(--centre);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 7;
+  opacity: 0.5;
+}
+.journey-leg.is-walked {
+  stroke-width: 2.2;
+  stroke-dasharray: none;
+  opacity: 0.75;
+}
+.journey-stop {
+  fill: var(--ground);
+  stroke: var(--centre);
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+.journey-stop.is-walked {
+  fill: var(--centre);
+}
+.journey-stop.is-current {
+  opacity: 1;
+  stroke-width: 2.5;
+}
+.mark--lit {
+  fill: none;
+  stroke: var(--ring);
+  stroke-width: 2;
+  stroke-dasharray: 2 4;
+  stroke-linecap: round;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mark--lit {
+    animation: lit-in 0.6s ease-out both;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .journey-stop.is-current {
+    animation: stop-breathe 2.6s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+@keyframes lit-in {
+  from {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+@keyframes stop-breathe {
+  50% {
+    transform: scale(1.5);
+    opacity: 0.6;
+  }
+}
+
 /* Node buttons and labels */
 .node {
   position: absolute;
@@ -383,7 +447,7 @@ a {
     opacity 0.22s ease,
     visibility 0.22s;
 }
-.node:is(:hover, :focus-visible, .is-selected) .node__label[data-min-step] {
+.node:is(:hover, :focus-visible, .is-selected, .is-lit) .node__label[data-min-step] {
   opacity: 1;
   visibility: visible;
 }
@@ -510,6 +574,21 @@ a {
   height: 9px;
   border-radius: 50%;
 }
+.tool--journey {
+  padding: 0 0.8rem 0 0.65rem;
+  color: var(--centre);
+  font-weight: 600;
+}
+.tool--journey[aria-pressed="true"] {
+  background: #f6e1d6;
+}
+.tool--journey.is-paused {
+  color: #fff;
+  background: var(--centre);
+}
+.tool--journey.is-paused:hover {
+  background: #9c3119;
+}
 
 
 @media (max-width: 899px) {
@@ -555,4 +634,9 @@ a {
 }
 .threads.has-active .thread:not(.is-active) {
   opacity: 0.15;
+}
+
+/* Context nodes lit by the journey keep their labels and take the saffron of the rings. */
+.node.is-lit .node__label {
+  color: #8a4b0e;
 }
