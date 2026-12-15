@@ -111,6 +111,11 @@ centre and cross-threads `#B23A1E`, saffron rings `#D98324`, a distinct hue per 
 layer (`src/lib/theme.ts`). Marcellus for display, Inter for body. Calm, sacred,
 readable. No gradient washes, no emoji. Prose avoids em dashes.
 
+Crossroads motif (PMD, 2026-12-15): the cream palette stays for the wheel and reading.
+Sky imagery (deep blue sky, signposts drawn as dotted-line overlays, hand-drawn crayon
+clouds and stars) is reserved for a "crossroads" element: the decision points where a
+character chooses between duties, such as the "decide" step of each journey stop.
+
 ## Layout of the code
 
 ```
