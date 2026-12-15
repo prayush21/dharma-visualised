@@ -40,9 +40,9 @@ keyboard), not top to bottom.
 
 1. Centre: Bhishma's answer to Draupadi in the dice-game sabha, "the way of dharma is
    subtle" (Sabha Parva). Clicking it opens a short introduction and starts the journey.
-2. Ring 1, characters: each owns a sector. Seeded: Draupadi, Karna, Bhishma. Planned:
-   Krishna, Yudhishthira, Arjuna, Kunti, Gandhari, Drona, Duryodhana, Vidura,
-   Amba/Shikhandi (10 to 15 total).
+2. Ring 1, characters: each owns a sector. Twelve in data, clockwise from the top:
+   Draupadi, Yudhishthira, Arjuna, Krishna, Kunti, Karna, Duryodhana, Gandhari, Vidura,
+   Drona, Bhishma, Amba/Shikhandi (one sector spanning two lives).
 3. Ring 2, moments: decision points in Vyasa's text, in story order within the sector.
 4. Ring 3, tellings: later versions of each moment, tied to the moment they retell.
 5. Outer halo, context: vows, curses, boons, past lives, debts, friendships, drawn as
@@ -58,6 +58,11 @@ Two modes on one canvas:
 - Guided journey: a narrated path outward from the centre; the camera zooms and pans to
   each stop. "Decide, then reveal": show the moment as it first appears, let the viewer
   judge, then unfold the context layer by layer and show how the text treats it.
+  Implemented: `decideFirst` stops (moments only, enforced in validation) show the
+  crossroads with the two lens duties plus "the way is subtle"; the reveal then runs
+  what happened, intent, context (lit on the wheel, camera widens), consequence, stance.
+  Choices are final once made and are never graded. Opening any node pauses the journey;
+  the toolbar resumes it. Deep link: `/#journey/<stop id>`.
 - Free exploration: open any node, follow any thread. Minimap; character shortcuts jump
   to a sector.
 
@@ -120,14 +125,18 @@ character chooses between duties, such as the "decide" step of each journey stop
 
 ```
 data/                 seed content (JSON)
-scripts/              validate-data.ts (later: content pipeline)
+scripts/              validate-data.ts; pipeline/ (Ganguli corpus, LLM drafting, review, promote:
+                      see scripts/pipeline/README.md)
+drafts/               pipeline draft folders awaiting human review (never loaded by the site)
 src/app/              routes; `/` is the wheel, `/list` the accessible list fallback
 src/components/mandala/  the radial canvas (camera, inputs, culling, threads)
 src/components/detail/   the detail panel (dharma lens, citations, source chips)
+src/components/journey/  guided journey panel, the crossroads (sky) element, path on the wheel
 src/lib/layout/       radial layout, camera maths, context halo, thread paths, label
                       plan for semantic zoom (labels.ts, text.ts)
 src/lib/minimap.ts    minimap coordinate helpers
 src/lib/detail.ts     serializable detail per node for the panel
+src/lib/journey.ts    journey view models, the decide-then-reveal state machine, path legs
 src/lib/schema/       zod schemas, one file per collection, common.ts for citations
 src/lib/data/         validate.ts (schema + cross-refs), index.ts (validated dataset)
 src/lib/theme.ts      palette, layer colours and labels
@@ -140,6 +149,8 @@ tests/                node:test suites (run with tsx)
 - `npm run validate`: check `/data`
 - `npm test`: validator tests
 - `npm run typecheck`, `npm run lint`
+- `npm run pipeline:fetch`, `pipeline:index`, `pipeline:locate`, `pipeline:draft`, `pipeline:promote`:
+  the content pipeline (drafting needs `ant auth login` or `ANTHROPIC_API_KEY`)
 
 ## Milestones
 
@@ -147,7 +158,15 @@ tests/                node:test suites (run with tsx)
 2. Radial layout engine plus pan/zoom camera; render centre, sectors, moments, tellings. (done)
 3. Detail panel with dharma lens, citations and source chips; cross-threads and context threads. (done)
 4. Semantic zoom levels and minimap. (done)
-5. Guided journey with "decide, then reveal".
+5. Guided journey with "decide, then reveal". (done)
 6. Content pipeline: pull passages from the Ganguli text, draft moments and tellings
-   with an LLM, mark every item `verify` until a human confirms it.
-7. Expand to 10+ characters; polish, accessibility pass, deploy.
+   with an LLM, mark every item `verify` until a human confirms it. (done: tooling;
+   no drafts run yet)
+7. Expand to 10+ characters; polish, accessibility pass, deploy. (done: 12 characters,
+   polish and accessibility pass; Vercel deploy pending the owner's account)
+
+Polish notes: threads are drawn in screen pixels via `--u` (world units per pixel at
+the zoom step, set by Mandala) rather than `vector-effect: non-scaling-stroke`, which
+repaints dashed curves far slower during camera moves. Threads are culled by their
+bounds (`visibleThreads`). Known gap: at far zoom, tellings and contexts are smaller
+than 24px targets; their positions are the visualisation, and `/list` offers them all.

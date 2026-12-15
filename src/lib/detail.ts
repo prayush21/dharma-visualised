@@ -139,6 +139,30 @@ export const stanceLabel: Record<StanceValue, string> = {
   open: "Left open",
 };
 
+/** What each stance value means, said of the text and never of us. */
+export const stanceExplain: Record<StanceValue, string> = {
+  endorsed: "The text presents this as in accord with dharma.",
+  contested: "Voices inside the text disagree.",
+  open: "The text leaves the question unresolved.",
+};
+
+/** Thread kinds read from this node's side ("out") or the other node's side ("in"). */
+export const threadPhrase: Record<ThreadKind, { out: string; in: string }> = {
+  causes: { out: "Leads to", in: "Caused by" },
+  "same-scene": { out: "Same scene", in: "Same scene" },
+  fork: { out: "Branches into", in: "Branches from" },
+  merge: { out: "Merged with", in: "Merged with" },
+  trimmed: { out: "Drops", in: "Dropped by" },
+  elaborated: { out: "Elaborated in", in: "Elaborates" },
+};
+
+/** Flags for a telling's relation to Vyasa. "present" needs no flag. */
+export const presenceLabel: Partial<Record<VyasaPresenceValue, string>> = {
+  absent: "Not in Vyasa",
+  "vulgate-only": "Vulgate only",
+  unclear: "Presence in Vyasa unclear",
+};
+
 export function buildDetails(data: Dataset): Record<string, NodeDetail> {
   const momentTitle = new Map(data.moments.map((m) => [m.id, m.title]));
   const characterName = new Map(data.characters.map((c) => [c.id, c.name]));

@@ -7,10 +7,9 @@ import type {
   DutyView,
   LayerInfo,
   NodeDetail,
-  RelatedThread,
-  StanceValue,
   VyasaPresenceValue,
 } from "@/lib/detail";
+import { presenceLabel, stanceExplain, threadPhrase } from "@/lib/detail";
 import type { Status } from "@/lib/schema";
 import styles from "./DetailPanel.module.css";
 
@@ -18,6 +17,9 @@ export interface DetailPanelProps {
   detail: NodeDetail;
   onClose: () => void;
   onNavigate: (id: string) => void;
+  /** Starts (or resumes) the guided journey; offered from the centre's introduction. */
+  onStartJourney?: () => void;
+  journeyStatus?: "idle" | "active" | "paused" | "done";
 }
 
 const kindLabel: Record<NodeDetail["kind"], string> = {
@@ -28,29 +30,13 @@ const kindLabel: Record<NodeDetail["kind"], string> = {
   context: "Context",
 };
 
-const stanceExplain: Record<StanceValue, string> = {
-  endorsed: "The text presents this as in accord with dharma.",
-  contested: "Voices inside the text disagree.",
-  open: "The text leaves the question unresolved.",
-};
-
-/** Thread kinds read from this node's side ("out") or the other node's side ("in"). */
-const threadPhrase: Record<RelatedThread["kind"], { out: string; in: string }> = {
-  causes: { out: "Leads to", in: "Caused by" },
-  "same-scene": { out: "Same scene", in: "Same scene" },
-  fork: { out: "Branches into", in: "Branches from" },
-  merge: { out: "Merged with", in: "Merged with" },
-  trimmed: { out: "Drops", in: "Dropped by" },
-  elaborated: { out: "Elaborated in", in: "Elaborates" },
-};
-
 const presenceFlag: Partial<Record<VyasaPresenceValue, { label: string; className: string }>> = {
-  absent: { label: "Not in Vyasa", className: styles.flagAbsent },
-  "vulgate-only": { label: "Vulgate only", className: styles.flagVulgate },
-  unclear: { label: "Presence in Vyasa unclear", className: styles.flagUnclear },
+  absent: { label: presenceLabel.absent!, className: styles.flagAbsent },
+  "vulgate-only": { label: presenceLabel["vulgate-only"]!, className: styles.flagVulgate },
+  unclear: { label: presenceLabel.unclear!, className: styles.flagUnclear },
 };
 
-export function DetailPanel({ detail, onClose, onNavigate }: DetailPanelProps) {
+export function DetailPanel({ detail, onClose, onNavigate, onStartJourney, journeyStatus }: DetailPanelProps) {
   const headingId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -80,7 +66,7 @@ export function DetailPanel({ detail, onClose, onNavigate }: DetailPanelProps) {
         : kindLabel[detail.kind];
 
   return (
-    <aside id="detail-panel" className={styles.panel} role="dialog" aria-modal="false" aria-labelledby={headingId}>
+    <section id="detail-panel" className={styles.panel} aria-labelledby={headingId}>
       <header className={styles.header}>
         <p className={styles.eyebrow}>{eyebrow}</p>
         <button type="button" className={styles.close} onClick={onClose} aria-label="Close details">
@@ -126,6 +112,17 @@ export function DetailPanel({ detail, onClose, onNavigate }: DetailPanelProps) {
               <p key={i}>{p}</p>
             ))}
           </div>
+        )}
+
+        {detail.kind === "centre" && onStartJourney && (
+          <button type="button" className={styles.begin} onClick={onStartJourney}>
+            <span className={styles.beginLabel}>
+              {journeyStatus === "paused" ? "Resume the guided journey" : "Begin the guided journey"}
+            </span>
+            <span className={styles.beginSub}>
+              A narrated path outward from this question, through the moments where duties collide
+            </span>
+          </button>
         )}
 
         {detail.kind === "character" && (
@@ -234,7 +231,7 @@ export function DetailPanel({ detail, onClose, onNavigate }: DetailPanelProps) {
           </Section>
         )}
       </div>
-    </aside>
+    </section>
   );
 }
 
@@ -345,9 +342,12 @@ function Lens({
   onNavigate: (id: string) => void;
 }) {
   const l = detail.lens;
+  const lensId = useId();
   return (
-    <section className={styles.lens} aria-label="Dharma lens">
-      <h3 className={styles.sectionTitle}>Dharma lens</h3>
+    <section className={styles.lens} aria-labelledby={lensId}>
+      <h3 id={lensId} className={styles.sectionTitle}>
+        Dharma lens
+      </h3>
       <div className={styles.duties}>
         <DutyCard label="Duty invoked" duty={l.dutyInvoked} tone="invoked" />
         <span className={styles.versus} aria-hidden="true">
@@ -381,7 +381,7 @@ function Lens({
       </dl>
 
       <div className={`${styles.stance} ${styles[`stance-${l.stance.value}`]}`}>
-        <h3 className={styles.sectionTitle}>How the text treats it</h3>
+        <h4 className={styles.sectionTitle}>How the text treats it</h4>
         <p className={styles.stanceBadge}>
           <span className={styles.stanceMark} aria-hidden="true" />
           {l.stance.label}

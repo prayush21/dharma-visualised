@@ -76,12 +76,19 @@
 }
 
 @media (max-width: 719.98px) {
+  /* Sit above the scrolling row of sector shortcuts, beside the zoom controls. */
+  .root {
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    bottom: calc(10px + 44px + 6px + 6px + 3px + env(safe-area-inset-bottom, 0px));
+  }
   .card {
-    width: 112px;
-    height: 112px;
+    width: 132px;
+    height: 132px;
   }
   .toggle {
     display: inline-flex;
+    width: 44px;
+    height: 44px;
   }
 }
 

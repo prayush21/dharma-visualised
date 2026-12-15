@@ -9,7 +9,12 @@ export const palette = {
   ink: "#2A2420",
 } as const;
 
-/** One distinct hue per source layer. Tuned for contrast on the cream ground. */
+/**
+ * One distinct hue per source layer. Each is also used as small text, so each meets
+ * WCAG AA (4.5:1) on the cream ground and on the #FFF9EE chip fill. Ratios on cream:
+ * vyasa-critical 11.2, vulgate 4.7, classical 6.5, regional 4.6, modern-literary 5.1,
+ * popular 4.9. tests/theme.test.ts keeps it that way.
+ */
 export const layerColour: Record<SourceLayer, string> = {
   "vyasa-critical": "#23306B",
   vulgate: "#4F6BB0",

@@ -121,6 +121,10 @@ function crossCheck(d: Dataset): string[] {
     if (stopIds.has(s.id)) problems.push(`${at}: duplicate stop id`);
     stopIds.add(s.id);
     expect(s.nodeId, all, `${at}.nodeId`);
+    // "Decide, then reveal" needs a dharma lens to decide on, which only moments have.
+    if (s.decideFirst && kinds.get(s.nodeId) !== "moment") {
+      problems.push(`${at}: decideFirst is only allowed on a moment stop`);
+    }
   });
 
   return problems;

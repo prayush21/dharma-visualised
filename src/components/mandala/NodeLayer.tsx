@@ -7,6 +7,10 @@ interface Props {
   details: NodeDetails;
   ids: ReadonlySet<string> | null;
   selected: string | null;
+  /** The guided journey's current stop, marked like a selection. */
+  current: string | null;
+  /** Context nodes the journey has lit. */
+  lit: ReadonlySet<string>;
   /** Each label's side and the smallest zoom at which it shows; see planLabels. */
   labels: LabelPlan;
   register: (id: string, el: HTMLButtonElement | null) => void;
@@ -24,6 +28,8 @@ export const NodeLayer = memo(function NodeLayer({
   details,
   ids,
   selected,
+  current,
+  lit,
   labels,
   register,
   onSelect,
@@ -40,6 +46,8 @@ export const NodeLayer = memo(function NodeLayer({
             minStep={labelStep(labels.zoom[n.id] ?? 0)}
             ariaLabel={details[n.id]?.ariaLabel ?? n.label}
             selected={selected === n.id}
+            current={current === n.id}
+            lit={lit.has(n.id)}
             register={register}
             onSelect={onSelect}
             onFocusNode={onFocusNode}
@@ -59,18 +67,31 @@ interface ButtonProps {
   minStep: number;
   ariaLabel: string;
   selected: boolean;
+  current: boolean;
+  lit: boolean;
   register: Props["register"];
   onSelect: Props["onSelect"];
   onFocusNode: Props["onFocusNode"];
 }
 
-const NodeButton = memo(function NodeButton({ node: n, side, minStep, ariaLabel, selected, register, onSelect, onFocusNode }: ButtonProps) {
+const NodeButton = memo(function NodeButton({
+  node: n,
+  side,
+  minStep,
+  ariaLabel,
+  selected,
+  current,
+  lit,
+  register,
+  onSelect,
+  onFocusNode,
+}: ButtonProps) {
   const r = hitRadius(n);
   return (
     <button
       ref={(el) => register(n.id, el)}
       type="button"
-      className={`node node--${n.kind}${selected ? " is-selected" : ""}`}
+      className={`node node--${n.kind}${selected || current ? " is-selected" : ""}${current ? " is-journey" : ""}${lit ? " is-lit" : ""}`}
       data-node-id={n.id}
       aria-label={ariaLabel}
       aria-expanded={selected}
@@ -98,8 +119,9 @@ function CentreQuote({ text }: { text: string }) {
   for (let i = 0; i < words.length; i += per) lines.push(words.slice(i, i + per).join(" "));
   return (
     <>
-      {lines.map((l) => (
+      {lines.map((l, i) => (
         <span key={l} className="centre-line">
+          {i > 0 && " "}
           {l}
         </span>
       ))}

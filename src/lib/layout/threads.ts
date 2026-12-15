@@ -18,7 +18,7 @@
 import type { Context, ContextKind, ThreadKind } from "@/lib/schema";
 import { palette } from "@/lib/theme";
 import { contextKindColour } from "./contextTheme";
-import type { Point } from "./geometry";
+import type { Box, Point } from "./geometry";
 import type { ContextNode } from "./halo";
 import type { Layout } from "./radial";
 
@@ -46,29 +46,32 @@ export interface ThreadPath {
   style: ThreadStyle;
   /** A point on the curve (t = 0.5) for a label or hit target. */
   mid: Point;
+  /** Bounds of the curve's control polygon, which contains the curve; used to cull. */
+  box: Box;
 }
 
 /**
- * Cross-thread styles. All vermilion (#B23A1E) per the brief.
- *   causes      solid, 2.4      the strongest link: one moment brings about another
- *   same-scene  dotted "1 6", 3 (draw with round caps)  lives meeting in one scene
- *   fork        long dash "10 6", 2   a telling branches away
- *   merge       dash-dot "12 4 2 4", 2   two stories fused
- *   elaborated  short dash "6 4", 1.6   a later telling expands
- *   trimmed     fine dot "2 4", 1.3   an edition drops material
+ * Cross-thread styles. All vermilion (#B23A1E) per the brief. Widths and dashes are
+ * screen pixels: the canvas scales them by the zoom step (ThreadLayer).
+ *   causes      solid, 1.6      the strongest link: one moment brings about another
+ *   same-scene  dotted, 2.2 (round caps)  lives meeting in one scene
+ *   fork        long dash, 1.4   a telling branches away
+ *   merge       dash-dot, 1.4   two stories fused
+ *   elaborated  short dash, 1.2   a later telling expands
+ *   trimmed     fine dot, 1   an edition drops material
  */
 export const crossThreadStyle: Record<ThreadKind, ThreadStyle> = {
-  causes: { dash: null, width: 2.4, colour: palette.centre },
-  "same-scene": { dash: "1 6", width: 3, colour: palette.centre },
-  fork: { dash: "10 6", width: 2, colour: palette.centre },
-  merge: { dash: "12 4 2 4", width: 2, colour: palette.centre },
-  elaborated: { dash: "6 4", width: 1.6, colour: palette.centre },
-  trimmed: { dash: "2 4", width: 1.3, colour: palette.centre },
+  causes: { dash: null, width: 1.6, colour: palette.centre },
+  "same-scene": { dash: "0.5 4", width: 2.2, colour: palette.centre },
+  fork: { dash: "8 5", width: 1.4, colour: palette.centre },
+  merge: { dash: "9 3 1.5 3", width: 1.4, colour: palette.centre },
+  elaborated: { dash: "5 3", width: 1.2, colour: palette.centre },
+  trimmed: { dash: "1.5 3", width: 1, colour: palette.centre },
 };
 
 /** Context threads: thin and dashed, in the context kind's colour. */
 export function contextThreadStyle(kind: ContextKind): ThreadStyle {
-  return { dash: "4 5", width: 1.2, colour: contextKindColour[kind] };
+  return { dash: "3 4", width: 1, colour: contextKindColour[kind] };
 }
 
 interface Endpoint {
@@ -81,7 +84,14 @@ interface Endpoint {
 
 const f = (n: number) => n.toFixed(2);
 
-function quad(p: Point, c: Point, q: Point, ps: number, qs: number): { d: string; mid: Point } {
+/** A stable offset in [-36, 36] world units from a thread id (FNV-1a), so reloads draw the same wheel. */
+function spreadFor(id: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619);
+  return (((h >>> 0) % 1000) / 1000 - 0.5) * 72;
+}
+
+function quad(p: Point, c: Point, q: Point, ps: number, qs: number): { d: string; mid: Point; box: Box } {
   // Trim each end along the direction toward the control point, so the curve starts
   // on the edge of the node's mark.
   const trim = (from: Point, toward: Point, by: number): Point => {
@@ -95,7 +105,13 @@ function quad(p: Point, c: Point, q: Point, ps: number, qs: number): { d: string
   const a = trim(p, c, ps);
   const b = trim(q, c, qs);
   const mid = { x: 0.25 * a.x + 0.5 * c.x + 0.25 * b.x, y: 0.25 * a.y + 0.5 * c.y + 0.25 * b.y };
-  return { d: `M${f(a.x)} ${f(a.y)} Q${f(c.x)} ${f(c.y)} ${f(b.x)} ${f(b.y)}`, mid };
+  const box = {
+    minX: Math.min(a.x, c.x, b.x),
+    minY: Math.min(a.y, c.y, b.y),
+    maxX: Math.max(a.x, c.x, b.x),
+    maxY: Math.max(a.y, c.y, b.y),
+  };
+  return { d: `M${f(a.x)} ${f(a.y)} Q${f(c.x)} ${f(c.y)} ${f(b.x)} ${f(b.y)}`, mid, box };
 }
 
 /** Control point offset perpendicular to p->q by `bow` times the length (positive = left of travel). */
@@ -107,7 +123,7 @@ function sideControl(p: Point, q: Point, bow: number): Point {
   return { x: mx - dy * bow, y: my + dx * bow };
 }
 
-function crossControl(p: Endpoint, q: Endpoint, layout: Layout): Point {
+function crossControl(p: Endpoint, q: Endpoint, layout: Layout, spread = 0): Point {
   const mx = (p.x + q.x) / 2;
   const my = (p.y + q.y) / 2;
   const len = Math.hypot(q.x - p.x, q.y - p.y);
@@ -120,10 +136,16 @@ function crossControl(p: Endpoint, q: Endpoint, layout: Layout): Point {
     return { x: mx + (mx / m) * out, y: my + (my / m) * out };
   }
   // Different sectors: bow toward the centre. The curve's apex (t = 0.5) is
-  // (mid + control) / 2; aim it at a fraction of the midpoint's radius, but keep it
-  // outside the character band so the thread does not cut through the centre.
-  const floor = layout.rings.bandOuter + 30;
-  const apexR = Math.max(m * 0.45, floor);
+  // (mid + control) / 2. Its radius is spread across the open annulus between the
+  // character band and the moments ring by how far apart the two ends are: nearly
+  // opposite ends dip close to the band, neighbours stay near the moments ring. A
+  // single floor radius would bundle every long thread into one dense ring just
+  // outside the band. A small per-thread offset keeps parallel threads apart.
+  const floor = layout.rings.bandOuter + 40;
+  const ceiling = Math.max(floor, layout.rings.moments - 140);
+  const outer = Math.max(Math.hypot(p.x, p.y), Math.hypot(q.x, q.y), 1e-9);
+  const near = Math.min(1, m / outer);
+  const apexR = Math.max(floor, Math.min(ceiling, floor + (ceiling - floor) * near + spread));
   let ux: number;
   let uy: number;
   if (m > 1e-6) {
@@ -168,8 +190,8 @@ export function layoutThreads(
       missing.push(id);
       continue;
     }
-    const c = crossControl(p, q, layout);
-    const { d, mid } = quad(p, c, q, p.size, q.size);
+    const c = crossControl(p, q, layout, spreadFor(id));
+    const { d, mid, box } = quad(p, c, q, p.size, q.size);
     push({
       id,
       from: t.from,
@@ -180,6 +202,7 @@ export function layoutThreads(
       category: "cross",
       style: { ...crossThreadStyle[t.kind] },
       mid,
+      box,
     });
   }
 
@@ -196,7 +219,7 @@ export function layoutThreads(
       // the halo node the moment lies, so threads from one context fan apart.
       const cross = p.x * q.y - p.y * q.x;
       const c = sideControl(p, q, cross >= 0 ? 0.1 : -0.1);
-      const { d, mid } = quad(p, c, q, p.size, q.size);
+      const { d, mid, box } = quad(p, c, q, p.size, q.size);
       push({
         id,
         from: ctx.id,
@@ -208,6 +231,7 @@ export function layoutThreads(
         category: "context",
         style: contextThreadStyle(ctx.kind),
         mid,
+        box,
       });
     }
   }

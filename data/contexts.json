@@ -7,7 +7,7 @@
     "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi" },
     "status": "verify",
     "characterIds": ["draupadi"],
-    "causes": ["draupadi-past-life", "draupadi-svayamvara"]
+    "causes": ["draupadi-past-life", "draupadi-svayamvara", "kunti-share-equally", "yudhishthira-shared-marriage"]
   },
   {
     "id": "context-durvasa-mantra",
@@ -16,8 +16,8 @@
     "summary": "Pleased with the young Kunti's service, the sage Durvasa gave her a mantra to call any god and bear his son.",
     "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi" },
     "status": "verify",
-    "characterIds": ["karna"],
-    "causes": ["karna-birth", "karna-kunti"]
+    "characterIds": ["karna", "kunti"],
+    "causes": ["karna-birth", "karna-kunti", "arjuna-kills-karna", "krishna-tempts-karna", "kunti-abandons-child", "kunti-niyoga", "kunti-reveals-karna", "kunti-to-the-forest", "yudhishthira-would-renounce"]
   },
   {
     "id": "context-duryodhana-friendship",
@@ -26,8 +26,8 @@
     "summary": "Duryodhana crowned Karna king of Anga when others shamed his birth, and asked only for his friendship in return.",
     "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi" },
     "status": "verify",
-    "characterIds": ["karna"],
-    "causes": ["karna-king-of-anga", "karna-sabha-insult", "karna-kunti"]
+    "characterIds": ["karna", "duryodhana"],
+    "causes": ["karna-king-of-anga", "karna-sabha-insult", "karna-kunti", "duryodhana-crowns-karna", "duryodhana-gandharvas", "duryodhana-needle-point", "krishna-tempts-karna"]
   },
   {
     "id": "context-karna-giving-vow",
@@ -37,7 +37,7 @@
     "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Vana" },
     "status": "verify",
     "characterIds": ["karna"],
-    "causes": ["karna-armour"]
+    "causes": ["karna-armour", "arjuna-kills-karna"]
   },
   {
     "id": "context-parashurama-curse",
@@ -52,22 +52,17 @@
     },
     "status": "verify",
     "characterIds": ["karna"],
-    "causes": ["karna-sunk-wheel"]
+    "causes": ["karna-sunk-wheel", "arjuna-kills-karna"]
   },
   {
     "id": "context-brahmin-curse",
     "kind": "curse",
     "title": "The brahmin's cow",
     "summary": "Karna accidentally killed a brahmin's cow; the brahmin cursed him that his chariot wheel would sink in his decisive battle.",
-    "citation": {
-      "kind": "vyasa",
-      "edition": "ganguli",
-      "parva": "Shanti",
-      "note": "Told alongside Parashurama's curse; confirm."
-    },
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Shanti", "note": "Told alongside Parashurama's curse; confirm." },
     "status": "verify",
     "characterIds": ["karna"],
-    "causes": ["karna-sunk-wheel"]
+    "causes": ["karna-sunk-wheel", "arjuna-kills-karna"]
   },
   {
     "id": "context-bhishma-vow",
@@ -77,7 +72,7 @@
     "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi" },
     "status": "verify",
     "characterIds": ["bhishma"],
-    "causes": ["bhishma-vow", "bhishma-amba", "bhishma-silence", "bhishma-bound-by-wealth"]
+    "causes": ["bhishma-vow", "bhishma-amba", "bhishma-silence", "bhishma-bound-by-wealth", "amba-rejected-by-shalva", "amba-seeks-parashurama", "gandhari-blindfold"]
   },
   {
     "id": "context-death-at-will",
@@ -87,7 +82,7 @@
     "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi" },
     "status": "verify",
     "characterIds": ["bhishma"],
-    "causes": ["bhishma-shikhandi"]
+    "causes": ["bhishma-shikhandi", "shikhandi-before-bhishma", "arjuna-behind-shikhandi", "krishna-takes-up-the-wheel"]
   },
   {
     "id": "context-kuru-debt",
@@ -106,7 +101,427 @@
     "summary": "Amba performs austerities and is promised by Shiva that she will cause Bhishma's death in another life. She is reborn as Drupada's child Shikhandini, who later becomes the man Shikhandi.",
     "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Udyoga" },
     "status": "verify",
-    "characterIds": ["bhishma"],
-    "causes": ["bhishma-shikhandi"]
+    "characterIds": ["bhishma", "amba", "arjuna"],
+    "causes": ["bhishma-shikhandi", "amba-pyre", "shikhandi-exchange", "shikhandi-before-bhishma", "arjuna-behind-shikhandi"]
+  },
+  {
+    "id": "context-amba-parashurama-promise",
+    "kind": "vow",
+    "title": "Parashurama's word to Amba",
+    "summary": "Moved by Amba's plight, and urged by her grandfather Hotravahana and by Akritavrana, Parashurama promises to make Bhishma take her back or to fight him. He keeps the promise, though he cannot win.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Udyoga", "note": "Ambopakhyana; confirm the terms of the promise." },
+    "status": "verify",
+    "characterIds": ["amba", "bhishma"],
+    "causes": ["amba-seeks-parashurama"]
+  },
+  {
+    "id": "context-amba-ganga-curse",
+    "kind": "curse",
+    "title": "Ganga's curse",
+    "summary": "Ganga, Bhishma's mother, curses Amba for penance aimed at her son: she will become a crooked river, flowing only in the rains. Half of Amba becomes the river Amba while the other half continues her austerity.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Udyoga", "note": "Ambopakhyana; confirm the wording of the curse and the river's location." },
+    "status": "verify",
+    "characterIds": ["amba", "bhishma"],
+    "causes": ["amba-pyre"]
+  },
+  {
+    "id": "context-amba-drupada-boon",
+    "kind": "boon",
+    "title": "Drupada's boon",
+    "summary": "Drupada, longing for a son to kill Bhishma, worships Shiva and is told he will have a child born female who will become male. Trusting the boon, he and his queen raise their daughter as a son.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Udyoga", "note": "Ambopakhyana; confirm." },
+    "status": "verify",
+    "characterIds": ["amba"],
+    "causes": ["shikhandi-exchange"]
+  },
+  {
+    "id": "context-amba-kubera-curse",
+    "kind": "curse",
+    "title": "Kubera's curse on Sthunakarna",
+    "summary": "The yaksha Sthunakarna lends Shikhandini his manhood for a time. Kubera, finding him in a woman's form, curses him to keep it; softened, the curse ends at Shikhandi's death, when the yaksha regains his own form.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Udyoga", "note": "Ambopakhyana; confirm the terms and the softening of the curse." },
+    "status": "verify",
+    "characterIds": ["amba"],
+    "causes": ["shikhandi-exchange", "shikhandi-night-raid"]
+  },
+  {
+    "id": "context-arjuna-narada-rule",
+    "kind": "vow",
+    "title": "The compact over Draupadi",
+    "summary": "After the shared marriage, Narada tells the Pandavas the story of Sunda and Upasunda, brothers who killed each other over one woman. The five agree that whoever intrudes while a brother is alone with Draupadi will go into exile for twelve years.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi" },
+    "status": "verify",
+    "characterIds": ["arjuna", "yudhishthira", "draupadi"],
+    "causes": ["arjuna-breaks-the-rule"]
+  },
+  {
+    "id": "context-arjuna-urvashi-curse",
+    "kind": "curse",
+    "title": "Urvashi's curse",
+    "summary": "Urvashi, refused by Arjuna in Indra's heaven, curses him to live among women as a dancer without manhood. Indra limits it to one year of Arjuna's choosing, and it becomes his disguise as Brihannala.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Vana",
+      "note": "Probably vulgate-only: the Critical Edition is reported to place the episode in an appendix. Confirm."
+    },
+    "status": "verify",
+    "characterIds": ["arjuna"],
+    "causes": ["arjuna-urvashi"]
+  },
+  {
+    "id": "context-arjuna-gandiva-vow",
+    "kind": "vow",
+    "title": "Whoever asks for the Gandiva",
+    "summary": "Arjuna has privately vowed to kill anyone who tells him to give his bow, the Gandiva, to another. The bow came to him from Agni, who had it from Varuna, before the burning of the Khandava forest.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Karna",
+      "note": "The vow is revealed in Karna Parva; the gift of the Gandiva is in Adi Parva (Khandava episode)."
+    },
+    "status": "verify",
+    "characterIds": ["arjuna"],
+    "causes": ["arjuna-gandiva-vow"]
+  },
+  {
+    "id": "context-arjuna-vasus-curse",
+    "kind": "curse",
+    "title": "The Vasus' curse",
+    "summary": "Ulupi tells Arjuna that the Vasus, Bhishma's divine brothers, cursed him for killing Bhishma while Bhishma was engaged with Shikhandi. At her father's plea the curse was eased: it would be discharged when Arjuna was struck down by his own son Babruvahana, as happens during the horse sacrifice, before Ulupi revives him.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Ashvamedhika", "note": "Check Ulupi's explanation in both editions." },
+    "status": "verify",
+    "characterIds": ["arjuna", "bhishma"],
+    "causes": ["arjuna-behind-shikhandi"]
+  },
+  {
+    "id": "context-drona-drupada-friendship",
+    "kind": "friendship",
+    "title": "A boyhood friendship broken",
+    "summary": "Drona and Drupada grew up together in the hermitage of Drona's father, Bharadvaja. When Drona came to claim that friendship, King Drupada refused it as impossible between a king and a poor man, and the broken bond became a lifelong feud between Drona and Panchala.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Confirm whether Drupada's boyhood promise to share his kingdom is in the Critical Edition."
+    },
+    "status": "verify",
+    "characterIds": ["drona"],
+    "causes": ["drona-drupada-insult", "drona-lays-down-arms"]
+  },
+  {
+    "id": "context-drona-dhrishtadyumna",
+    "kind": "boon",
+    "title": "A son born from fire to slay Drona",
+    "summary": "Humbled by Drona, Drupada had the sages Yaja and Upayaja perform a sacrifice for a son who would kill him. Dhrishtadyumna rose armed from the fire, and Draupadi from the altar after him. Drona took Dhrishtadyumna as a pupil all the same, holding that fate cannot be turned aside.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Chaitraratha sub-parva; confirm the names of the priests and the passage where Drona teaches Dhrishtadyumna knowing his destiny."
+    },
+    "status": "verify",
+    "characterIds": ["drona", "draupadi"],
+    "causes": ["drona-drupada-insult", "drona-lays-down-arms", "krishna-drona-stratagem"]
+  },
+  {
+    "id": "context-drona-promise-to-arjuna",
+    "kind": "vow",
+    "title": "No archer to equal Arjuna",
+    "summary": "Pleased by Arjuna's devotion and skill, Drona promised him that he would make him an archer with no equal in the world. Arjuna held him to that word when he found Ekalavya.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi", "note": "Confirm the occasion and wording of the promise." },
+    "status": "verify",
+    "characterIds": ["drona", "arjuna"],
+    "causes": ["drona-ekalavya"]
+  },
+  {
+    "id": "context-drona-poverty",
+    "kind": "debt",
+    "title": "From poverty to the Kuru court",
+    "summary": "Drona, a brahmin trained in arms, was so poor that he could not give his son milk. Bhishma took him in, made him teacher of the Kuru princes and maintained him in wealth. Drona counts this as a debt that binds him to the Kauravas in the war.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi", "note": "The debt is spoken of in Bhishma Parva, when Yudhishthira asks his blessing." },
+    "status": "verify",
+    "characterIds": ["drona"],
+    "causes": ["drona-drupada-insult", "drona-bound-by-wealth", "drona-abhimanyu"]
+  },
+  {
+    "id": "context-duryodhana-kali",
+    "kind": "past-life",
+    "title": "A portion of Kali",
+    "summary": "In the list of who was born from whom, Vyasa says Duryodhana was born of a portion of Kali, the spirit of strife, and his brothers of rakshasas. At his birth ill omens appear and Vidura advises abandoning him. The frame makes his enmity look fated, which sits uneasily beside the honour the epic gives him at his death.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Amshavatarana section for Kali; the birth omens are in the Sambhava section. Confirm both."
+    },
+    "status": "verify",
+    "characterIds": ["duryodhana", "vidura", "gandhari"],
+    "causes": ["vidura-abandon-newborn", "duryodhana-lacquer-house", "duryodhana-humiliated-in-maya-sabha", "duryodhana-needle-point", "gandhari-abandon-son"]
+  },
+  {
+    "id": "context-duryodhana-danava-promise",
+    "kind": "boon",
+    "title": "The Danavas' promise",
+    "summary": "As Duryodhana fasts to death after the Gandharva shame, the Danavas summon him by a rite. They tell him he was gained from Shiva by austerity for their cause, and that their kind will enter Bhishma, Drona and Karna so that they fight without mercy for him. He gives up the fast with new resolve.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Vana",
+      "note": "Ghosha-yatra section. Confirm the details, including the claim about his body, and whether the Critical Edition keeps the episode."
+    },
+    "status": "verify",
+    "characterIds": ["duryodhana"],
+    "causes": ["duryodhana-gandharvas", "duryodhana-needle-point"]
+  },
+  {
+    "id": "context-duryodhana-maitreya-curse",
+    "kind": "curse",
+    "title": "Maitreya's curse",
+    "summary": "Early in the Pandavas' exile the sage Maitreya counsels Duryodhana to make peace. Duryodhana slaps his thigh and scratches the ground with his foot without answering. Maitreya curses him that Bhima will break that thigh in battle, adding that the curse will not take effect if he makes peace.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Vana",
+      "note": "Early in Vana Parva, near the Kirmira episode. Confirm the conditional release from the curse."
+    },
+    "status": "verify",
+    "characterIds": ["duryodhana"],
+    "causes": ["duryodhana-broken-thigh"]
+  },
+  {
+    "id": "context-duryodhana-bhima-vow",
+    "kind": "vow",
+    "title": "Bhima's vow on the thigh",
+    "summary": "In the dice-game sabha Duryodhana bares his thigh to Draupadi in mockery. Bhima vows before the assembly that he will break that thigh with his mace in battle.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Sabha",
+      "note": "Ganguli has the left thigh; confirm. The vow is recalled by Krishna in Shalya Parva."
+    },
+    "status": "verify",
+    "characterIds": ["duryodhana", "draupadi"],
+    "causes": ["duryodhana-broken-thigh", "gandhari-glance"]
+  },
+  {
+    "id": "context-gandhari-blindfold-vow",
+    "kind": "vow",
+    "title": "The blindfold",
+    "summary": "On learning that her husband was blind, Gandhari bound her eyes and kept them bound for life, so as not to exceed him. Her long restraint is felt later in the force of her glance and her curse.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi", "note": "The vow is made in Adi Parva; its force is shown in Stri Parva." },
+    "status": "verify",
+    "characterIds": ["gandhari"],
+    "causes": ["gandhari-blindfold", "gandhari-glance", "gandhari-curses-krishna", "gandhari-to-the-forest"]
+  },
+  {
+    "id": "context-gandhari-hundred-sons",
+    "kind": "boon",
+    "title": "A hundred sons",
+    "summary": "Gandhari was promised a hundred sons. Vyasa grants the boon after she serves him, and the text also mentions an earlier boon from Shiva. The promise is why Bhishma sought her for Dhritarashtra.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Both the Shiva boon and Vyasa's boon appear in Ganguli's Adi Parva; check the CE."
+    },
+    "status": "verify",
+    "characterIds": ["gandhari"],
+    "causes": ["gandhari-blindfold", "gandhari-strikes-womb"]
+  },
+  {
+    "id": "context-gandhari-curse",
+    "kind": "curse",
+    "title": "Gandhari's curse",
+    "summary": "After the war Gandhari cursed Krishna: in the thirty-sixth year he would bring about the death of his kin and die alone, and the Vrishni women would weep as the Kuru women wept. Krishna accepted it.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Stri", "note": "Fulfilled in Mausala Parva, alongside the sages' curse on Samba." },
+    "status": "verify",
+    "characterIds": ["gandhari", "krishna"],
+    "causes": ["krishna-accepts-curse", "gandhari-curses-krishna"]
+  },
+  {
+    "id": "context-krishna-hundred-offences",
+    "kind": "vow",
+    "title": "A hundred offences forgiven",
+    "summary": "Shishupala was born with three eyes and four arms, and a voice foretold that the one on whose lap the extra eye and arms fell away would be his death. They fell away when Krishna held him. His mother, Krishna's aunt, begged for her son's life, and Krishna promised to forgive him a hundred offences.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Sabha",
+      "note": "Told by Bhishma during the Shishupala episode; confirm the number and the wording of the promise."
+    },
+    "status": "verify",
+    "characterIds": ["krishna"],
+    "causes": ["krishna-first-honour"]
+  },
+  {
+    "id": "context-krishna-no-arms-vow",
+    "kind": "vow",
+    "title": "Unarmed, on Arjuna's side",
+    "summary": "When Arjuna and Duryodhana both came to Dvaraka to ask for his help, Krishna offered a choice: his army of Narayana warriors, or himself alone, bearing no weapon and not fighting. Arjuna chose Krishna and Duryodhana gladly took the army. Krishna became Arjuna's charioteer.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Udyoga",
+      "note": "Confirm who arrived first, where each sat while Krishna slept, and the exact terms of the promise."
+    },
+    "status": "verify",
+    "characterIds": ["krishna", "arjuna", "duryodhana"],
+    "causes": ["krishna-gita", "krishna-takes-up-the-wheel", "arjuna-despair"]
+  },
+  {
+    "id": "context-krishna-nara-narayana",
+    "kind": "past-life",
+    "title": "Nara and Narayana",
+    "summary": "The epic repeatedly names Arjuna and Krishna as the ancient seers Nara and Narayana, born again together. Bhishma and others warn Duryodhana that no army can defeat the pair.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Udyoga",
+      "note": "Stated in several parvas, the Vana and Udyoga among them; confirm the main passages."
+    },
+    "status": "verify",
+    "characterIds": ["krishna", "arjuna"],
+    "causes": ["krishna-peace-mission", "krishna-gita", "arjuna-despair", "arjuna-kills-karna"]
+  },
+  {
+    "id": "context-krishna-mausala-curse",
+    "kind": "curse",
+    "title": "The sages' curse on the Yadavas",
+    "summary": "Years after the war, Yadava youths dress Krishna's son Samba as a pregnant woman and ask visiting sages what she will bear. The sages answer that he will bring forth an iron club that will destroy the race, sparing only Balarama and Krishna. The club is ground to powder and thrown into the sea, but the curse comes true.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Mausala",
+      "note": "Confirm the sages' names and whether Krishna is said to have chosen not to avert the curse."
+    },
+    "status": "verify",
+    "characterIds": ["krishna"],
+    "causes": ["krishna-accepts-curse"]
+  },
+  {
+    "id": "context-kunti-given-away",
+    "kind": "vow",
+    "title": "Shura's promise: a daughter given away",
+    "summary": "Kunti was born Pritha, daughter of the Yadava chief Shura and so sister of Krishna's father. Shura had promised his firstborn child to his childless cousin and friend Kuntibhoja, and kept the promise by giving her away. In Kuntibhoja's house she was charged with serving guests, which is how she came to serve Durvasa.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi" },
+    "status": "verify",
+    "characterIds": ["kunti"],
+    "causes": ["kunti-abandons-child"]
+  },
+  {
+    "id": "context-kunti-kindama-curse",
+    "kind": "curse",
+    "title": "The curse of Kindama",
+    "summary": "Hunting in the forest, Pandu shot a deer as it mated. It was the sage Kindama in deer form, who cursed him as he died: Pandu too would die in the act of love. Pandu gave up the throne and lived in the forest with Kunti and Madri, without sons.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi" },
+    "status": "verify",
+    "characterIds": ["kunti"],
+    "causes": ["kunti-niyoga"]
+  },
+  {
+    "id": "context-kunti-five-sons-promise",
+    "kind": "vow",
+    "title": "\"You will still have five sons\"",
+    "summary": "When Kunti asked Karna before the war to join his brothers, he refused, but promised her that he would kill none of her sons except Arjuna: whichever of the two fell, she would still have five. In battle he spares Yudhishthira, Bhima, Nakula and Sahadeva when they are at his mercy.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Udyoga",
+      "note": "The promise is in Udyoga Parva; the occasions on which Karna spares the four brothers are in the battle books. Confirm."
+    },
+    "status": "verify",
+    "characterIds": ["kunti", "karna"],
+    "causes": ["karna-kunti", "arjuna-kills-karna", "kunti-reveals-karna"]
+  },
+  {
+    "id": "context-vidura-mandavya-curse",
+    "kind": "curse",
+    "title": "Mandavya's curse on Dharma",
+    "summary": "Mandavya, impaled for a theft he did not commit, cursed Dharma for punishing a childish act so harshly: the god would be born of a Shudra woman. Dharma was born as Vidura, son of Vyasa and a palace maidservant, wiser than his royal brothers yet barred by birth from the throne and, as he says himself, from teaching the highest knowledge.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "The Animandavya story; Vidura's deferral on account of his birth is in the Udyoga Parva. Confirm both."
+    },
+    "status": "verify",
+    "characterIds": ["vidura"],
+    "causes": ["vidura-mandavya-curse", "vidura-counsel-at-night", "vidura-merges-with-yudhishthira"]
+  },
+  {
+    "id": "context-vidura-servant-of-the-throne",
+    "kind": "debt",
+    "title": "Counsellor to the blind king",
+    "summary": "Vidura serves Dhritarashtra as counsellor and lives at his court. He owes him plain advice and obedience, and gives both, even when they pull apart. Duryodhana throws the debt back at him, saying he eats the Kurus' food and works for their enemies.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Sabha",
+      "note": "Duryodhana's charge appears in the dice-game sabha and again in the Udyoga Parva. Confirm."
+    },
+    "status": "verify",
+    "characterIds": ["vidura"],
+    "causes": ["vidura-abandon-newborn", "vidura-coded-warning", "vidura-carries-the-invitation", "vidura-counsel-at-night"]
+  },
+  {
+    "id": "context-vidura-guardian-of-the-pandavas",
+    "kind": "friendship",
+    "title": "Guardian of Pandu's family",
+    "summary": "From the Pandavas' childhood Vidura watches over Pandu's sons and Kunti. He saves them from the house of lac, Kunti lives in his house through the years of exile, and on his peace embassy Krishna lodges with Vidura rather than with Duryodhana.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Lacquer house in the Adi Parva; Kunti's stay and Krishna's lodging in the Sabha and Udyoga Parvas. Confirm each."
+    },
+    "status": "verify",
+    "characterIds": ["vidura", "kunti"],
+    "causes": ["vidura-coded-warning", "vidura-carries-the-invitation", "vidura-merges-with-yudhishthira", "krishna-peace-mission", "kunti-lacquer-house", "kunti-vidula"]
+  },
+  {
+    "id": "context-yudhishthira-five-indras",
+    "kind": "past-life",
+    "title": "Five Indras of earlier ages",
+    "summary": "Vyasa tells Drupada that the five Pandavas were Indras of earlier ages, condemned by Shiva to be born as men, and that Draupadi is Shri, born to be their common wife. He grants Drupada sight to see them in their former forms.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi", "note": "Vaivahika sub-parva; confirm." },
+    "status": "verify",
+    "characterIds": ["yudhishthira", "draupadi", "arjuna"],
+    "causes": ["yudhishthira-shared-marriage", "draupadi-svayamvara", "kunti-share-equally"]
+  },
+  {
+    "id": "context-yudhishthira-never-refuse",
+    "kind": "vow",
+    "title": "Never refuse a challenge",
+    "summary": "Yudhishthira holds that a kshatriya who is challenged, whether to battle or to dice, does not withdraw. He states it to Vidura and again to Shakuni at the table.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Sabha", "note": "Dyuta sub-parva; confirm the wording and whether he calls it a vow." },
+    "status": "verify",
+    "characterIds": ["yudhishthira"],
+    "causes": ["yudhishthira-accepts-dice", "yudhishthira-stakes-draupadi"]
+  },
+  {
+    "id": "context-yudhishthira-vyasa-prophecy",
+    "kind": "vow",
+    "title": "Vyasa's prophecy and Yudhishthira's resolve",
+    "summary": "After the Rajasuya, Vyasa foretells that in thirteen years the kshatriyas will be destroyed, with Yudhishthira as the occasion. Yudhishthira resolves never to speak harshly to his brothers or other kings and to do as his kin ask, so that no quarrel starts from him.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Sabha", "note": "Opening of the Dyuta sub-parva, after the Rajasuya; confirm." },
+    "status": "verify",
+    "characterIds": ["yudhishthira"],
+    "causes": ["yudhishthira-accepts-dice", "yudhishthira-would-renounce"]
+  },
+  {
+    "id": "context-yudhishthira-son-of-dharma",
+    "kind": "boon",
+    "title": "Son of Dharma",
+    "summary": "At Pandu's request Kunti used Durvasa's mantra to call Dharma, and Yudhishthira was born as his son. Dharma returns in disguise to test him, as the yaksha at the lake and as the dog on the last journey, and his truthfulness shows in a chariot that never touches the ground until the lie to Drona.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Birth in Adi Parva; the tests are in Vana and Mahaprasthanika, the chariot in Drona Parva. Confirm each."
+    },
+    "status": "verify",
+    "characterIds": ["yudhishthira"],
+    "causes": ["yudhishthira-yaksha", "yudhishthira-half-truth", "yudhishthira-dog", "vidura-merges-with-yudhishthira"]
   }
 ]

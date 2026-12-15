@@ -3,6 +3,7 @@
  * Pure functions, so they are tested in node like the rest of the layout lib.
  */
 import { inBox, visibleBox, worldToScreen, type Camera, type Viewport } from "./camera";
+import type { Box } from "./geometry";
 import type { Layout, LayoutLink, LayoutNode } from "./radial";
 
 /**
@@ -28,6 +29,28 @@ export function visibleNodeIds(
 /** Links whose either end is rendered, so a line never stops at an empty spot on screen. */
 export function visibleLinks(links: readonly LayoutLink[], ids: ReadonlySet<string>): LayoutLink[] {
   return links.filter((l) => ids.has(l.from) || ids.has(l.to));
+}
+
+/**
+ * Threads worth drawing for this camera: those whose bounds meet the visible box
+ * grown by `margin`, plus any that touch a forced id (the open node's threads always
+ * draw, so the panel's links stay visible on the wheel). Long dashed curves are the
+ * costliest thing to paint on the canvas, so threads well off screen are dropped.
+ */
+export function visibleThreads<T extends { from: string; to: string; box: Box }>(
+  threads: readonly T[],
+  camera: Camera,
+  viewport: Viewport,
+  forced: ReadonlySet<string> = new Set(),
+  margin = 0.5,
+): T[] {
+  const v = visibleBox(camera, viewport, margin);
+  return threads.filter(
+    (t) =>
+      forced.has(t.from) ||
+      forced.has(t.to) ||
+      (t.box.maxX >= v.minX && t.box.minX <= v.maxX && t.box.maxY >= v.minY && t.box.minY <= v.maxY),
+  );
 }
 
 /** Nodes sorted by reading order (centre, then each sector's character, moments, tellings). */

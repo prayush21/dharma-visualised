@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { adjacentInOrder, isNearEdge, nodesInOrder, visibleLinks, visibleNodeIds } from "../src/lib/layout/cull";
+import { adjacentInOrder, isNearEdge, nodesInOrder, visibleLinks, visibleNodeIds, visibleThreads } from "../src/lib/layout/cull";
 import type { LayoutNode } from "../src/lib/layout";
 
 const node = (id: string, x: number, y: number, order: number): LayoutNode => ({
@@ -50,4 +50,18 @@ test("isNearEdge respects the inset and reserved panel space", () => {
   assert.equal(isNearEdge(cam, vp, { x: 0, y: 0 }, 50), false);
   assert.equal(isNearEdge(cam, vp, { x: 380, y: 0 }, 50), true);
   assert.equal(isNearEdge(cam, vp, { x: 200, y: 0 }, 50, 400), true);
+});
+
+test("visibleThreads keeps threads whose bounds meet the view, and any touching a forced id", () => {
+  const box = (minX: number, minY: number, maxX: number, maxY: number) => ({ minX, minY, maxX, maxY });
+  const threads = [
+    { id: "near", from: "a", to: "b", box: box(-50, -50, 50, 50) },
+    { id: "far", from: "c", to: "d", box: box(5000, 5000, 5100, 5100) },
+    { id: "far-open", from: "e", to: "f", box: box(-5100, 5000, -5000, 5100) },
+    { id: "crossing", from: "g", to: "h", box: box(-9000, -10, 9000, 10) },
+  ];
+  const cam = { x: 0, y: 0, k: 1 };
+  const vp = { width: 800, height: 600 };
+  const ids = visibleThreads(threads, cam, vp, new Set(["f"])).map((t) => t.id);
+  assert.deepEqual(ids, ["near", "far-open", "crossing"]);
 });

@@ -1,0 +1,445 @@
+/* Journey panel. Shares the detail panel's frame and type (DetailPanel.module.css)
+   and adds the narration, progress dots, layered reveal and footer controls. */
+
+.panel {
+  border-left-color: var(--rule);
+}
+
+.header {
+  align-items: flex-start;
+}
+
+.headMain {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.count {
+  margin-left: 0.3em;
+  padding-left: 0.6em;
+  border-left: 1px solid var(--rule);
+  color: var(--ink);
+}
+
+/* Progress: one dot per stop; crossroads are diamonds, like a fork in the road. */
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dot {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.dot::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  background: var(--ground);
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+.dotCrossroads::before {
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.dotVisited::before {
+  border-color: var(--centre);
+  background: var(--centre);
+}
+.dotCurrent::before {
+  border-color: var(--centre);
+  background: var(--ground);
+  box-shadow: 0 0 0 3px rgba(178, 58, 30, 0.22);
+}
+.dotCurrent.dotCrossroads::before {
+  transform: rotate(45deg) scale(1.15);
+}
+.dot:hover::before {
+  border-color: var(--centre);
+}
+.dot:focus-visible {
+  outline-offset: -2px;
+  border-radius: 50%;
+}
+
+.body {
+  padding-bottom: 20px;
+}
+
+.narration {
+  margin: 2px 0 18px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.12rem;
+  line-height: 1.5;
+  color: var(--vyasa);
+}
+
+.stopEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.accent {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* The layered reveal: each layer is a step on a thin saffron thread. */
+.layers {
+  position: relative;
+  margin-top: 14px;
+}
+.layer {
+  position: relative;
+  padding: 0 0 6px 30px;
+}
+.layer::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 26px;
+  bottom: 0;
+  border-left: 1.5px dotted var(--ring);
+}
+.layer:last-child::before {
+  display: none;
+}
+.layers > .layer:only-child {
+  padding-left: 0;
+}
+.layerTitle {
+  position: relative;
+  margin: 10px 0 8px;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.layerTitle:focus {
+  outline: none;
+}
+.layerTitle:focus-visible {
+  outline: 2px solid var(--centre);
+  outline-offset: 3px;
+}
+.layerNo {
+  position: absolute;
+  left: -30px;
+  top: -3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border: 1px solid var(--ring);
+  border-radius: 50%;
+  background: var(--ground);
+  font-size: 0.68rem;
+  letter-spacing: 0;
+  color: #8a4b0e;
+}
+
+.factLabel {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.action {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--vyasa);
+  background: #fffaf1;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.wheelNote {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.stance {
+  margin-top: 0;
+}
+
+.compare {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.tellings {
+  margin-top: 14px;
+}
+.tellingList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.telling {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+}
+.telling:hover {
+  background: #fff3df;
+}
+.tellingLayer {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.open {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--vyasa);
+  font: inherit;
+  font-size: 0.88rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Footer controls, pinned below the scrolling body. */
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px 16px 24px;
+  border-top: 1px solid var(--rule);
+  background: var(--ground);
+}
+.back,
+.skip {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.back:hover:not(:disabled),
+.skip:hover {
+  border-color: var(--ring);
+  background: #fff9ee;
+}
+.back:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.skip {
+  margin-left: auto;
+  border-color: transparent;
+  color: var(--muted);
+}
+.primary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  max-width: 62%;
+  margin-left: auto;
+  padding: 6px 18px 7px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--centre);
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.skip + .primary {
+  margin-left: 0;
+}
+.primary:hover {
+  background: #9c3119;
+}
+.primaryLabel {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.primarySub {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.76rem;
+  opacity: 0.88;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.hint {
+  margin: 0 0 0 auto;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* Closing summary. */
+.rows {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+.row {
+  border-bottom: 1px solid var(--rule);
+}
+.rowButton {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+  width: 100%;
+  padding: 12px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rowButton:hover {
+  background: #fff9ee;
+}
+.rowTitle {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--vyasa);
+}
+.rowLine {
+  font-size: 0.86rem;
+}
+.miniStance {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.miniStance > span {
+  width: 11px;
+  height: 11px;
+}
+
+@media (max-width: 719px) {
+  .header {
+    padding-top: 14px;
+    padding-bottom: 6px;
+  }
+  .headMain {
+    gap: 4px;
+  }
+  .narration {
+    font-size: 0.98rem;
+    line-height: 1.45;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+  }
+  .body h2 {
+    font-size: 1.35rem;
+    margin-bottom: 4px;
+  }
+  .footer {
+    padding: 10px 14px 14px 18px;
+  }
+  .primary {
+    max-width: 70%;
+  }
+}
+
+.primary {
+  min-height: 44px;
+}
+.primary:focus-visible,
+.back:focus-visible,
+.skip:focus-visible {
+  outline-offset: 3px;
+}
+.rowButton:focus-visible,
+.telling:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Touch: 44px tall targets. The stop dots share the header row, so on a phone they
+   stretch to fill it (each well over the 24px minimum, and 44px tall). */
+@media (max-width: 719px), (pointer: coarse) {
+  .headMain {
+    flex: 1;
+  }
+  .progress {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .progress > li {
+    flex: 1 1 0;
+    max-width: 44px;
+  }
+  .dot {
+    width: 100%;
+    height: 44px;
+  }
+  .telling,
+  .open {
+    min-height: 44px;
+  }
+  .telling {
+    align-items: center;
+  }
+}

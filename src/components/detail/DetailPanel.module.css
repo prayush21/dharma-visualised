@@ -188,7 +188,6 @@
   font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.6;
-  white-space: nowrap;
 }
 
 .status-core {
@@ -622,5 +621,72 @@
     writing-mode: horizontal-tb;
     transform: none;
     text-align: center;
+  }
+}
+
+/* Centre: the way into the guided journey. */
+.begin {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px 16px 13px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--centre);
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.begin:hover {
+  background: #9c3119;
+}
+
+.beginLabel {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.15rem;
+}
+
+.beginSub {
+  font-size: 0.82rem;
+  opacity: 0.9;
+}
+
+/* Keyboard focus: a vermilion ring that the scrolling body does not clip. */
+.nav:focus-visible {
+  outline-offset: -2px;
+}
+
+.begin:focus-visible {
+  outline-offset: 3px;
+}
+
+/* Touch: every control at least 44px tall, and the close button 44px square. */
+@media (max-width: 719px), (pointer: coarse) {
+  .close {
+    width: 44px;
+    height: 44px;
+  }
+  .nav {
+    min-height: 44px;
+  }
+  .person,
+  .contextButton {
+    min-height: 44px;
+    align-items: center;
+  }
+}
+
+@media (forced-colors: active) {
+  .panel {
+    border: 1px solid CanvasText;
+  }
+  .stanceMark,
+  .chip {
+    border-color: CanvasText;
   }
 }

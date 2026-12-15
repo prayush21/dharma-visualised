@@ -1,5 +1,14 @@
 [
-  { "id": "draupadi", "name": "Draupadi", "epithet": "Born of the fire, wife of five", "sectorOrder": 0, "colour": "#7A2E5C" },
-  { "id": "karna", "name": "Karna", "epithet": "Son of the sun, raised by a charioteer", "sectorOrder": 1, "colour": "#B07A12" },
-  { "id": "bhishma", "name": "Bhishma", "epithet": "Son of Ganga, bound by his vow", "sectorOrder": 2, "colour": "#2F6B5E" }
+  {"id": "draupadi", "name": "Draupadi", "epithet": "Born of the fire, wife of five", "sectorOrder": 0, "colour": "#7A2E5C"},
+  {"id": "yudhishthira", "name": "Yudhishthira", "epithet": "Son of Dharma, who staked everything", "sectorOrder": 1, "colour": "#3E5C8A"},
+  {"id": "arjuna", "name": "Arjuna", "epithet": "The archer who would not fight", "sectorOrder": 2, "colour": "#1F6F8B"},
+  {"id": "krishna", "name": "Krishna", "epithet": "Charioteer, counsellor, the one who did not take up arms", "sectorOrder": 3, "colour": "#2C4A7A"},
+  {"id": "kunti", "name": "Kunti", "epithet": "Mother of the Pandavas, keeper of a secret", "sectorOrder": 4, "colour": "#8A4A6B"},
+  {"id": "karna", "name": "Karna", "epithet": "Son of the sun, raised by a charioteer", "sectorOrder": 5, "colour": "#8A5E0E"},
+  {"id": "duryodhana", "name": "Duryodhana", "epithet": "The eldest Kaurava, who would not give a needle's point", "sectorOrder": 6, "colour": "#8B3A2E"},
+  {"id": "gandhari", "name": "Gandhari", "epithet": "The queen who bound her eyes", "sectorOrder": 7, "colour": "#5E4B8A"},
+  {"id": "vidura", "name": "Vidura", "epithet": "Dharma born as a servant's son", "sectorOrder": 8, "colour": "#4A6B3A"},
+  {"id": "drona", "name": "Drona", "epithet": "The teacher bound to the throne", "sectorOrder": 9, "colour": "#6B5A2E"},
+  {"id": "bhishma", "name": "Bhishma", "epithet": "Son of Ganga, bound by his vow", "sectorOrder": 10, "colour": "#2F6B5E"},
+  {"id": "amba", "name": "Amba / Shikhandi", "epithet": "Wronged in one life, avenged in the next", "sectorOrder": 11, "colour": "#9A3F57"}
 ]

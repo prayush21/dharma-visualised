@@ -108,7 +108,7 @@ export interface LayoutInput {
 
 /** Tunable constants, in world units. Exported for tests. */
 export const LAYOUT = {
-  centreRadius: 96,
+  centreRadius: 250,
   bandInner: 150,
   bandWidth: 56,
   /** Minimum gap between the band and the moments ring. */
