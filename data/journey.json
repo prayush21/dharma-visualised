@@ -5,43 +5,64 @@
       "id": "stop-centre",
       "nodeId": "centre",
       "camera": { "frame": "wheel", "zoom": 1 },
-      "narration": "In the dice-game sabha a question is asked that no one can answer. Begin there.",
+      "narration": "In the dice-game sabha a question is asked that no one in the hall can answer. Every path on this wheel starts from it. Begin there.",
       "decideFirst": false
     },
     {
       "id": "stop-question",
       "nodeId": "draupadi-question",
       "camera": { "frame": "node", "zoom": 1 },
-      "narration": "Yudhishthira staked himself, lost, and then staked Draupadi. Could a man who no longer owned himself stake his wife? Decide before you read on.",
+      "narration": "Yudhishthira staked himself and lost, and then staked Draupadi. Could a man who no longer owned himself stake his wife? She puts the question to the whole hall. Before anyone answers, decide which duty should weigh more.",
       "decideFirst": true
     },
     {
       "id": "stop-silence",
       "nodeId": "bhishma-silence",
       "camera": { "frame": "node", "zoom": 1 },
-      "narration": "The eldest of the Kurus is asked. Why would the most righteous man in the hall not answer?",
+      "narration": "The question reaches the eldest of the Kurus, a man famous for keeping his word whatever it costs. Why would the most righteous man in the hall not answer it?",
       "decideFirst": true
+    },
+    {
+      "id": "stop-bhishma-vow",
+      "nodeId": "context-bhishma-vow",
+      "camera": { "frame": "node", "zoom": 1 },
+      "narration": "Follow the thread outward, past the moments, to the vows that bind them. Long before the dice game, a young prince swore an oath for his father's sake. It still holds him in the sabha.",
+      "decideFirst": false
     },
     {
       "id": "stop-karna-insult",
       "nodeId": "karna-sabha-insult",
       "camera": { "frame": "node", "zoom": 1 },
-      "narration": "Karna speaks for Duryodhana. Hold this moment next to the man who gave away his own armour.",
+      "narration": "Vikarna argues that Draupadi was not lawfully won. Karna rises to answer him, standing beside Duryodhana in front of the whole court.",
       "decideFirst": true
+    },
+    {
+      "id": "stop-friendship",
+      "nodeId": "context-duryodhana-friendship",
+      "camera": { "frame": "node", "zoom": 1 },
+      "narration": "Behind Karna's words in the sabha runs a debt of friendship. When the court shamed his birth, one man gave him a kingdom.",
+      "decideFirst": false
     },
     {
       "id": "stop-armour",
       "nodeId": "karna-armour",
       "camera": { "frame": "node", "zoom": 1 },
-      "narration": "The same man, asked for the armour that kept him alive, gives it without bargaining.",
+      "narration": "The same man in another hour. A brahmin comes to ask for the armour that keeps Karna alive, and Karna has been warned in a dream who the brahmin really is. Hold this next to the sabha.",
       "decideFirst": true
     },
     {
       "id": "stop-shikhandi",
       "nodeId": "bhishma-shikhandi",
       "camera": { "frame": "sector", "zoom": 1 },
-      "narration": "Follow Bhishma's vow from his father's wedding to the bed of arrows. Who is standing in front of Arjuna, and why does Bhishma lower his bow?",
+      "narration": "Back to Bhishma, at the far end of his vow. On the tenth day of the war Shikhandi stands in front of Arjuna's chariot, and Bhishma commands the Kaurava army.",
       "decideFirst": true
+    },
+    {
+      "id": "stop-return",
+      "nodeId": "centre",
+      "camera": { "frame": "wheel", "zoom": 1 },
+      "narration": "Return to the centre. You have stood at four crossroads. In some the text gives a clear judgement; in others it leaves the question open, as Bhishma did in the sabha. Every thread you followed is still on the wheel, waiting to be explored on your own.",
+      "decideFirst": false
     }
   ]
 }

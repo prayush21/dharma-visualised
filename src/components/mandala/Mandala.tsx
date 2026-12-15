@@ -3,7 +3,17 @@
 import { animate } from "motion";
 import { useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent as ReactMouseEvent,
+} from "react";
 import {
   cameraTransform,
   fitBox,
@@ -23,6 +33,20 @@ import {
 } from "@/lib/layout";
 import { adjacentInOrder, isNearEdge, nodesInOrder, visibleLinks, visibleNodeIds } from "@/lib/layout/cull";
 import { DetailPanel } from "@/components/detail/DetailPanel";
+import { JourneyPanel } from "@/components/journey/JourneyPanel";
+import { JourneyPath } from "@/components/journey/JourneyPath";
+import {
+  boxAroundPoints,
+  initialJourneyState,
+  journeyHash,
+  journeyLegs,
+  journeyReducer,
+  shownLayers,
+  stopIndexFromHash,
+  type JourneyAction,
+  type JourneyState,
+  type JourneyView,
+} from "@/lib/journey";
 import type { NodeDetail as PanelDetail } from "@/lib/detail";
 import type { ThreadPath } from "@/lib/layout";
 import { ThreadLayer } from "./ThreadLayer";
@@ -41,6 +65,8 @@ interface Props {
   threads: ThreadPath[];
   /** Each label's side and the smallest zoom at which it shows (planLabels, run on the server). */
   labels: LabelPlan;
+  /** The guided journey's stops, resolved on the server (buildJourney). */
+  journey: JourneyView;
 }
 
 /** A camera snapshot plus the viewport it was taken in; drives culling. */
@@ -58,6 +84,11 @@ const SETTLE_MS = 120;
 const CARD_RESERVE = 460;
 const WIDE = 900;
 const EASE = [0.22, 1, 0.36, 1] as const;
+/** Journey camera moves are slower than a click, so the eye can follow the path. */
+const JOURNEY_FLIGHT = 1.15;
+/** Padding around a moment and its context nodes when the context layer opens. */
+const CONTEXT_PAD = 110;
+const NO_IDS: ReadonlySet<string> = new Set();
 
 /** Show rules for every zoom step; static, so it is built once per module. */
 const LABEL_STEP_CSS = labelStepCss();
@@ -67,7 +98,7 @@ const LABEL_STEP_CSS = labelStepCss();
  * requestAnimationFrame batch; React only hears about the camera (for culling) at
  * most every 100ms while it moves, and once more when it settles.
  */
-export function Mandala({ layout, details, panels, threads, labels }: Props) {
+export function Mandala({ layout, details, panels, threads, labels, journey }: Props) {
   const reduced = useReducedMotion() ?? false;
   const reducedRef = useRef(reduced);
   useEffect(() => {
@@ -98,6 +129,10 @@ export function Mandala({ layout, details, panels, threads, labels }: Props) {
   const [selected, setSelected] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
   const [focusRequest, setFocusRequest] = useState<{ id: string; n: number } | null>(null);
+  const [journeyState, dispatchJourney] = useReducer(
+    (s: JourneyState, a: JourneyAction) => journeyReducer(journey.stops, s, a),
+    initialJourneyState,
+  );
 
   useEffect(() => {
     selectedRef.current = selected;
@@ -445,6 +480,8 @@ export function Mandala({ layout, details, panels, threads, labels }: Props) {
     (id: string) => {
       const node = nodeById.get(id);
       if (!node) return;
+      // Opening a node is free exploration: the journey steps aside and can be resumed.
+      dispatchJourney({ type: "pause" });
       setSelected(id);
       const frame = node.kind === "character" ? "sector" : node.kind === "centre" ? "wheel" : "node";
       flyTo(fitFor(frameBox(layout, frame, id), node.kind === "centre" ? 1.6 : 1, true));
@@ -548,14 +585,89 @@ export function Mandala({ layout, details, panels, threads, labels }: Props) {
     [flyTo, fitFor, layout],
   );
 
+  // ---- guided journey -----------------------------------------------------------
+
+  const journeyOpen = journeyState.status === "active" || journeyState.status === "done";
+  const stop = journey.stops[journeyState.index];
+  const shown = stop ? shownLayers(stop, journeyState) : 0;
+  const contextAt = stop ? stop.layers.findIndex((l) => l.key === "context") : -1;
+  /** The context layer is open (or the stop is itself a context): its nodes light up. */
+  const contextOpen = journeyOpen && !!stop && (contextAt < 0 ? stop.contextIds.length > 0 : shown > contextAt);
+  const journeyFocus = journeyState.status === "active" && stop ? stop.nodeId : null;
+  const lit = useMemo(
+    () => (contextOpen && stop ? new Set(stop.contextIds.filter((id) => id !== stop.nodeId)) : NO_IDS),
+    [contextOpen, stop],
+  );
+
+  const journeyPoints = useMemo(
+    () => journey.stops.map((s) => nodeById.get(s.nodeId)).filter((n) => n !== undefined).map((n) => ({ x: n.x, y: n.y })),
+    [journey.stops, nodeById],
+  );
+  const legs = useMemo(() => journeyLegs(journeyPoints), [journeyPoints]);
+
+  // Camera: frame each stop as it opens, then widen to take in the context nodes once
+  // the context layer is revealed. The layout resolves every target; none is hand-placed.
+  const contextWiden = contextOpen && lit.size > 0 && stop?.camera.frame === "node";
+  useEffect(() => {
+    if (journeyState.status !== "active" || !stop) return;
+    if (contextWiden) {
+      const pts = [stop.nodeId, ...lit].map((id) => nodeById.get(id)).filter((n) => n !== undefined);
+      const box = boxAroundPoints(pts, CONTEXT_PAD);
+      if (box) {
+        flyTo(fitFor(box, 1, true), JOURNEY_FLIGHT);
+        return;
+      }
+    }
+    flyTo(fitFor(frameBox(layout, stop.camera.frame, stop.nodeId), stop.camera.zoom, true), JOURNEY_FLIGHT);
+    // Re-run only when the stop or the context framing changes, not on every reveal.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [journeyState.status, journeyState.index, contextWiden]);
+
+  const startJourney = useCallback(() => {
+    setSelected(null);
+    const status = journeyState.status;
+    dispatchJourney(status === "paused" ? { type: "resume" } : status === "done" ? { type: "restart" } : { type: "start" });
+  }, [journeyState.status]);
+
+  const pauseJourney = useCallback(() => {
+    dispatchJourney({ type: "pause" });
+    // Hand focus back to the canvas, on the node the journey was showing.
+    const id = journey.stops[journeyState.index]?.nodeId;
+    if (id) setFocusRequest((r) => ({ id, n: (r?.n ?? 0) + 1 }));
+  }, [journey.stops, journeyState.index]);
+
+  // Deep links: #journey/<stop id> opens the journey at that stop.
+  useEffect(() => {
+    const open = () => {
+      const i = stopIndexFromHash(window.location.hash, journey.stops);
+      if (i === null) return;
+      setSelected(null);
+      dispatchJourney({ type: "start", index: i });
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, [journey.stops]);
+
+  // Keep the address in step with the journey, without adding history entries.
+  useEffect(() => {
+    const { pathname, search, hash } = window.location;
+    if (journeyState.status === "active" && stop) {
+      const next = journeyHash(stop.id);
+      if (hash !== next) window.history.replaceState(null, "", `${pathname}${search}${next}`);
+    } else if (hash.startsWith("#journey")) {
+      window.history.replaceState(null, "", `${pathname}${search}`);
+    }
+  }, [journeyState.status, stop]);
+
   // ---- culling ----------------------------------------------------------------
 
   const ids = useMemo(
     () =>
       view
-        ? visibleNodeIds(layout.nodes, view.camera, view.viewport, [selected, focused, focusRequest?.id])
+        ? visibleNodeIds(layout.nodes, view.camera, view.viewport, [selected, focused, focusRequest?.id, journeyFocus, ...lit])
         : null,
-    [view, layout.nodes, selected, focused, focusRequest],
+    [view, layout.nodes, selected, focused, focusRequest, journeyFocus, lit],
   );
   const links = useMemo(() => (ids ? visibleLinks(layout.links, ids) : layout.links), [ids, layout.links]);
 
@@ -588,8 +700,23 @@ export function Mandala({ layout, details, panels, threads, labels }: Props) {
           <svg className="mandala-svg" aria-hidden="true" focusable="false">
             <g ref={gRef}>
               <WheelBackdrop layout={layout} />
-              <ThreadLayer threads={threads} selected={selected} />
-              <WheelMarks layout={layout} nodeById={nodeById} ids={ids} links={links} selected={selected} />
+              <ThreadLayer threads={threads} selected={selected ?? journeyFocus} />
+              {journeyState.status !== "idle" && (
+                <JourneyPath
+                  legs={legs}
+                  points={journeyPoints}
+                  index={journeyState.index}
+                  done={journeyState.status === "done"}
+                />
+              )}
+              <WheelMarks
+                layout={layout}
+                nodeById={nodeById}
+                ids={ids}
+                links={links}
+                selected={selected ?? journeyFocus}
+                lit={lit}
+              />
             </g>
           </svg>
           <div ref={overlayRef} className="mandala-overlay">
@@ -598,6 +725,8 @@ export function Mandala({ layout, details, panels, threads, labels }: Props) {
               details={details}
               ids={ids}
               selected={selected}
+              current={journeyFocus}
+              lit={lit}
               labels={labels}
               register={register}
               onSelect={select}
@@ -611,9 +740,16 @@ export function Mandala({ layout, details, panels, threads, labels }: Props) {
           onZoomOut={() => zoomBy(1 / ZOOM_STEP)}
           onReset={resetView}
           onSector={flyToSector}
+          journey={{
+            status: journeyState.status,
+            stop: journeyState.index + 1,
+            total: journey.stops.length,
+            open: journeyOpen && !selected,
+            onStart: startJourney,
+          }}
         />
         {/* Hidden while the detail panel is open, which takes the same corner. */}
-        {!selected && (
+        {!selected && !journeyOpen && (
           <Minimap
             layout={layout}
             subscribe={subscribeCamera}
@@ -627,7 +763,31 @@ export function Mandala({ layout, details, panels, threads, labels }: Props) {
         )}
         <div ref={cardRef} className="detail-host">
           {selected && panels[selected] && (
-            <DetailPanel detail={panels[selected]} onClose={closeCard} onNavigate={select} />
+            <DetailPanel
+              detail={panels[selected]}
+              onClose={closeCard}
+              onNavigate={select}
+              onStartJourney={startJourney}
+              journeyStatus={journeyState.status}
+            />
+          )}
+          {!selected && journeyOpen && (
+            <JourneyPanel
+              journey={journey}
+              state={journeyState}
+              onDecide={(choice) => dispatchJourney({ type: "decide", choice })}
+              onNext={() => dispatchJourney({ type: "next" })}
+              onPrev={() => dispatchJourney({ type: "prev" })}
+              onRevealAll={() => dispatchJourney({ type: "revealAll" })}
+              onGoto={(index) => dispatchJourney({ type: "goto", index })}
+              onPause={pauseJourney}
+              onExit={() => {
+                dispatchJourney({ type: "exit" });
+                resetView();
+              }}
+              onRestart={() => dispatchJourney({ type: "restart" })}
+              onOpenNode={select}
+            />
           )}
         </div>
       </section>

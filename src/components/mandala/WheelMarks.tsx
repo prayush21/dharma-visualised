@@ -7,6 +7,8 @@ interface Props {
   ids: ReadonlySet<string> | null;
   links: readonly LayoutLink[];
   selected: string | null;
+  /** Context nodes lit by the guided journey. */
+  lit?: ReadonlySet<string>;
 }
 
 /**
@@ -16,7 +18,7 @@ interface Props {
 /** Rounded so server and client maths render identical attributes. */
 const r2 = (v: number) => Math.round(v * 100) / 100;
 
-export const WheelMarks = memo(function WheelMarks({ layout, nodeById, ids, links, selected }: Props) {
+export const WheelMarks = memo(function WheelMarks({ layout, nodeById, ids, links, selected, lit }: Props) {
   const nodes = ids ? layout.nodes.filter((n) => ids.has(n.id)) : layout.nodes;
   const sel = selected ? nodeById.get(selected) : undefined;
   return (
@@ -55,6 +57,11 @@ export const WheelMarks = memo(function WheelMarks({ layout, nodeById, ids, link
         }
         return null;
       })}
+      {lit &&
+        [...lit].map((id) => {
+          const n = nodeById.get(id);
+          return n ? <circle key={`lit-${id}`} className="mark mark--lit" cx={n.x} cy={n.y} r={n.size + 9} /> : null;
+        })}
       {sel && sel.kind !== "centre" && sel.kind !== "character" && (
         <circle className="mark mark--selected" cx={sel.x} cy={sel.y} r={sel.size + 7} />
       )}

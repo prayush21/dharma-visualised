@@ -18,6 +18,9 @@ export interface DetailPanelProps {
   detail: NodeDetail;
   onClose: () => void;
   onNavigate: (id: string) => void;
+  /** Starts (or resumes) the guided journey; offered from the centre's introduction. */
+  onStartJourney?: () => void;
+  journeyStatus?: "idle" | "active" | "paused" | "done";
 }
 
 const kindLabel: Record<NodeDetail["kind"], string> = {
@@ -50,7 +53,7 @@ const presenceFlag: Partial<Record<VyasaPresenceValue, { label: string; classNam
   unclear: { label: "Presence in Vyasa unclear", className: styles.flagUnclear },
 };
 
-export function DetailPanel({ detail, onClose, onNavigate }: DetailPanelProps) {
+export function DetailPanel({ detail, onClose, onNavigate, onStartJourney, journeyStatus }: DetailPanelProps) {
   const headingId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -126,6 +129,17 @@ export function DetailPanel({ detail, onClose, onNavigate }: DetailPanelProps) {
               <p key={i}>{p}</p>
             ))}
           </div>
+        )}
+
+        {detail.kind === "centre" && onStartJourney && (
+          <button type="button" className={styles.begin} onClick={onStartJourney}>
+            <span className={styles.beginLabel}>
+              {journeyStatus === "paused" ? "Resume the guided journey" : "Begin the guided journey"}
+            </span>
+            <span className={styles.beginSub}>
+              A narrated path outward from this question, through the moments where duties collide
+            </span>
+          </button>
         )}
 
         {detail.kind === "character" && (
