@@ -49,7 +49,7 @@ const momentReply = {
       slug: "Kunti's Appeal by the River",
       title: "Kunti asks Karna to change sides",
       summary: "Kunti tells Karna he is her firstborn — and asks him to join the Pandavas. He refuses, but promises to spare four of them.",
-      otherCharacterIds: ["kunti", "duryodhana", "draupadi"],
+      otherCharacterIds: ["shakuni", "ashvatthama", "draupadi"],
       evidence: [
         { passage: "P2", quote: "Duryodhana hath honoured me; I will not abandon him." },
         { passage: "P3", quote: "Thou shalt have five sons, O lady" },
@@ -189,7 +189,7 @@ test("a full scripted run enforces the sourcing rules", async () => {
   assert.equal(r.evidence.filter((e) => !e.found).length, 1);
   assert.deepEqual(r.candidateLocator, { parva: "Udyoga", subParva: "Bhagwat Yana Parva", section: "145" });
   assert.ok(r.notes.some((n) => /Dashes rewritten/.test(n)));
-  assert.ok(r.notes.some((n) => /kunti, duryodhana/.test(n)));
+  assert.ok(r.notes.some((n) => /shakuni, ashvatthama/.test(n)));
   assert.deepEqual(result.rejected.map((x) => x.slug).sort(), ["invented-scene", "orphan", "rashmirathi-kunti", "split-evidence", "vulgate-no-evidence"]);
 
   // Tellings on moment ids that do not exist are rejected, as is a vulgate claim without evidence.
@@ -203,9 +203,9 @@ test("a full scripted run enforces the sourcing rules", async () => {
 });
 
 test("drafts for a new character need a name and produce a stub", async () => {
-  await assert.rejects(runDraft(dataset, corpus, new ScriptedDrafter([]), { characterId: "kunti", moments: 1, tellingsPerMoment: 0 }), /--name/);
+  await assert.rejects(runDraft(dataset, corpus, new ScriptedDrafter([]), { characterId: "radha", moments: 1, tellingsPerMoment: 0 }), /--name/);
   const drafter = new ScriptedDrafter([{ episodes: [] }, { moments: [] }]);
-  const r = await runDraft(dataset, corpus, drafter, { characterId: "kunti", characterName: "Kunti", moments: 1, tellingsPerMoment: 0 });
+  const r = await runDraft(dataset, corpus, drafter, { characterId: "radha", characterName: "Radha", moments: 1, tellingsPerMoment: 0 });
   assert.equal(r.newCharacter, true);
   assert.equal(r.character.sectorOrder, Math.max(...dataset.characters.map((c) => c.sectorOrder)) + 1);
 });
