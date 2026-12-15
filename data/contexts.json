@@ -1,0 +1,112 @@
+[
+  {
+    "id": "context-shiva-boon",
+    "kind": "boon",
+    "title": "Shiva's boon, granted five times",
+    "summary": "In a previous life Draupadi asked Shiva for a husband five times; Shiva granted a husband for each asking.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi" },
+    "status": "verify",
+    "characterIds": ["draupadi"],
+    "causes": ["draupadi-past-life", "draupadi-svayamvara"]
+  },
+  {
+    "id": "context-durvasa-mantra",
+    "kind": "boon",
+    "title": "Durvasa's mantra",
+    "summary": "Pleased with the young Kunti's service, the sage Durvasa gave her a mantra to call any god and bear his son.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi" },
+    "status": "verify",
+    "characterIds": ["karna"],
+    "causes": ["karna-birth", "karna-kunti"]
+  },
+  {
+    "id": "context-duryodhana-friendship",
+    "kind": "friendship",
+    "title": "Friendship with Duryodhana",
+    "summary": "Duryodhana crowned Karna king of Anga when others shamed his birth, and asked only for his friendship in return.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi" },
+    "status": "verify",
+    "characterIds": ["karna"],
+    "causes": ["karna-king-of-anga", "karna-sabha-insult", "karna-kunti"]
+  },
+  {
+    "id": "context-karna-giving-vow",
+    "kind": "vow",
+    "title": "Never refuse a brahmin",
+    "summary": "Karna's practice of giving whatever a brahmin asks, especially at the time of his worship of the sun.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Vana" },
+    "status": "verify",
+    "characterIds": ["karna"],
+    "causes": ["karna-armour"]
+  },
+  {
+    "id": "context-parashurama-curse",
+    "kind": "curse",
+    "title": "Parashurama's curse",
+    "summary": "Karna learned weapons from Parashurama while passing as a brahmin. When the deception came out, Parashurama cursed him to forget the weapon at the moment he most needed it.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Shanti",
+      "note": "The curses on Karna are narrated to Yudhishthira after the war; confirm the parva and whether the story also appears in Karna Parva."
+    },
+    "status": "verify",
+    "characterIds": ["karna"],
+    "causes": ["karna-sunk-wheel"]
+  },
+  {
+    "id": "context-brahmin-curse",
+    "kind": "curse",
+    "title": "The brahmin's cow",
+    "summary": "Karna accidentally killed a brahmin's cow; the brahmin cursed him that his chariot wheel would sink in his decisive battle.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Shanti",
+      "note": "Told alongside Parashurama's curse; confirm."
+    },
+    "status": "verify",
+    "characterIds": ["karna"],
+    "causes": ["karna-sunk-wheel"]
+  },
+  {
+    "id": "context-bhishma-vow",
+    "kind": "vow",
+    "title": "Bhishma's vow",
+    "summary": "Lifelong celibacy and renunciation of the throne, sworn so that his father could marry Satyavati. It binds him to serve the Kuru throne.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi" },
+    "status": "verify",
+    "characterIds": ["bhishma"],
+    "causes": ["bhishma-vow", "bhishma-amba", "bhishma-silence", "bhishma-bound-by-wealth"]
+  },
+  {
+    "id": "context-death-at-will",
+    "kind": "boon",
+    "title": "Death at will",
+    "summary": "Shantanu, moved by his son's sacrifice, granted Bhishma that death would not take him until he chose it.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Adi" },
+    "status": "verify",
+    "characterIds": ["bhishma"],
+    "causes": ["bhishma-shikhandi"]
+  },
+  {
+    "id": "context-kuru-debt",
+    "kind": "debt",
+    "title": "Maintained by the Kauravas",
+    "summary": "Bhishma has lived on the Kuru court's wealth, and holds that this binds him to fight for it.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Bhishma" },
+    "status": "verify",
+    "characterIds": ["bhishma"],
+    "causes": ["bhishma-bound-by-wealth"]
+  },
+  {
+    "id": "context-amba-vow",
+    "kind": "past-life",
+    "title": "Amba reborn as Shikhandi",
+    "summary": "Amba performs austerities and is promised by Shiva that she will cause Bhishma's death in another life. She is reborn as Drupada's child Shikhandini, who later becomes the man Shikhandi.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Udyoga" },
+    "status": "verify",
+    "characterIds": ["bhishma"],
+    "causes": ["bhishma-shikhandi"]
+  }
+]

@@ -1,0 +1,5 @@
+[
+  { "id": "draupadi", "name": "Draupadi", "epithet": "Born of the fire, wife of five", "sectorOrder": 0, "colour": "#7A2E5C" },
+  { "id": "karna", "name": "Karna", "epithet": "Son of the sun, raised by a charioteer", "sectorOrder": 1, "colour": "#B07A12" },
+  { "id": "bhishma", "name": "Bhishma", "epithet": "Son of Ganga, bound by his vow", "sectorOrder": 2, "colour": "#2F6B5E" }
+]

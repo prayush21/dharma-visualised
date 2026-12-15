@@ -1,0 +1,144 @@
+[
+  {
+    "id": "telling-nalayani",
+    "momentId": "draupadi-past-life",
+    "layer": "classical",
+    "work": "Nalayani",
+    "summary": "Some tellings name Draupadi's previous self Nalayani, devoted wife of the sage Maudgalya, whose wish for a husband was granted fivefold. Where this name and story enter the tradition still needs to be traced.",
+    "citation": {
+      "kind": "popular",
+      "note": "Source not yet identified. Check whether Ganguli's Adi Parva names Nalayani, and which Puranic or regional texts carry the Maudgalya story."
+    },
+    "status": "verify",
+    "vyasaPresence": "unclear"
+  },
+  {
+    "id": "telling-svayamvara-karna-refused",
+    "momentId": "draupadi-svayamvara",
+    "layer": "vulgate",
+    "work": "Vulgate Adi Parva",
+    "summary": "In vulgate versions Karna rises to string the bow and Draupadi refuses to marry a charioteer's son. The Critical Edition does not include her refusal. Retellings often read it as the root of Karna's words in the sabha.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "ganguli",
+      "parva": "Adi",
+      "note": "Confirm the wording in Ganguli and its absence from the Critical Edition's constituted text."
+    },
+    "status": "verify",
+    "vyasaPresence": "vulgate-only"
+  },
+  {
+    "id": "telling-blind-mans-son",
+    "momentId": "draupadi-maya-sabha",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "Popular memory has Draupadi laughing at Duryodhana's fall in the Maya Sabha and saying \"a blind man's son is blind.\" The taunt is not in Vyasa's text. It is often told as the cause of the dice game and the disrobing.",
+    "citation": {
+      "kind": "popular",
+      "note": "Widespread in oral retellings and later adaptations; not found in Ganguli or the Critical Edition. Trace which retellings popularised it."
+    },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-prayer-to-govinda",
+    "momentId": "draupadi-disrobing",
+    "layer": "vulgate",
+    "work": "Vulgate Sabha Parva",
+    "summary": "In the vulgate, as Duhshasana pulls at her garment, Draupadi prays to Krishna as Govinda, and the cloth is renewed in answer. The Critical Edition drops the prayer.",
+    "citation": { "kind": "vyasa", "edition": "ganguli", "parva": "Sabha" },
+    "status": "verify",
+    "vyasaPresence": "vulgate-only"
+  },
+  {
+    "id": "telling-critical-edition-disrobing",
+    "momentId": "draupadi-disrobing",
+    "layer": "vyasa-critical",
+    "work": "BORI Critical Edition",
+    "summary": "In the Critical Edition the garments keep appearing as Duhshasana pulls, but there is no prayer to Krishna and no named rescuer. The miracle is left unexplained.",
+    "citation": {
+      "kind": "vyasa",
+      "edition": "critical-edition",
+      "parva": "Sabha",
+      "note": "Confirm against the CE constituted text and its apparatus."
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-tv-endless-sari",
+    "momentId": "draupadi-disrobing",
+    "layer": "popular",
+    "work": "Mahabharat (TV series)",
+    "summary": "The television series shows Krishna sending an endless length of sari to cover Draupadi. For many viewers this image is the scene.",
+    "citation": {
+      "kind": "work",
+      "work": "Mahabharat",
+      "author": "B.R. Chopra (producer)",
+      "date": "1988 to 1990",
+      "language": "Hindi",
+      "note": "Episode number to be added."
+    },
+    "status": "verify",
+    "vyasaPresence": "vulgate-only"
+  },
+  {
+    "id": "telling-venisamhara-braid",
+    "momentId": "draupadi-unbound-hair",
+    "layer": "classical",
+    "work": "Venisamhara",
+    "summary": "Bhatta Narayana's Sanskrit play, whose title means \"the binding of the braid\", builds toward Bhima binding up Draupadi's hair after avenging her.",
+    "citation": {
+      "kind": "work",
+      "work": "Venisamhara",
+      "author": "Bhatta Narayana",
+      "language": "Sanskrit",
+      "note": "Act and date to be confirmed."
+    },
+    "status": "verify",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-hair-washed-in-blood",
+    "momentId": "draupadi-unbound-hair",
+    "layer": "popular",
+    "work": "Popular memory",
+    "summary": "Popular memory says Draupadi vowed to leave her hair unbound until she could wash it in Duhshasana's blood, and that she did so. This vow is not clearly in Vyasa's text.",
+    "citation": {
+      "kind": "popular",
+      "note": "Common in oral and modern retellings. Check Ganguli and the CE for any statement of this vow."
+    },
+    "status": "popular-memory",
+    "vyasaPresence": "absent"
+  },
+  {
+    "id": "telling-mrityunjaya",
+    "momentId": "karna-birth",
+    "layer": "modern-literary",
+    "work": "Mrityunjaya",
+    "summary": "Shivaji Sawant's Marathi novel retells Karna's life largely in first-person voices, Karna's among them, with the secret of his birth at its heart.",
+    "citation": {
+      "kind": "work",
+      "work": "Mrityunjaya",
+      "author": "Shivaji Sawant",
+      "date": "1967",
+      "language": "Marathi"
+    },
+    "status": "verify"
+  },
+  {
+    "id": "telling-rashmirathi",
+    "momentId": "karna-kunti",
+    "layer": "modern-literary",
+    "work": "Rashmirathi",
+    "summary": "Ramdhari Singh Dinkar's Hindi poem makes Karna a hero of merit over birth, and gives full force to his refusal of Krishna's and Kunti's offers.",
+    "citation": {
+      "kind": "work",
+      "work": "Rashmirathi",
+      "author": "Ramdhari Singh Dinkar",
+      "date": "1952",
+      "language": "Hindi",
+      "note": "Canto numbers for the Krishna and Kunti episodes to be added."
+    },
+    "status": "verify"
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "title": "The way of dharma is subtle",
+  "stops": [
+    {
+      "id": "stop-centre",
+      "nodeId": "centre",
+      "camera": { "frame": "wheel", "zoom": 1 },
+      "narration": "In the dice-game sabha a question is asked that no one can answer. Begin there.",
+      "decideFirst": false
+    },
+    {
+      "id": "stop-question",
+      "nodeId": "draupadi-question",
+      "camera": { "frame": "node", "zoom": 1 },
+      "narration": "Yudhishthira staked himself, lost, and then staked Draupadi. Could a man who no longer owned himself stake his wife? Decide before you read on.",
+      "decideFirst": true
+    },
+    {
+      "id": "stop-silence",
+      "nodeId": "bhishma-silence",
+      "camera": { "frame": "node", "zoom": 1 },
+      "narration": "The eldest of the Kurus is asked. Why would the most righteous man in the hall not answer?",
+      "decideFirst": true
+    },
+    {
+      "id": "stop-karna-insult",
+      "nodeId": "karna-sabha-insult",
+      "camera": { "frame": "node", "zoom": 1 },
+      "narration": "Karna speaks for Duryodhana. Hold this moment next to the man who gave away his own armour.",
+      "decideFirst": true
+    },
+    {
+      "id": "stop-armour",
+      "nodeId": "karna-armour",
+      "camera": { "frame": "node", "zoom": 1 },
+      "narration": "The same man, asked for the armour that kept him alive, gives it without bargaining.",
+      "decideFirst": true
+    },
+    {
+      "id": "stop-shikhandi",
+      "nodeId": "bhishma-shikhandi",
+      "camera": { "frame": "sector", "zoom": 1 },
+      "narration": "Follow Bhishma's vow from his father's wedding to the bed of arrows. Who is standing in front of Arjuna, and why does Bhishma lower his bow?",
+      "decideFirst": true
+    }
+  ]
+}
