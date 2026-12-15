@@ -1,0 +1,579 @@
+"use client";
+
+import { animate } from "motion";
+import { useReducedMotion } from "motion/react";
+import Link from "next/link";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
+import {
+  cameraTransform,
+  fitBox,
+  frameBox,
+  lerpCamera,
+  panBy,
+  zoomAt,
+  type Box,
+  type Camera,
+  type Layout,
+  type Viewport,
+} from "@/lib/layout";
+import { adjacentInOrder, isNearEdge, nodesInOrder, visibleLinks, visibleNodeIds } from "@/lib/layout/cull";
+import { NodeCard } from "./NodeCard";
+import { NodeLayer } from "./NodeLayer";
+import { Toolbar } from "./Toolbar";
+import type { NodeDetails } from "./types";
+import { WheelBackdrop } from "./WheelBackdrop";
+import { WheelMarks } from "./WheelMarks";
+
+interface Props {
+  layout: Layout;
+  details: NodeDetails;
+}
+
+/** A camera snapshot plus the viewport it was taken in; drives culling. */
+interface View {
+  camera: Camera;
+  viewport: Viewport;
+}
+
+const PAN_STEP = 80;
+const ZOOM_STEP = 1.25;
+const DRAG_THRESHOLD = 4;
+const VIEW_THROTTLE_MS = 100;
+const SETTLE_MS = 120;
+/** Width the card takes from the right edge on wide screens (card plus margin). */
+const CARD_RESERVE = 412;
+const WIDE = 900;
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+function lodFor(k: number): "far" | "mid" | "near" {
+  return k < 0.45 ? "far" : k < 1.1 ? "mid" : "near";
+}
+
+/**
+ * The radial canvas. Camera state lives in a ref and is written to the DOM in a
+ * requestAnimationFrame batch; React only hears about the camera (for culling) at
+ * most every 100ms while it moves, and once more when it settles.
+ */
+export function Mandala({ layout, details }: Props) {
+  const reduced = useReducedMotion() ?? false;
+  const reducedRef = useRef(reduced);
+  useEffect(() => {
+    reducedRef.current = reduced;
+  }, [reduced]);
+
+  const surfaceRef = useRef<HTMLDivElement>(null);
+  const gRef = useRef<SVGGElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
+  const camRef = useRef<Camera>({ x: 0, y: 0, k: 0.5 });
+  const vpRef = useRef<Viewport>({ width: 0, height: 0 });
+  const fittedRef = useRef(false);
+  const animRef = useRef<{ stop: () => void } | null>(null);
+  /** Where the running animation is heading, so repeated zoom steps compound. */
+  const targetRef = useRef<Camera | null>(null);
+  const rafRef = useRef(0);
+  const lastPushRef = useRef(0);
+  const settleRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const lastKRef = useRef(0);
+  const lodRef = useRef("");
+  const buttonsRef = useRef(new Map<string, HTMLButtonElement>());
+  const selectedRef = useRef<string | null>(null);
+
+  const [view, setView] = useState<View | null>(null);
+  const [ready, setReady] = useState(false);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [focused, setFocused] = useState<string | null>(null);
+  const [focusRequest, setFocusRequest] = useState<{ id: string; n: number } | null>(null);
+
+  useEffect(() => {
+    selectedRef.current = selected;
+  }, [selected]);
+
+  const nodeById = useMemo(() => new Map(layout.nodes.map((n) => [n.id, n])), [layout]);
+  const ordered = useMemo(() => nodesInOrder(layout), [layout]);
+  const limit = layout.rings.extent * 1.15;
+  /** The home view: the outer ring plus room for its labels, a little tighter than layout.box. */
+  const homeBox = useMemo(() => {
+    const outer = layout.rings.tellings.at(-1) ?? layout.rings.moments;
+    const half = Math.min(layout.rings.extent, outer + 120);
+    return { minX: -half, minY: -half, maxX: half, maxY: half };
+  }, [layout.rings]);
+
+  // ---- camera plumbing -------------------------------------------------------
+
+  const pushView = useCallback(() => {
+    lastPushRef.current = performance.now();
+    setView({ camera: { ...camRef.current }, viewport: { ...vpRef.current } });
+  }, []);
+
+  const apply = useCallback(() => {
+    rafRef.current = 0;
+    const c = camRef.current;
+    const vp = vpRef.current;
+    if (!vp.width) return;
+    const { tx, ty, k } = cameraTransform(c, vp);
+    gRef.current?.setAttribute("transform", `translate(${tx} ${ty}) scale(${k})`);
+    const o = overlayRef.current;
+    if (o) {
+      o.style.transform = `translate(${tx}px, ${ty}px) scale(${k})`;
+      if (k !== lastKRef.current) {
+        o.style.setProperty("--label-scale", String(1 / Math.sqrt(k)));
+        o.style.setProperty("--k", String(k));
+        lastKRef.current = k;
+      }
+    }
+    const lod = lodFor(k);
+    if (lod !== lodRef.current) {
+      surfaceRef.current?.setAttribute("data-lod", lod);
+      lodRef.current = lod;
+    }
+    if (performance.now() - lastPushRef.current > VIEW_THROTTLE_MS) pushView();
+    clearTimeout(settleRef.current);
+    settleRef.current = setTimeout(pushView, SETTLE_MS);
+  }, [pushView]);
+
+  /** Set the camera. `sync` writes the DOM now (used inside animation frames). */
+  const setCamera = useCallback(
+    (next: Camera, sync = false) => {
+      camRef.current = {
+        x: Math.max(-limit, Math.min(limit, next.x)),
+        y: Math.max(-limit, Math.min(limit, next.y)),
+        k: next.k,
+      };
+      if (sync) {
+        if (rafRef.current) cancelAnimationFrame(rafRef.current);
+        apply();
+      } else if (!rafRef.current) {
+        rafRef.current = requestAnimationFrame(apply);
+      }
+    },
+    [apply, limit],
+  );
+
+  const stopAnim = useCallback(() => {
+    animRef.current?.stop();
+    animRef.current = null;
+    targetRef.current = null;
+  }, []);
+
+  const flyTo = useCallback(
+    (target: Camera, duration = 0.7) => {
+      stopAnim();
+      if (reducedRef.current) {
+        setCamera(target);
+        return;
+      }
+      const from = { ...camRef.current };
+      targetRef.current = target;
+      animRef.current = animate(0, 1, {
+        duration,
+        ease: EASE,
+        onUpdate: (t: number) => setCamera(lerpCamera(from, target, t), true),
+        onComplete: () => {
+          animRef.current = null;
+          targetRef.current = null;
+        },
+      });
+    },
+    [setCamera, stopAnim],
+  );
+
+  /** Space taken by the card, so framing keeps the target clear of it. */
+  const reserve = useCallback((cardOpen: boolean) => {
+    const vp = vpRef.current;
+    if (!cardOpen) return { right: 0, bottom: 0 };
+    return vp.width >= WIDE ? { right: CARD_RESERVE, bottom: 0 } : { right: 0, bottom: Math.round(vp.height * 0.45) };
+  }, []);
+
+  /** Camera that fits a box into the part of the viewport the card leaves free. */
+  const fitFor = useCallback(
+    (box: Box, zoom: number, cardOpen: boolean): Camera => {
+      const vp = vpRef.current;
+      const r = reserve(cardOpen);
+      const free = { width: vp.width - r.right, height: vp.height - r.bottom };
+      const c = fitBox(box, free, zoom);
+      return { x: c.x + r.right / 2 / c.k, y: c.y + r.bottom / 2 / c.k, k: c.k };
+    },
+    [reserve],
+  );
+
+  const resetView = useCallback(() => flyTo(fitBox(homeBox, vpRef.current, 1, 24)), [flyTo, homeBox]);
+
+  const zoomBy = useCallback(
+    (factor: number) => {
+      const vp = vpRef.current;
+      flyTo(zoomAt(targetRef.current ?? camRef.current, vp, factor, { x: vp.width / 2, y: vp.height / 2 }), 0.25);
+    },
+    [flyTo],
+  );
+
+  // ---- viewport: first fit, then keep the centre on resize --------------------
+
+  useLayoutEffect(() => {
+    const el = surfaceRef.current;
+    if (!el) return;
+    const measure = (width: number, height: number) => {
+      if (!width || !height) return;
+      vpRef.current = { width, height };
+      if (!fittedRef.current) {
+        fittedRef.current = true;
+        camRef.current = fitBox(homeBox, vpRef.current, 1, 24);
+        setReady(true);
+      }
+      setCamera(camRef.current, true);
+      pushView();
+    };
+    const rect = el.getBoundingClientRect();
+    measure(rect.width, rect.height);
+    const ro = new ResizeObserver((entries) => {
+      const r = entries[0].contentRect;
+      measure(r.width, r.height);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [homeBox, setCamera, pushView]);
+
+  useEffect(
+    () => () => {
+      clearTimeout(settleRef.current);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      animRef.current?.stop();
+    },
+    [],
+  );
+
+  // ---- pointer, wheel and gesture input ---------------------------------------
+
+  useEffect(() => {
+    const el = surfaceRef.current;
+    if (!el) return;
+    const pointers = new Map<number, { x: number; y: number }>();
+    let start: { x: number; y: number } | null = null;
+    let dragging = false;
+    let suppressClick = false;
+    let pinch: { dist: number; mid: { x: number; y: number } } | null = null;
+    let gestureScale = 1;
+
+    const local = (e: { clientX: number; clientY: number }) => {
+      const r = el.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+    const capture = (id: number) => {
+      try {
+        if (!el.hasPointerCapture(id)) el.setPointerCapture(id);
+      } catch {
+        // The pointer may already be gone (a very quick tap); nothing to capture.
+      }
+    };
+    const pinchState = () => {
+      const [a, b] = [...pointers.values()];
+      return { dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } };
+    };
+
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      stopAnim();
+      suppressClick = false;
+      pointers.set(e.pointerId, local(e));
+      if (pointers.size === 1) {
+        start = local(e);
+        dragging = false;
+      } else if (pointers.size === 2) {
+        pinch = pinchState();
+        dragging = true;
+        for (const id of pointers.keys()) capture(id);
+      }
+    };
+
+    const onMove = (e: PointerEvent) => {
+      const prev = pointers.get(e.pointerId);
+      if (!prev) return;
+      const p = local(e);
+      pointers.set(e.pointerId, p);
+      if (pointers.size >= 2 && pinch) {
+        const now = pinchState();
+        let c = zoomAt(camRef.current, vpRef.current, now.dist / pinch.dist, now.mid);
+        c = panBy(c, now.mid.x - pinch.mid.x, now.mid.y - pinch.mid.y);
+        setCamera(c);
+        pinch = now;
+        return;
+      }
+      if (!dragging) {
+        if (!start || Math.hypot(p.x - start.x, p.y - start.y) <= DRAG_THRESHOLD) return;
+        dragging = true;
+        capture(e.pointerId);
+        el.classList.add("is-dragging");
+        setCamera(panBy(camRef.current, p.x - start.x, p.y - start.y));
+        return;
+      }
+      setCamera(panBy(camRef.current, p.x - prev.x, p.y - prev.y));
+    };
+
+    const onUp = (e: PointerEvent) => {
+      if (!pointers.delete(e.pointerId)) return;
+      if (dragging) suppressClick = true;
+      if (pointers.size < 2) pinch = null;
+      if (pointers.size === 1) {
+        // One finger left after a pinch: keep panning from where it is.
+        start = [...pointers.values()][0];
+      }
+      if (pointers.size === 0) {
+        dragging = false;
+        start = null;
+        el.classList.remove("is-dragging");
+      }
+    };
+
+    const onClickCapture = (e: MouseEvent) => {
+      if (!suppressClick) return;
+      suppressClick = false;
+      e.stopPropagation();
+      e.preventDefault();
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      stopAnim();
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? vpRef.current.height : 1;
+      const dx = e.deltaX * unit;
+      const dy = e.deltaY * unit;
+      if (e.ctrlKey || e.metaKey) {
+        // Trackpad pinch arrives here in Chrome and Firefox. Clamp so one mouse notch is not a leap.
+        const d = Math.max(-40, Math.min(40, dy));
+        setCamera(zoomAt(camRef.current, vpRef.current, Math.exp(-d * 0.01), local(e)));
+      } else {
+        setCamera(panBy(camRef.current, -dx, -dy));
+      }
+    };
+
+    // Safari's trackpad pinch.
+    type GestureEvent = Event & { scale: number; clientX: number; clientY: number };
+    const onGestureStart = (e: Event) => {
+      e.preventDefault();
+      stopAnim();
+      gestureScale = 1;
+    };
+    const onGestureChange = (e: Event) => {
+      e.preventDefault();
+      const g = e as GestureEvent;
+      const factor = g.scale / gestureScale;
+      gestureScale = g.scale;
+      setCamera(zoomAt(camRef.current, vpRef.current, factor, local(g)));
+    };
+    const onGestureEnd = (e: Event) => e.preventDefault();
+
+    // Focus can scroll an overflow:hidden box; the camera is the only scroll here.
+    const onScroll = () => {
+      el.scrollTop = 0;
+      el.scrollLeft = 0;
+    };
+
+    el.addEventListener("pointerdown", onDown);
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerup", onUp);
+    el.addEventListener("pointercancel", onUp);
+    el.addEventListener("click", onClickCapture, true);
+    el.addEventListener("wheel", onWheel, { passive: false });
+    el.addEventListener("gesturestart", onGestureStart);
+    el.addEventListener("gesturechange", onGestureChange);
+    el.addEventListener("gestureend", onGestureEnd);
+    el.addEventListener("scroll", onScroll);
+    return () => {
+      el.removeEventListener("pointerdown", onDown);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerup", onUp);
+      el.removeEventListener("pointercancel", onUp);
+      el.removeEventListener("click", onClickCapture, true);
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("gesturestart", onGestureStart);
+      el.removeEventListener("gesturechange", onGestureChange);
+      el.removeEventListener("gestureend", onGestureEnd);
+      el.removeEventListener("scroll", onScroll);
+    };
+  }, [setCamera, stopAnim]);
+
+  // ---- selection, focus and keyboard ------------------------------------------
+
+  const register = useCallback((id: string, el: HTMLButtonElement | null) => {
+    if (el) buttonsRef.current.set(id, el);
+    else buttonsRef.current.delete(id);
+  }, []);
+
+  const select = useCallback(
+    (id: string) => {
+      const node = nodeById.get(id);
+      if (!node) return;
+      setSelected(id);
+      const frame = node.kind === "character" ? "sector" : node.kind === "centre" ? "wheel" : "node";
+      flyTo(fitFor(frameBox(layout, frame, id), node.kind === "centre" ? 1.6 : 1, true));
+    },
+    [flyTo, fitFor, layout, nodeById],
+  );
+
+  const closeCard = useCallback(() => {
+    const id = selectedRef.current;
+    setSelected(null);
+    if (id) setFocusRequest((r) => ({ id, n: (r?.n ?? 0) + 1 }));
+  }, []);
+
+  /** Bring a node into view when focus reaches it off screen or near the edge. */
+  const onFocusNode = useCallback(
+    (id: string) => {
+      setFocused(id);
+      const node = nodeById.get(id);
+      const vp = vpRef.current;
+      if (!node || !vp.width) return;
+      const r = reserve(selectedRef.current !== null);
+      const inset = Math.min(vp.width, vp.height) * 0.12;
+      if (!isNearEdge(camRef.current, vp, node, inset, r.right, r.bottom)) return;
+      const k = camRef.current.k;
+      flyTo({ x: node.x + r.right / 2 / k, y: node.y + r.bottom / 2 / k, k });
+    },
+    [flyTo, nodeById, reserve],
+  );
+
+  // Move focus once the requested node has rendered.
+  useEffect(() => {
+    if (!focusRequest) return;
+    buttonsRef.current.get(focusRequest.id)?.focus({ preventScroll: true });
+  }, [focusRequest]);
+
+  // Move focus into the card when it opens.
+  useEffect(() => {
+    if (selected) cardRef.current?.focus({ preventScroll: true });
+  }, [selected]);
+
+  const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
+    const target = e.target as HTMLElement;
+    if (e.key === "Escape") {
+      if (selectedRef.current) {
+        e.preventDefault();
+        closeCard();
+      }
+      return;
+    }
+    if (cardRef.current?.contains(target)) return;
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+
+    const nodeId = target.dataset?.nodeId;
+    if (e.key === "Tab" && nodeId) {
+      const next = adjacentInOrder(ordered, nodeId, e.shiftKey ? -1 : 1);
+      if (!next) return; // let focus leave the canvas
+      e.preventDefault();
+      setFocused(next.id);
+      setFocusRequest((r) => ({ id: next.id, n: (r?.n ?? 0) + 1 }));
+      return;
+    }
+
+    switch (e.key) {
+      case "ArrowLeft":
+        stopAnim();
+        setCamera(panBy(camRef.current, PAN_STEP, 0));
+        break;
+      case "ArrowRight":
+        stopAnim();
+        setCamera(panBy(camRef.current, -PAN_STEP, 0));
+        break;
+      case "ArrowUp":
+        stopAnim();
+        setCamera(panBy(camRef.current, 0, PAN_STEP));
+        break;
+      case "ArrowDown":
+        stopAnim();
+        setCamera(panBy(camRef.current, 0, -PAN_STEP));
+        break;
+      case "+":
+      case "=":
+        zoomBy(ZOOM_STEP);
+        break;
+      case "-":
+      case "_":
+        zoomBy(1 / ZOOM_STEP);
+        break;
+      case "0":
+        resetView();
+        break;
+      default:
+        return;
+    }
+    e.preventDefault();
+  };
+
+  // A plain click on the empty canvas closes the card.
+  const onSurfaceClick = (e: ReactMouseEvent) => {
+    if (!(e.target as HTMLElement).closest("[data-node-id]") && selectedRef.current) setSelected(null);
+  };
+
+  const flyToSector = useCallback(
+    (id: string) => flyTo(fitFor(frameBox(layout, "sector", id), 1, selectedRef.current !== null)),
+    [flyTo, fitFor, layout],
+  );
+
+  // ---- culling ----------------------------------------------------------------
+
+  const ids = useMemo(
+    () =>
+      view
+        ? visibleNodeIds(layout.nodes, view.camera, view.viewport, [selected, focused, focusRequest?.id])
+        : null,
+    [view, layout.nodes, selected, focused, focusRequest],
+  );
+  const links = useMemo(() => (ids ? visibleLinks(layout.links, ids) : layout.links), [ids, layout.links]);
+
+  return (
+    <main className="mandala-page">
+      <Link className="skip-link" href="/list">
+        Read everything as a list
+      </Link>
+      <h1 className="mandala-title">The Dharma Mandala</h1>
+      <Link className="list-link" href="/list">
+        List view
+      </Link>
+      <section
+        className="mandala"
+        aria-label="The Dharma Mandala wheel"
+        aria-describedby="mandala-help"
+        onKeyDown={onKeyDown}
+      >
+        <p id="mandala-help" className="visually-hidden">
+          Drag, or scroll with a trackpad, to move around the wheel. Pinch, or press plus and minus, to zoom, and press
+          zero to see the whole wheel again. Arrow keys move the view. Tab moves between the centre, characters,
+          moments and tellings in story order, and Enter opens one. Escape closes the open card.
+        </p>
+        <div
+          ref={surfaceRef}
+          className={`mandala-surface${ready ? " is-ready" : ""}`}
+          onClick={onSurfaceClick}
+        >
+          <svg className="mandala-svg" aria-hidden="true" focusable="false">
+            <g ref={gRef}>
+              <WheelBackdrop layout={layout} />
+              <WheelMarks layout={layout} nodeById={nodeById} ids={ids} links={links} selected={selected} />
+            </g>
+          </svg>
+          <div ref={overlayRef} className="mandala-overlay">
+            <NodeLayer
+              layout={layout}
+              details={details}
+              ids={ids}
+              selected={selected}
+              register={register}
+              onSelect={select}
+              onFocusNode={onFocusNode}
+            />
+          </div>
+        </div>
+        <Toolbar
+          sectors={layout.sectors}
+          onZoomIn={() => zoomBy(ZOOM_STEP)}
+          onZoomOut={() => zoomBy(1 / ZOOM_STEP)}
+          onReset={resetView}
+          onSector={flyToSector}
+        />
+        {selected && (
+          <NodeCard ref={cardRef} nodeId={selected} detail={details[selected]} onClose={closeCard} />
+        )}
+      </section>
+    </main>
+  );
+}
