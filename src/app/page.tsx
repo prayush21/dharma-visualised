@@ -3,7 +3,15 @@ import type { NodeDetails } from "@/components/mandala/types";
 import { data } from "@/lib/data";
 import { formatCitation } from "@/lib/format";
 import { buildDetails as buildPanels } from "@/lib/detail";
-import { LAYOUT, computeLayout, contextKindLabel, layoutContexts, layoutThreads, type Layout } from "@/lib/layout";
+import {
+  LAYOUT,
+  computeLayout,
+  contextKindLabel,
+  layoutContexts,
+  layoutThreads,
+  planLabels,
+  type Layout,
+} from "@/lib/layout";
 import { CENTRE_ID } from "@/lib/schema";
 import { layerColour, layerLabel, palette, statusLabel } from "@/lib/theme";
 
@@ -23,7 +31,17 @@ export default function Home() {
     rings: { ...base.rings, halo: halo.ring, extent: halo.ring + LAYOUT.labelMargin },
     box: halo.box,
   };
-  return <Mandala layout={layout} details={buildDetails()} panels={buildPanels(data)} threads={paths} />;
+  // Semantic zoom: each label's side and the smallest zoom at which it fits without overlapping.
+  const labels = planLabels(layout.nodes);
+  return (
+    <Mandala
+      layout={layout}
+      details={buildDetails()}
+      panels={buildPanels(data)}
+      threads={paths}
+      labels={labels}
+    />
+  );
 }
 
 function buildDetails(): NodeDetails {

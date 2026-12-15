@@ -5,10 +5,13 @@ import { test } from "node:test";
 import { validateData, type Dataset, type RawData } from "../src/lib/data/validate";
 import {
   LAYOUT,
+  NAME_REF_ZOOM,
   TAU,
+  boxesOverlap,
   computeLayout,
   fitBox,
   frameBox,
+  labelBox,
   panBy,
   screenToWorld,
   visibleBox,
@@ -136,6 +139,48 @@ test("a 15-character wheel with 150+ nodes keeps the minimum spacing on each rin
   assert.ok(ms < 50, `layout took ${ms.toFixed(1)}ms`);
   assert.ok(minRingSpacing(layout, "moment") >= LAYOUT.minMomentSpacing - 1e-6);
   assert.ok(minRingSpacing(layout, "telling") >= LAYOUT.minTellingSpacing - 1e-6);
+});
+
+const PLANNED = [
+  "Draupadi",
+  "Karna",
+  "Bhishma",
+  "Krishna",
+  "Yudhishthira",
+  "Arjuna",
+  "Kunti",
+  "Gandhari",
+  "Drona",
+  "Duryodhana",
+  "Vidura",
+  "Amba / Shikhandi",
+  "Ashvatthama",
+  "Shakuni",
+  "Ekalavya",
+];
+
+test("15 character names fit the band: no two overlap and none covers the centre or a moment", () => {
+  const input = synthetic(15, 8, 2);
+  input.characters = input.characters.map((c, i) => ({ ...c, name: PLANNED[i] }));
+  const layout = computeLayout(input);
+  const chars = layout.nodes.filter((n) => n.kind === "character");
+  assert.equal(chars.length, 15);
+  // Names stop growing in world space below NAME_REF_ZOOM, so that zoom is the worst case.
+  for (const k of [0.08, NAME_REF_ZOOM, 0.5, 2]) {
+    const boxes = chars.map((n) => labelBox(n, "centre", k)!);
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++)
+        assert.ok(!boxesOverlap(boxes[i], boxes[j]), `${chars[i].label} overlaps ${chars[j].label} at k=${k}`);
+      const b = boxes[i];
+      const nearest = Math.hypot(Math.max(0, b.minX, -b.maxX), Math.max(0, b.minY, -b.maxY));
+      assert.ok(nearest >= layout.rings.centre + 8, `${chars[i].label} covers the centre at k=${k}`);
+      const far = Math.hypot(Math.max(-b.minX, b.maxX), Math.max(-b.minY, b.maxY));
+      assert.ok(far < layout.rings.moments - LAYOUT.momentSize, `${chars[i].label} reaches the moments at k=${k}`);
+    }
+  }
+  // The band moved out for them, and the three-character seed did not need to.
+  assert.ok(layout.rings.bandInner > LAYOUT.bandInner);
+  assert.ok(computeLayout(seed()).rings.bandInner < layout.rings.bandInner);
 });
 
 test("heavily crowded tellings stagger into two lanes and keep their spacing", () => {

@@ -118,6 +118,8 @@ a {
  * The wheel at /. One camera drives an SVG layer (marks, rings, lines) and an
  * HTML overlay (real buttons and labels). World units are px inside the overlay;
  * --k is the camera zoom and --label-scale = 1/sqrt(k), so labels grow slowly.
+ * --name-scale is the same for character names, but stops growing below
+ * NAME_REF_ZOOM (src/lib/layout/text.ts) so the band always holds them.
  * ------------------------------------------------------------------------- */
 
 .visually-hidden {
@@ -182,6 +184,7 @@ a {
   height: 0;
   transform-origin: 0 0;
   --label-scale: 1;
+  --name-scale: 1;
   --k: 1;
 }
 
@@ -318,6 +321,7 @@ a {
   max-width: 9.5em;
 }
 .node--character .node__label {
+  transform: translate(-50%, -50%) scale(var(--name-scale));
   font-family: var(--font-display), Georgia, serif;
   font-size: 26px;
   letter-spacing: 0.03em;
@@ -364,12 +368,58 @@ a {
   text-decoration-color: var(--centre);
 }
 
-/* Light level of detail; full semantic zoom is milestone 4. */
-.mandala-surface[data-lod="far"] .node--telling .node__label {
-  display: none;
+/* ---------------------------------------------------------------------------
+ * Semantic zoom. The surface carries data-lod (far, mid, near) and
+ * data-zoom-step (an index into ZOOM_LADDER, src/lib/layout/labels.ts), both
+ * written once per zoom bucket. A label with data-min-step is hidden until the
+ * zoom step reaches it; the per-step show rules are generated from the ladder
+ * (labelStepCss) and rendered by Mandala. Hidden labels keep their button and its
+ * aria-label; hover, keyboard focus and selection reveal a label at any zoom.
+ * ------------------------------------------------------------------------- */
+.node__label[data-min-step] {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.22s ease,
+    visibility 0.22s;
 }
-.mandala-surface[data-lod="far"] .node--moment .node__label {
-  font-size: 14px;
+.node:is(:hover, :focus-visible, .is-selected) .node__label[data-min-step] {
+  opacity: 1;
+  visibility: visible;
+}
+.node:is(:hover, :focus-visible, .is-selected) {
+  z-index: 1;
+}
+
+/* far: the wheel, names and the centre; moments as marks; the rest recedes. */
+.mandala-surface[data-lod="far"] .mark--telling {
+  opacity: 0.35;
+}
+.mandala-surface[data-lod="far"] .telling-link {
+  opacity: 0.25;
+}
+.mandala-surface[data-lod="far"] .mark--context {
+  opacity: 0.5;
+}
+.mandala-surface[data-lod="far"] .threads:not(.has-active) .thread--cross {
+  opacity: 0.2;
+}
+.mandala-surface[data-lod="far"] .thread--context:not(.is-active) {
+  opacity: 0;
+}
+/* mid: moments labelled, cross-threads at full strength, context threads faint. */
+.mandala-surface[data-lod="mid"] .mark--telling {
+  opacity: 0.75;
+}
+.mandala-surface[data-lod="mid"] .telling-link {
+  opacity: 0.6;
+}
+.mandala-surface[data-lod="mid"] .threads:not(.has-active) .thread--context {
+  opacity: 0.14;
+}
+/* near: everything, with context threads at full strength. */
+.mandala-surface[data-lod="near"] .threads:not(.has-active) .thread--context {
+  opacity: 0.5;
 }
 
 /* Page chrome */
@@ -474,9 +524,6 @@ a {
   max-width: 10em;
   font-style: italic;
 }
-.mandala-surface[data-lod="far"] .node--context .node__label {
-  display: none;
-}
 .mark--context {
   stroke: var(--ground);
   stroke-width: 1.5;
@@ -500,6 +547,11 @@ a {
 }
 .thread.is-active {
   opacity: 1;
+}
+/* While the camera moves, level-of-detail changes to threads apply at once:
+   fading many long dashed curves costs whole frames on a large wheel. */
+.mandala-surface.is-moving .thread {
+  transition: none;
 }
 .threads.has-active .thread:not(.is-active) {
   opacity: 0.15;

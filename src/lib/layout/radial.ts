@@ -11,7 +11,8 @@
  * Angular space is shared out by weight: a moment with many tellings gets a wider
  * slot, and a sector is as wide as its moments. Ring radii then grow until no two
  * neighbouring nodes are closer than the minimum spacing, so the wheel scales with
- * the content instead of crowding it.
+ * the content instead of crowding it. The character band moves out too, until every
+ * name fits its sector at the largest size names take on screen (see bandMidFor).
  *
  * The output is plain JSON so a Server Component can compute it and hand it to the
  * client canvas.
@@ -30,6 +31,7 @@ import {
   type Box,
   type Point,
 } from "./geometry";
+import { LABEL_STYLE, NAME_REF_ZOOM, labelSize } from "./text";
 
 export type LayoutNodeKind = "centre" | "character" | "moment" | "telling" | "context";
 export type LabelSide = "centre" | "top" | "bottom" | "left" | "right";
@@ -122,6 +124,10 @@ export const LAYOUT = {
   tellingWeight: 0.6,
   /** Empty angle between neighbouring sectors, in slot units. */
   sectorGap: 0.6,
+  /** Clear space around each character name, and between the names and the centre disk. */
+  namePad: 10,
+  /** Clear space between the outer edge of a character name and the moment marks. */
+  nameToMoments: 40,
   /** Space reserved outside the last ring for labels. */
   labelMargin: 190,
   momentSize: 13,
@@ -132,6 +138,68 @@ export const LAYOUT = {
 /** The angular slot a moment needs, in slot units. */
 function momentWeight(tellingCount: number): number {
   return Math.max(1, tellingCount * LAYOUT.tellingWeight);
+}
+
+/** Half width and half height of a character name, in world units, at its largest (NAME_REF_ZOOM). */
+export function nameHalfSize(name: string): { hw: number; hh: number } {
+  const { width, height } = labelSize(name, LABEL_STYLE.character);
+  const s = 1 / Math.sqrt(NAME_REF_ZOOM);
+  return { hw: (width * s) / 2 + LAYOUT.namePad, hh: (height * s) / 2 + LAYOUT.namePad };
+}
+
+/** Distance from the origin to the nearest point of an axis-aligned box. */
+function boxDistance(cx: number, cy: number, hw: number, hh: number): number {
+  const dx = Math.max(0, Math.abs(cx) - hw);
+  const dy = Math.max(0, Math.abs(cy) - hh);
+  return Math.hypot(dx, dy);
+}
+
+/**
+ * Radius of the middle of the character band. Names are horizontal and centred on
+ * the band at their sector's mid angle. The band moves outward until, at the
+ * largest size a name takes on screen, no two names overlap and none covers the
+ * centre disk. Two axis-aligned boxes on a circle stop overlapping once they are
+ * apart in x or in y, and both gaps grow linearly with the radius, so the bound for
+ * each pair is closed form.
+ */
+function bandMidFor(names: { angle: number; hw: number; hh: number }[]): number {
+  let r = LAYOUT.bandInner + LAYOUT.bandWidth / 2;
+  for (let i = 0; i < names.length; i++) {
+    for (let j = i + 1; j < names.length; j++) {
+      const a = names[i];
+      const b = names[j];
+      const ux = Math.abs(Math.sin(b.angle) - Math.sin(a.angle));
+      const uy = Math.abs(Math.cos(b.angle) - Math.cos(a.angle));
+      const rx = ux > 1e-9 ? (a.hw + b.hw) / ux : Infinity;
+      const ry = uy > 1e-9 ? (a.hh + b.hh) / uy : Infinity;
+      const need = Math.min(rx, ry);
+      if (Number.isFinite(need)) r = Math.max(r, need);
+    }
+  }
+  const clear = LAYOUT.centreRadius + 8 + LAYOUT.namePad;
+  for (const n of names) {
+    const dist = (radius: number) => {
+      const p = polar(radius, n.angle);
+      return boxDistance(p.x, p.y, n.hw, n.hh);
+    };
+    if (dist(r) >= clear) continue;
+    // The box moves straight outward, so its distance to the origin only grows: bisect.
+    let lo = r;
+    let hi = r + n.hw + n.hh + clear;
+    for (let it = 0; it < 40; it++) {
+      const mid = (lo + hi) / 2;
+      if (dist(mid) >= clear) hi = mid;
+      else lo = mid;
+    }
+    r = hi;
+  }
+  return r;
+}
+
+/** Farthest point of a name box from the origin. */
+function nameReach(radius: number, n: { angle: number; hw: number; hh: number }): number {
+  const p = polar(radius, n.angle);
+  return Math.hypot(Math.abs(p.x) + n.hw, Math.abs(p.y) + n.hh);
 }
 
 function labelSideFor(angle: number): LabelSide {
@@ -201,9 +269,17 @@ export function computeLayout(input: LayoutInput): Layout {
     if (d <= 0) d += TAU;
     minMomentAngle = Math.min(minMomentAngle, d);
   }
-  const bandOuter = LAYOUT.bandInner + LAYOUT.bandWidth;
+  const names = characters.map((c, i) => ({
+    angle: (sectorAngles[i].start + sectorAngles[i].end) / 2,
+    ...nameHalfSize(c.name),
+  }));
+  const bandMid = bandMidFor(names);
+  const bandInner = bandMid - LAYOUT.bandWidth / 2;
+  const bandOuter = bandMid + LAYOUT.bandWidth / 2;
+  const nameEdge = Math.max(0, ...names.map((n) => nameReach(bandMid, n)));
   const momentsR = Math.max(
     bandOuter + LAYOUT.bandToMoments,
+    nameEdge + LAYOUT.nameToMoments + LAYOUT.momentSize,
     Number.isFinite(minMomentAngle) ? LAYOUT.minMomentSpacing / (2 * Math.sin(Math.min(minMomentAngle, Math.PI) / 2)) : 0,
   );
 
@@ -245,7 +321,6 @@ export function computeLayout(input: LayoutInput): Layout {
   });
 
   const sectors: LayoutSector[] = [];
-  const bandMid = LAYOUT.bandInner + LAYOUT.bandWidth / 2;
   characters.forEach((c, i) => {
     const { start, end } = sectorAngles[i];
     const mid = (start + end) / 2;
@@ -256,9 +331,9 @@ export function computeLayout(input: LayoutInput): Layout {
       start,
       end,
       mid,
-      bandPath: wedgePath(LAYOUT.bandInner, bandOuter, start, end),
+      bandPath: wedgePath(bandInner, bandOuter, start, end),
       wedgePath: wedgePath(bandOuter, outerRing + LAYOUT.labelMargin * 0.4, start, end),
-      box: wedgeBox(LAYOUT.bandInner, extent, start, end),
+      box: wedgeBox(bandInner, extent, start, end),
     });
     const p = polar(bandMid, mid);
     nodes.push({
@@ -330,7 +405,7 @@ export function computeLayout(input: LayoutInput): Layout {
     links,
     rings: {
       centre: LAYOUT.centreRadius,
-      bandInner: LAYOUT.bandInner,
+      bandInner,
       bandOuter,
       moments: momentsR,
       tellings: maxFan > 0 ? lanes : [],
