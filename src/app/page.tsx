@@ -1,69 +1,108 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { data } from "@/lib/data";
+import { formatCitation } from "@/lib/format";
+import { layerColour, layerLabel, statusLabel } from "@/lib/theme";
+import type { Status } from "@/lib/schema";
 
+/**
+ * Milestone 1: a plain list of all content, read from the validated dataset.
+ * It stays as the accessible fallback once the radial canvas exists.
+ */
 export default function Home() {
+  const { centre, characters, moments, tellings, contexts } = data;
+  const sectors = [...characters].sort((a, b) => a.sectorOrder - b.sectorOrder);
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="list">
+      <header>
+        <p className="meta">The Dharma Mandala</p>
+        <p className="centre-quote">&ldquo;{centre.quote}&rdquo;</p>
+        <p className="meta">
+          {centre.speaker}. {formatCitation(centre.citation)} <StatusChip status={centre.status} />
+        </p>
+        {centre.intro.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+      </header>
+
+      {sectors.map((ch) => (
+        <section key={ch.id} className="sector" aria-labelledby={`sector-${ch.id}`}>
+          <h2 id={`sector-${ch.id}`} style={{ color: ch.colour }}>
+            {ch.name}
+          </h2>
+          <p className="meta">{ch.epithet}</p>
+
+          {moments
+            .filter((m) => m.sector === ch.id)
+            .sort((a, b) => a.storyOrder - b.storyOrder)
+            .map((m) => {
+              const mTellings = tellings.filter((t) => t.momentId === m.id);
+              const mContexts = contexts.filter((c) => c.causes.includes(m.id));
+              return (
+                <article key={m.id} id={m.id} className="moment">
+                  <h3>{m.title}</h3>
+                  <p className="meta">
+                    {formatCitation(m.citation)} <StatusChip status={m.status} />
+                  </p>
+                  <p>{m.summary}</p>
+                  <dl className="lens" aria-label="Dharma lens">
+                    <dt>Duty invoked</dt>
+                    <dd>{m.lens.dutyInvoked.note}</dd>
+                    <dt>Competing duty</dt>
+                    <dd>{m.lens.competingDuty.note}</dd>
+                    <dt>Intent</dt>
+                    <dd>{m.lens.intent}</dd>
+                    <dt>Action</dt>
+                    <dd>{m.lens.action}</dd>
+                    <dt>Context revealed</dt>
+                    <dd>{m.lens.contextRevealed.summary}</dd>
+                    <dt>Consequence</dt>
+                    <dd>{m.lens.consequence}</dd>
+                    <dt>The text&rsquo;s stance</dt>
+                    <dd>
+                      {m.lens.stance.value}: {m.lens.stance.note}
+                    </dd>
+                  </dl>
+                  {mContexts.length > 0 && (
+                    <>
+                      <p className="meta">Context</p>
+                      <ul className="contexts">
+                        {mContexts.map((c) => (
+                          <li key={c.id}>
+                            <span className="chip">{c.kind}</span>
+                            <strong>{c.title}.</strong> {c.summary} <StatusChip status={c.status} />
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  {mTellings.length > 0 && (
+                    <>
+                      <p className="meta">Tellings</p>
+                      <ul className="tellings">
+                        {mTellings.map((t) => (
+                          <li key={t.id}>
+                            <span className="chip" style={{ color: layerColour[t.layer] }}>
+                              {layerLabel[t.layer]}
+                            </span>
+                            <strong>{t.work}.</strong> {t.summary}{" "}
+                            {t.vyasaPresence === "absent" && <em>Not in Vyasa. </em>}
+                            {t.vyasaPresence === "vulgate-only" && <em>Vulgate only. </em>}
+                            <span className="meta">{formatCitation(t.citation)}</span>{" "}
+                            <StatusChip status={t.status} />
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </article>
+              );
+            })}
+        </section>
+      ))}
+    </main>
   );
+}
+
+function StatusChip({ status }: { status: Status }) {
+  return <span className="chip">{statusLabel[status]}</span>;
 }

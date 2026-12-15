@@ -1,0 +1,13 @@
+[
+  { "from": "centre", "to": "bhishma-silence", "kind": "same-scene", "note": "The centre's words are Bhishma's answer in the sabha." },
+  { "from": "draupadi-question", "to": "bhishma-silence", "kind": "same-scene", "note": "Draupadi's question and Bhishma's answer, in the dice-game sabha." },
+  { "from": "draupadi-question", "to": "karna-sabha-insult", "kind": "same-scene", "note": "Karna answers Vikarna's defence of Draupadi in the same assembly." },
+  { "from": "karna-sabha-insult", "to": "draupadi-disrobing", "kind": "causes", "note": "Karna tells Duhshasana to strip her." },
+  { "from": "bhishma-amba", "to": "bhishma-shikhandi", "kind": "causes", "note": "Amba, reborn as Shikhandi, brings about Bhishma's fall." },
+  { "from": "karna-sabha-insult", "to": "karna-sunk-wheel", "kind": "causes", "note": "Krishna names the sabha when he rejects Karna's appeal to fair fighting." },
+  { "from": "telling-svayamvara-karna-refused", "to": "karna-sabha-insult", "kind": "causes", "note": "In tellings that keep the refusal, it is read as the root of Karna's cruelty. Not in the Critical Edition." },
+  { "from": "telling-blind-mans-son", "to": "draupadi-disrobing", "kind": "causes", "note": "Popular memory makes the taunt the reason for the disrobing. Vyasa does not." },
+  { "from": "telling-critical-edition-disrobing", "to": "telling-prayer-to-govinda", "kind": "trimmed", "note": "The Critical Edition drops the prayer to Krishna." },
+  { "from": "telling-prayer-to-govinda", "to": "telling-tv-endless-sari", "kind": "elaborated", "note": "Television turns the prayer into Krishna's visible gift of endless cloth." },
+  { "from": "telling-hair-washed-in-blood", "to": "telling-venisamhara-braid", "kind": "merge", "note": "The popular vow and the play's braid-binding are often told as one story." }
+]
