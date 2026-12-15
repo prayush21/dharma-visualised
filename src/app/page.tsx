@@ -2,7 +2,8 @@ import { Mandala } from "@/components/mandala/Mandala";
 import type { NodeDetails } from "@/components/mandala/types";
 import { data } from "@/lib/data";
 import { formatCitation } from "@/lib/format";
-import { computeLayout } from "@/lib/layout";
+import { buildDetails as buildPanels } from "@/lib/detail";
+import { LAYOUT, computeLayout, contextKindLabel, layoutContexts, layoutThreads, type Layout } from "@/lib/layout";
 import { CENTRE_ID } from "@/lib/schema";
 import { layerColour, layerLabel, palette, statusLabel } from "@/lib/theme";
 
@@ -12,8 +13,17 @@ import { layerColour, layerLabel, palette, statusLabel } from "@/lib/theme";
  * content lives at /list.
  */
 export default function Home() {
-  const layout = computeLayout(data);
-  return <Mandala layout={layout} details={buildDetails()} />;
+  const base = computeLayout(data);
+  const halo = layoutContexts(base, data.contexts);
+  const { paths } = layoutThreads(base, halo.nodes, data.threads, data.contexts);
+  // The canvas treats context nodes as an outer ring of the wheel.
+  const layout: Layout = {
+    ...base,
+    nodes: [...base.nodes, ...halo.nodes],
+    rings: { ...base.rings, halo: halo.ring, extent: halo.ring + LAYOUT.labelMargin },
+    box: halo.box,
+  };
+  return <Mandala layout={layout} details={buildDetails()} panels={buildPanels(data)} threads={paths} />;
 }
 
 function buildDetails(): NodeDetails {
@@ -70,6 +80,19 @@ function buildDetails(): NodeDetails {
         t.vyasaPresence === "absent" ? "Not in Vyasa." : t.vyasaPresence === "vulgate-only" ? "Vulgate only." : undefined,
       accent: layerColour[t.layer],
       ariaLabel: `Telling: ${t.work}, retells ${retold}`,
+    };
+  }
+
+  for (const c of data.contexts) {
+    details[c.id] = {
+      kind: "context",
+      title: c.title,
+      meta: contextKindLabel[c.kind],
+      paragraphs: [c.summary],
+      citation: formatCitation(c.citation),
+      statusLabel: statusLabel[c.status],
+      accent: palette.vyasa,
+      ariaLabel: `${contextKindLabel[c.kind]}: ${c.title}`,
     };
   }
 

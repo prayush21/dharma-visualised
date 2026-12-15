@@ -14,6 +14,7 @@ export const WheelBackdrop = memo(function WheelBackdrop({ layout }: { layout: L
       {sectors.map((s) => (
         <path key={`w-${s.id}`} d={s.wedgePath} fill={s.colour} fillOpacity={0.055} />
       ))}
+      {rings.halo && <circle className="halo-ring" r={rings.halo} />}
       <circle className="ring ring--moments" r={rings.moments} />
       {rings.tellings.map((r) => (
         <circle key={r} className="ring ring--tellings" r={r} />

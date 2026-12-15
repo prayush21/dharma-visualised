@@ -50,6 +50,9 @@ export const WheelMarks = memo(function WheelMarks({ layout, nodeById, ids, link
         if (n.kind === "telling") {
           return <circle key={n.id} className="mark mark--telling" cx={n.x} cy={n.y} r={n.size} fill={n.colour} />;
         }
+        if (n.kind === "context") {
+          return <rect key={n.id} className="mark mark--context" x={r2(n.x - n.size)} y={r2(n.y - n.size)} width={n.size * 2} height={n.size * 2} transform={`rotate(45 ${r2(n.x)} ${r2(n.y)})`} fill={n.colour} />;
+        }
         return null;
       })}
       {sel && sel.kind !== "centre" && sel.kind !== "character" && (

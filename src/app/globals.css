@@ -461,92 +461,46 @@ a {
   border-radius: 50%;
 }
 
-.node-card {
-  position: absolute;
-  top: 56px;
-  right: 16px;
-  z-index: 4;
-  width: min(24rem, calc(100vw - 32px));
-  max-height: calc(100dvh - 72px);
-  overflow: auto;
-  padding: 1rem 1.25rem 1.1rem;
-  background: #fffaf0;
-  border: 1px solid var(--rule);
-  border-top: 3px solid var(--ring);
-  border-radius: 10px;
-  box-shadow: 0 6px 24px rgba(35, 48, 107, 0.1);
-}
-.node-card:focus {
-  outline: none;
-}
-.node-card:focus-visible {
-  outline: 2px solid var(--centre);
-}
-.node-card__kind {
-  margin: 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.node-card__title {
-  margin: 0.2rem 2rem 0.2rem 0;
-  font-size: 1.5rem;
-  line-height: 1.2;
-}
-.node-card--centre .node-card__title {
-  color: var(--centre);
-}
-.node-card__meta {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-.node-card__body {
-  font-size: 0.95rem;
-}
-.node-card__body p {
-  margin: 0.7rem 0;
-}
-.node-card__cite {
-  margin: 0.75rem 0 0;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-.node-card__cite .chip {
-  margin: 0 0 0 0.4rem;
-}
-.node-card__close {
-  position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 0;
-  border-radius: 6px;
-  color: var(--vyasa);
-  background: transparent;
-  cursor: pointer;
-}
-.node-card__close:hover {
-  background: #f1e6cf;
-}
 
 @media (max-width: 899px) {
-  .node-card {
-    top: auto;
-    left: 8px;
-    right: 8px;
-    bottom: 8px;
-    width: auto;
-    max-height: 45dvh;
-  }
   .mandala-title {
     font-size: 1rem;
   }
+}
+
+/* Context halo (vows, curses, boons...) and threads. */
+.node--context .node__label {
+  font-size: 13.5px;
+  max-width: 10em;
+  font-style: italic;
+}
+.mandala-surface[data-lod="far"] .node--context .node__label {
+  display: none;
+}
+.mark--context {
+  stroke: var(--ground);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.halo-ring {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+  vector-effect: non-scaling-stroke;
+}
+.thread {
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+.thread--context {
+  opacity: 0.4;
+}
+.thread.is-active {
+  opacity: 1;
+}
+.threads.has-active .thread:not(.is-active) {
+  opacity: 0.15;
 }
