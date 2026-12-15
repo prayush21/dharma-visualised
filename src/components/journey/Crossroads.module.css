@@ -121,7 +121,7 @@
   gap: 0.1rem;
   width: 82%;
   min-height: 4.5rem;
-  padding: 0.6rem 0.9rem 0.65rem 1.9rem;
+  padding: 0.6rem 0.9rem 0.65rem 2.4rem;
   border: 0;
   background: transparent;
   color: var(--chalk);
@@ -134,7 +134,7 @@
 }
 .right {
   align-self: flex-end;
-  padding: 0.6rem 1.9rem 0.65rem 0.9rem;
+  padding: 0.6rem 2.4rem 0.65rem 0.9rem;
   align-items: flex-end;
   text-align: right;
 }
@@ -181,11 +181,22 @@
   opacity: 0.88;
 }
 
-.sign:not(:disabled):hover .board path,
 .sign:focus-visible .board path {
   fill: #24478f;
   stroke: var(--wax-star);
   stroke-dasharray: 3 4;
+}
+/* Hover only where there is a real pointer, so a tap does not leave a sign lit. */
+@media (hover: hover) {
+  .sign:not(:disabled):hover .board path {
+    fill: #24478f;
+    stroke: var(--wax-star);
+    stroke-dasharray: 3 4;
+  }
+  .stone:not(:disabled):hover {
+    border-color: var(--wax-star);
+    background: #24478f;
+  }
 }
 .sign:focus-visible {
   outline: 2px solid var(--wax-star);
@@ -198,6 +209,7 @@
   align-self: center;
   width: auto;
   min-height: 0;
+  min-height: 44px;
   margin-top: 0.15rem;
   padding: 0.45rem 1rem;
   align-items: center;
@@ -209,7 +221,6 @@
     border-color 160ms ease,
     background 160ms ease;
 }
-.stone:not(:disabled):hover,
 .stone:focus-visible {
   border-color: var(--wax-star);
   background: #24478f;
@@ -233,8 +244,9 @@
   border-color: var(--wax-star);
   background: #24478f;
 }
+/* Faded, but still readable: chalk text stays above 4.5:1 on the sky. */
 .notChosen {
-  opacity: 0.4;
+  opacity: 0.72;
 }
 .decided .signNote {
   display: none;

@@ -13,6 +13,7 @@ import type {
   StanceValue,
   TellingRef,
 } from "@/lib/detail";
+import { stanceExplain } from "@/lib/detail";
 import type { Box, Point } from "@/lib/layout/geometry";
 import type { Status } from "@/lib/schema";
 
@@ -78,11 +79,7 @@ export interface JourneyView {
   stops: JourneyStopView[];
 }
 
-export const stanceExplain: Record<StanceValue, string> = {
-  endorsed: "The text presents this as in accord with dharma.",
-  contested: "Voices inside the text disagree.",
-  open: "The text leaves the question unresolved.",
-};
+export { stanceExplain };
 
 const CENTRE_ACCENT = "#B23A1E";
 const VYASA_ACCENT = "#23306B";

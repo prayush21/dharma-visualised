@@ -17,7 +17,7 @@
 }
 
 .count {
-  margin-left: 0.6em;
+  margin-left: 0.3em;
   padding-left: 0.6em;
   border-left: 1px solid var(--rule);
   color: var(--ink);
@@ -263,7 +263,7 @@
 }
 .back,
 .skip {
-  height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--rule);
   border-radius: 999px;
@@ -401,5 +401,45 @@
   }
   .primary {
     max-width: 70%;
+  }
+}
+
+.primary {
+  min-height: 44px;
+}
+.primary:focus-visible,
+.back:focus-visible,
+.skip:focus-visible {
+  outline-offset: 3px;
+}
+.rowButton:focus-visible,
+.telling:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Touch: 44px tall targets. The stop dots share the header row, so on a phone they
+   stretch to fill it (each well over the 24px minimum, and 44px tall). */
+@media (max-width: 719px), (pointer: coarse) {
+  .headMain {
+    flex: 1;
+  }
+  .progress {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .progress > li {
+    flex: 1 1 0;
+    max-width: 44px;
+  }
+  .dot {
+    width: 100%;
+    height: 44px;
+  }
+  .telling,
+  .open {
+    min-height: 44px;
+  }
+  .telling {
+    align-items: center;
   }
 }

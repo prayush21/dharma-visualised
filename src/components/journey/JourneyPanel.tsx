@@ -44,6 +44,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export function JourneyPanel(props: JourneyPanelProps) {
   const { journey, state, onPause } = props;
   const headingId = useId();
+  const eyebrowId = useId();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -60,11 +61,11 @@ export function JourneyPanel(props: JourneyPanelProps) {
   const stop = journey.stops[state.index];
 
   return (
-    <aside id="journey-panel" className={`${detail.panel} ${styles.panel}`} aria-labelledby={headingId}>
+    <section id="journey-panel" className={`${detail.panel} ${styles.panel}`} aria-labelledby={`${eyebrowId} ${headingId}`}>
       <header className={`${detail.header} ${styles.header}`}>
         <div className={styles.headMain}>
-          <p className={detail.eyebrow}>
-            Guided journey
+          <p id={eyebrowId} className={detail.eyebrow}>
+            Guided journey{" "}
             <span className={styles.count}>
               {done ? "The end" : `Stop ${state.index + 1} of ${journey.stops.length}`}
             </span>
@@ -88,7 +89,7 @@ export function JourneyPanel(props: JourneyPanelProps) {
       ) : (
         <Stop key={stop.id} {...props} stop={stop} headingId={headingId} />
       )}
-    </aside>
+    </section>
   );
 }
 
@@ -172,6 +173,23 @@ function Stop({
     prevShown.current = shown;
   }, [shown, reduced]);
 
+  // "Show all" leaves the footer once everything is out, so focus would drop to the
+  // page. Send it to the first layer it revealed instead.
+  const focusLayer = useRef<number | null>(null);
+  useEffect(() => {
+    const i = focusLayer.current;
+    if (i === null) return;
+    focusLayer.current = null;
+    const el = layerRefs.current[i];
+    el?.focus({ preventScroll: true });
+    el?.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+  }, [shown, reduced]);
+
+  const revealAll = () => {
+    focusLayer.current = shown;
+    onRevealAll();
+  };
+
   const decide = (c: Choice) => {
     focusAfterDecide.current = true;
     onDecide(c);
@@ -251,7 +269,7 @@ function Stop({
         ) : (
           <>
             {shown < stop.layers.length && stop.layers.length > 2 && (
-              <button type="button" className={styles.skip} onClick={onRevealAll}>
+              <button type="button" className={styles.skip} onClick={revealAll}>
                 Show all
               </button>
             )}
