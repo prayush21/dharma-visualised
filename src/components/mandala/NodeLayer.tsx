@@ -119,8 +119,9 @@ function CentreQuote({ text }: { text: string }) {
   for (let i = 0; i < words.length; i += per) lines.push(words.slice(i, i + per).join(" "));
   return (
     <>
-      {lines.map((l) => (
+      {lines.map((l, i) => (
         <span key={l} className="centre-line">
+          {i > 0 && " "}
           {l}
         </span>
       ))}

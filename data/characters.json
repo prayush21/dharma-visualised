@@ -4,7 +4,7 @@
   {"id": "arjuna", "name": "Arjuna", "epithet": "The archer who would not fight", "sectorOrder": 2, "colour": "#1F6F8B"},
   {"id": "krishna", "name": "Krishna", "epithet": "Charioteer, counsellor, the one who did not take up arms", "sectorOrder": 3, "colour": "#2C4A7A"},
   {"id": "kunti", "name": "Kunti", "epithet": "Mother of the Pandavas, keeper of a secret", "sectorOrder": 4, "colour": "#8A4A6B"},
-  {"id": "karna", "name": "Karna", "epithet": "Son of the sun, raised by a charioteer", "sectorOrder": 5, "colour": "#B07A12"},
+  {"id": "karna", "name": "Karna", "epithet": "Son of the sun, raised by a charioteer", "sectorOrder": 5, "colour": "#8A5E0E"},
   {"id": "duryodhana", "name": "Duryodhana", "epithet": "The eldest Kaurava, who would not give a needle's point", "sectorOrder": 6, "colour": "#8B3A2E"},
   {"id": "gandhari", "name": "Gandhari", "epithet": "The queen who bound her eyes", "sectorOrder": 7, "colour": "#5E4B8A"},
   {"id": "vidura", "name": "Vidura", "epithet": "Dharma born as a servant's son", "sectorOrder": 8, "colour": "#4A6B3A"},

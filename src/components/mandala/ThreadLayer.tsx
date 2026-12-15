@@ -1,9 +1,23 @@
-import { memo } from "react";
+import { memo, type CSSProperties } from "react";
 import type { ThreadPath } from "@/lib/layout";
 
 interface Props {
   threads: readonly ThreadPath[];
   selected: string | null;
+}
+
+/**
+ * Widths and dashes are given in screen pixels and multiplied by --u, the world
+ * units per pixel at the current zoom step (set on the surface by Mandala once per
+ * step). That keeps threads fine at every zoom like a non-scaling stroke, without
+ * its cost: non-scaling dashed strokes repaint far slower during camera moves.
+ */
+function strokeStyle(t: ThreadPath): CSSProperties {
+  const u = (n: number | string) => `calc(${n} * var(--u, 1))`;
+  return {
+    strokeWidth: u(t.style.width),
+    strokeDasharray: t.style.dash ? t.style.dash.split(/\s+/).map(u).join(" ") : undefined,
+  };
 }
 
 /**
@@ -22,8 +36,7 @@ export const ThreadLayer = memo(function ThreadLayer({ threads, selected }: Prop
           className={`thread thread--${t.category}${touches(t) ? " is-active" : ""}`}
           d={t.d}
           stroke={t.style.colour}
-          strokeWidth={t.style.width}
-          strokeDasharray={t.style.dash ?? undefined}
+          style={strokeStyle(t)}
         />
       ))}
     </g>

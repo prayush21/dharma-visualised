@@ -49,79 +49,6 @@ a {
   }
 }
 
-/* List view: the accessible fallback for the radial canvas. */
-.list {
-  max-width: 54rem;
-  margin: 0 auto;
-  padding: 3rem 1.5rem 6rem;
-}
-.centre-quote {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 2rem;
-  color: var(--centre);
-  margin: 0 0 0.25rem;
-}
-.meta {
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-.sector {
-  border-top: 2px solid var(--ring);
-  margin-top: 3rem;
-  padding-top: 1rem;
-}
-.sector > h2 {
-  margin-bottom: 0;
-}
-.moment {
-  border-left: 3px solid var(--rule);
-  padding-left: 1rem;
-  margin: 1.75rem 0;
-}
-.moment h3 {
-  margin: 0 0 0.25rem;
-}
-.lens {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.25rem 1rem;
-  font-size: 0.9rem;
-  margin: 0.75rem 0;
-}
-.lens dt {
-  color: var(--muted);
-}
-.lens dd {
-  margin: 0;
-}
-.chip {
-  display: inline-block;
-  font-size: 0.75rem;
-  padding: 0.05rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid currentColor;
-  margin-right: 0.35rem;
-}
-.tellings,
-.contexts {
-  list-style: none;
-  padding: 0;
-  margin: 0.5rem 0 0;
-}
-.tellings li,
-.contexts li {
-  margin: 0.5rem 0;
-  font-size: 0.9rem;
-}
-
-/* ---------------------------------------------------------------------------
- * The wheel at /. One camera drives an SVG layer (marks, rings, lines) and an
- * HTML overlay (real buttons and labels). World units are px inside the overlay;
- * --k is the camera zoom and --label-scale = 1/sqrt(k), so labels grow slowly.
- * --name-scale is the same for character names, but stops growing below
- * NAME_REF_ZOOM (src/lib/layout/text.ts) so the band always holds them.
- * ------------------------------------------------------------------------- */
-
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -134,6 +61,14 @@ a {
   border: 0;
 }
 
+/* ---------------------------------------------------------------------------
+ * The wheel at /. One camera drives an SVG layer (marks, rings, lines) and an
+ * HTML overlay (real buttons and labels). World units are px inside the overlay;
+ * --k is the camera zoom and --label-scale = 1/sqrt(k), so labels grow slowly.
+ * --name-scale is the same for character names, but stops growing below
+ * NAME_REF_ZOOM (src/lib/layout/text.ts) so the band always holds them.
+ * ------------------------------------------------------------------------- */
+
 .mandala-page {
   position: fixed;
   inset: 0;
@@ -145,6 +80,13 @@ a {
 .mandala {
   position: absolute;
   inset: 0;
+}
+.mandala:focus {
+  outline: none;
+}
+.mandala:focus-visible {
+  outline: 2px solid var(--centre);
+  outline-offset: -4px;
 }
 
 .mandala-surface {
@@ -402,7 +344,7 @@ a {
   /* The quote scales with its disk, not with the label scale. */
   transform: translate(-50%, -50%);
   font-family: var(--font-display), Georgia, serif;
-  font-size: 33px;
+  font-size: 84px;
   line-height: 1.12;
   color: var(--ground);
   text-shadow: none;
@@ -466,7 +408,18 @@ a {
   opacity: 0.5;
 }
 .mandala-surface[data-lod="far"] .threads:not(.has-active) .thread--cross {
-  opacity: 0.2;
+  opacity: 0.16;
+}
+/* Far out, dashes are too small to read and costly to paint over the whole wheel:
+   cross-threads draw as faint solid lines until the moments come into view. */
+.mandala-surface[data-lod="far"] .threads:not(.has-active) .thread--cross {
+  /* Beats the inline dash set by ThreadLayer. */
+  stroke-dasharray: none !important;
+}
+/* Cross-threads at rest stay quiet, so the moments read first; opening a node
+   brings its own threads forward (.is-active). */
+.mandala-surface:is([data-lod="mid"], [data-lod="near"]) .threads:not(.has-active) .thread--cross {
+  opacity: 0.32;
 }
 .mandala-surface[data-lod="far"] .thread--context:not(.is-active) {
   opacity: 0;
@@ -505,7 +458,10 @@ a {
   top: 14px;
   right: 16px;
   z-index: 3;
-  padding: 0.25rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.25rem 0.9rem;
   font-size: 0.85rem;
   text-decoration: none;
   background: var(--ground);
@@ -520,7 +476,7 @@ a {
   top: -100px;
   left: 12px;
   z-index: 10;
-  padding: 0.5rem 0.9rem;
+  padding: 0.65rem 0.9rem;
   color: var(--ground);
   background: var(--vyasa);
   border-radius: 6px;
@@ -537,10 +493,18 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  max-width: calc(100vw - 32px);
+  /* Leave the bottom-right corner to the minimap (168px plus its margin). */
+  max-width: calc(100vw - 32px - 184px);
+}
+/* With the detail or journey panel open on a wide screen, stay clear of it. */
+@media (min-width: 720px) {
+  .mandala[data-panel="open"] .mandala-toolbar {
+    max-width: calc(100vw - 32px - 460px);
+  }
 }
 .mandala-toolbar__group {
   display: flex;
+  flex-wrap: wrap;
   gap: 2px;
   padding: 3px;
   background: var(--ground);
@@ -594,6 +558,42 @@ a {
 @media (max-width: 899px) {
   .mandala-title {
     font-size: 1rem;
+  }
+}
+
+/* Phones and touch screens: 44px targets. The sector shortcuts become one row
+   that scrolls sideways along the bottom edge; the journey and zoom controls sit
+   above it, and the minimap toggle stands beside them. */
+@media (max-width: 719.98px), (pointer: coarse) {
+  .tool {
+    min-width: 44px;
+    height: 44px;
+  }
+  .list-link {
+    min-height: 44px;
+  }
+}
+@media (max-width: 719.98px) {
+  .mandala-toolbar {
+    left: calc(10px + env(safe-area-inset-left, 0px));
+    right: calc(10px + env(safe-area-inset-right, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    max-width: none;
+    gap: 6px;
+  }
+  .mandala-toolbar__group:last-child {
+    flex-basis: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+  .mandala-toolbar__group:last-child::-webkit-scrollbar {
+    display: none;
+  }
+  .tool--sector {
+    flex: none;
   }
 }
 

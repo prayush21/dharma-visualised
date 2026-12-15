@@ -162,4 +162,11 @@ tests/                node:test suites (run with tsx)
 6. Content pipeline: pull passages from the Ganguli text, draft moments and tellings
    with an LLM, mark every item `verify` until a human confirms it. (done: tooling;
    no drafts run yet)
-7. Expand to 10+ characters; polish, accessibility pass, deploy.
+7. Expand to 10+ characters; polish, accessibility pass, deploy. (done: 12 characters,
+   polish and accessibility pass; Vercel deploy pending the owner's account)
+
+Polish notes: threads are drawn in screen pixels via `--u` (world units per pixel at
+the zoom step, set by Mandala) rather than `vector-effect: non-scaling-stroke`, which
+repaints dashed curves far slower during camera moves. Threads are culled by their
+bounds (`visibleThreads`). Known gap: at far zoom, tellings and contexts are smaller
+than 24px targets; their positions are the visualisation, and `/list` offers them all.

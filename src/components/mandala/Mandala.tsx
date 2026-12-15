@@ -25,13 +25,14 @@ import {
   panBy,
   zoomStep,
   zoomAt,
+  ZOOM_LADDER,
   type Box,
   type Camera,
   type LabelPlan,
   type Layout,
   type Viewport,
 } from "@/lib/layout";
-import { adjacentInOrder, isNearEdge, nodesInOrder, visibleLinks, visibleNodeIds } from "@/lib/layout/cull";
+import { adjacentInOrder, isNearEdge, nodesInOrder, visibleLinks, visibleNodeIds, visibleThreads } from "@/lib/layout/cull";
 import { DetailPanel } from "@/components/detail/DetailPanel";
 import { JourneyPanel } from "@/components/journey/JourneyPanel";
 import { JourneyPath } from "@/components/journey/JourneyPath";
@@ -82,7 +83,8 @@ const VIEW_THROTTLE_MS = 100;
 const SETTLE_MS = 120;
 /** Width the card takes from the right edge on wide screens (card plus margin). */
 const CARD_RESERVE = 460;
-const WIDE = 900;
+/** Matches the detail panel breakpoint (DetailPanel.module.css): side panel from 720px, bottom sheet below. */
+const WIDE = 720;
 const EASE = [0.22, 1, 0.36, 1] as const;
 /** Journey camera moves are slower than a click, so the eye can follow the path. */
 const JOURNEY_FLIGHT = 1.15;
@@ -197,6 +199,8 @@ export function Mandala({ layout, details, panels, threads, labels, journey }: P
       const surface = surfaceRef.current;
       surface?.setAttribute("data-zoom-step", String(step));
       surface?.setAttribute("data-lod", lodForStep(step));
+      // World units per screen pixel at this step, for thread widths and dashes.
+      surface?.style.setProperty("--u", String(1 / ZOOM_LADDER[Math.max(0, step)]));
       stepRef.current = step;
     }
     if (!movingRef.current) {
@@ -351,6 +355,11 @@ export function Mandala({ layout, details, panels, threads, labels, journey }: P
       if (e.pointerType === "mouse" && e.button !== 0) return;
       stopAnim();
       suppressClick = false;
+      // A press on the empty canvas gives the wheel keyboard focus, so +/- and the
+      // arrows work right after a click; a press on a node focuses that node instead.
+      if (!(e.target as HTMLElement).closest("[data-node-id]")) {
+        el.closest<HTMLElement>(".mandala")?.focus({ preventScroll: true });
+      }
       pointers.set(e.pointerId, local(e));
       if (pointers.size === 1) {
         start = local(e);
@@ -670,6 +679,12 @@ export function Mandala({ layout, details, panels, threads, labels, journey }: P
     [view, layout.nodes, selected, focused, focusRequest, journeyFocus, lit],
   );
   const links = useMemo(() => (ids ? visibleLinks(layout.links, ids) : layout.links), [ids, layout.links]);
+  const shownThreads = useMemo(() => {
+    if (!view) return threads;
+    const forced = new Set<string>();
+    for (const id of [selected, journeyFocus]) if (id) forced.add(id);
+    return visibleThreads(threads, view.camera, view.viewport, forced);
+  }, [view, threads, selected, journeyFocus]);
 
   return (
     <main className="mandala-page">
@@ -685,6 +700,9 @@ export function Mandala({ layout, details, panels, threads, labels, journey }: P
         className="mandala"
         aria-label="The Dharma Mandala wheel"
         aria-describedby="mandala-help"
+        data-panel={selected || journeyOpen ? "open" : undefined}
+        // Focusable, so the arrow and +/- keys work before any node has focus.
+        tabIndex={0}
         onKeyDown={onKeyDown}
       >
         <p id="mandala-help" className="visually-hidden">
@@ -700,7 +718,7 @@ export function Mandala({ layout, details, panels, threads, labels, journey }: P
           <svg className="mandala-svg" aria-hidden="true" focusable="false">
             <g ref={gRef}>
               <WheelBackdrop layout={layout} />
-              <ThreadLayer threads={threads} selected={selected ?? journeyFocus} />
+              <ThreadLayer threads={shownThreads} selected={selected ?? journeyFocus} />
               {journeyState.status !== "idle" && (
                 <JourneyPath
                   legs={legs}
